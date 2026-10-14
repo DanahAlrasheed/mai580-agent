@@ -49,3 +49,19 @@ Without a reducer, every field is simply overwritten by the value a node returns
 
 **3. Which of your five questions did the model get wrong, and why could it not know the answer?**
 It failed on question 3 (three agentic-RAG papers from 2025) and question 5 (summary of arXiv 2310.11511). For question 3 it said its knowledge stops in June 2024, so anything newer is simply outside its training data. For question 5 it returned an empty template (`[specific topic]...`) because it has no way to open or read the paper itself and cannot look it up. It answered questions 1 and 2 from training data (the Transformer authors and the ReAct ID 2210.03629 are correct), and it correctly said it could not find the fake paper in question 4, so it did not invent anything. The fix for these gaps is tools that search arXiv and Semantic Scholar in real time (Stage 4) and retrieval over paper content (Stage 8). The model also had no memory: it forgot my name on the very next call, which Stages 6 and 7 address.
+
+## Stage 2 - Workflow (analyze -> generate -> review)
+
+**What I built:** three nodes in a fixed chain: `analyze` (restates the request and lists the facts needed, writes `analysis`), `generate` (drafts an answer using `analysis`, writes `draft`), `review` (rewrites the draft to be correct, polite, under 120 words, and to say when a fact cannot be verified; writes the final `AIMessage` to `messages`). State grew by two fields: `analysis` and `draft`.
+
+**Experiment (10 research questions, Stage 1 vs Stage 2, see `eval/stage2_results.md`):**
+- Cost: Stage 2 used about 4.5x the tokens (8553 vs 1902) and about 2.9x the latency (52.6 s vs 18.2 s).
+- Benefit: answers are more consistent in format and shorter, and `review` adds "I cannot verify this" caveats, which Stage 1 rarely did.
+- Limits: the workflow does not add knowledge. Q7 (Self-RAG) was wrong in both stages. In Q5 the Stage 2 answer gave links, and one arXiv link looks fabricated. Polishing a draft does not make it true.
+- Is it worth three times the calls? Only for questions where tone, length and honest hedging matter (summaries, explanations, anything shown to others). Not for trivial questions, and not for questions that need real facts, because those need tools (Stage 4), not more rewriting.
+
+**Reflect**
+1. Which state fields does `review` read and write? It reads `draft` (and the original user message) and writes `messages`. It does not touch `analysis`.
+2. A request where the fixed path is wrong: a greeting such as "hi" or a trivial question such as "what is 2+2?". The graph still runs analyze, generate and review (3 calls) for a one-line answer, wasting tokens and time. A question that needs a live lookup (latest papers) is also wrong, because no node can fetch data. Stage 3 fixes the first case by routing; Stage 4 fixes the second with tools.
+
+Quality scores (1-5, my own judgement, see table): average Stage 1 = 3.8, Stage 2 = 4.1. Gain is small (+0.3) for 4.5x tokens; the biggest gains were Q5 (fewer invented details) and Q6 (explicit "cannot verify"). Q7 stayed wrong in both stages.
