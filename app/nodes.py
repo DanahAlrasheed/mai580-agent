@@ -32,3 +32,66 @@ def review(state: State) -> dict:
     )
     final = model.invoke([prompt]).content
     return {"messages": [AIMessage(final)]}
+
+
+# ---- Stage 3: classify -> route -> one answer node per intent -------------
+from typing import Literal
+from pydantic import BaseModel, Field
+
+Intent = Literal["find_papers", "paper_details", "citation", "reading_help", "other"]
+
+CLASSIFY_PROMPT = (
+    "Classify the user's latest request. "
+    "find_papers = looking for papers on a topic; "
+    "paper_details = questions about one specific paper (authors, ID, summary, whether it exists); "
+    "citation = citing, formatting references or checking a citation; "
+    "reading_help = how to read, understand or organise research; "
+    "other = greetings or anything else."
+)
+
+# v2: extra rules added after the Stage 3 experiment (see eval/stage3_results.md)
+CLASSIFY_PROMPT = CLASSIFY_PROMPT + (
+    " Rules: if the request names or asks about a specific paper, comparing papers, or whether "
+    "a paper exists, choose paper_details even if it also asks for a summary. If the user asks "
+    "for recommendations to read on a topic, choose find_papers. Choose other only for greetings, "
+    "thanks, or topics unrelated to research.")
+
+
+class Classification(BaseModel):
+    intent: Intent = Field(description="The single best category for the request")
+
+
+classifier = model.with_structured_output(Classification)
+
+
+def classify(state: State) -> dict:
+    result = classifier.invoke([SystemMessage(CLASSIFY_PROMPT)] + state["messages"])
+    return {"intent": result.intent}
+
+
+def route_by_intent(state: State) -> str:
+    return state["intent"]
+
+
+def _answer(state: State, system: str) -> dict:
+    reply = model.invoke([SystemMessage(system)] + state["messages"])
+    return {"messages": [reply]}
+
+
+def answer_search(state: State) -> dict:
+    return _answer(state, "You are a research assistant. The student wants to find papers. "
+                   "Suggest search keywords and well-known papers, and say you cannot verify details yet.")
+
+
+def answer_paper(state: State) -> dict:
+    return _answer(state, "You are a research assistant. Answer about one specific paper. "
+                   "If you are not sure the paper or a detail is real, say so instead of guessing.")
+
+
+def answer_citation(state: State) -> dict:
+    return _answer(state, "You are a research assistant. Help with citations and references. "
+                   "Never invent DOIs, page numbers or authors.")
+
+
+def answer_general(state: State) -> dict:
+    return _answer(state, "You are a friendly research assistant. Answer briefly.")

@@ -1,9 +1,9 @@
 from langchain_core.messages import HumanMessage
-from app.graph import build_graph
+from app.graph import build_stage2_graph
 
 
 def test_workflow_visits_three_nodes():
-    graph = build_graph()
+    graph = build_stage2_graph()
     visited = [list(u)[0] for u in graph.stream(
         {"messages": [HumanMessage("What is a credit hour?")]}, stream_mode="updates")]
     assert visited == ["analyze", "generate", "review"]

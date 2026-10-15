@@ -1,0 +1,20 @@
+{"text": "Find me recent papers on retrieval-augmented generation", "intent": "find_papers"}
+{"text": "What are good papers about LLM agents for beginners?", "intent": "find_papers"}
+{"text": "Search arXiv for work on tool-use in language models", "intent": "find_papers"}
+{"text": "Are there any surveys on hallucination in LLMs?", "intent": "find_papers"}
+{"text": "Who wrote the ReAct paper and what is its arXiv ID?", "intent": "paper_details"}
+{"text": "Summarise the main idea of the Self-RAG paper", "intent": "paper_details"}
+{"text": "Does the paper 'Neural Cascade Retrieval for Islamic Jurisprudence' exist?", "intent": "paper_details"}
+{"text": "How many citations does Attention Is All You Need have?", "intent": "paper_details"}
+{"text": "How do I cite an arXiv preprint in APA style?", "intent": "citation"}
+{"text": "Is this reference correct: Vaswani et al., 2017, Attention Is All You Need?", "intent": "citation"}
+{"text": "Give me a BibTeX entry for the Reflexion paper", "intent": "citation"}
+{"text": "What is the difference between a DOI and an arXiv ID when citing?", "intent": "citation"}
+{"text": "What is a good way to read a research paper quickly?", "intent": "reading_help"}
+{"text": "How should I organise my notes while reading 30 papers?", "intent": "reading_help"}
+{"text": "Explain what a literature review is", "intent": "reading_help"}
+{"text": "Hi there!", "intent": "other"}
+{"text": "Thanks, that was helpful", "intent": "other"}
+{"text": "What is the weather like in Riyadh today?", "intent": "other"}
+{"text": "Compare ReAct and Reflexion", "intent": "paper_details"}
+{"text": "Can you recommend something to read about agents and also cite it for me?", "intent": "find_papers"}

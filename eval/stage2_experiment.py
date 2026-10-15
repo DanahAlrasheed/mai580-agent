@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import HumanMessage
-from app.graph import build_graph, build_stage1_graph
+from app.graph import build_stage2_graph, build_stage1_graph
 
 QUESTIONS = [
     "Who wrote 'Attention Is All You Need'?",
@@ -37,7 +37,7 @@ def run(graph, question):
 
 
 def main():
-    g1, g2 = build_stage1_graph(), build_graph()
+    g1, g2 = build_stage1_graph(), build_stage2_graph()
     rows, t1, t2, l1, l2 = [], 0, 0, 0.0, 0.0
     for i, q in enumerate(QUESTIONS, 1):
         a1, lat1, tok1 = run(g1, q)

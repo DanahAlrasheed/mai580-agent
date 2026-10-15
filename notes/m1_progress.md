@@ -65,3 +65,19 @@ It failed on question 3 (three agentic-RAG papers from 2025) and question 5 (sum
 2. A request where the fixed path is wrong: a greeting such as "hi" or a trivial question such as "what is 2+2?". The graph still runs analyze, generate and review (3 calls) for a one-line answer, wasting tokens and time. A question that needs a live lookup (latest papers) is also wrong, because no node can fetch data. Stage 3 fixes the first case by routing; Stage 4 fixes the second with tools.
 
 Quality scores (1-5, my own judgement, see table): average Stage 1 = 3.8, Stage 2 = 4.1. Gain is small (+0.3) for 4.5x tokens; the biggest gains were Q5 (fewer invented details) and Q6 (explicit "cannot verify"). Q7 stayed wrong in both stages.
+
+## Stage 3 - Conditional routing
+
+**What I built:** a `classify` node that uses structured output (`Classification` with an `Intent` Literal) to write `intent` to the state, a routing function `route_by_intent`, and `add_conditional_edges` to one answer node per intent: `answer_search` (find_papers), `answer_paper` (paper_details), `answer_citation` (citation) and `answer_general` (reading_help and other). Each answer node is one model call with its own system prompt. The Stage 2 chain is kept as `build_stage2_graph()` so its test still passes. State grew by one field: `intent`.
+
+**Experiment (20 labelled requests in `eval/routing.jsonl`, results in `eval/stage3_results.md`):**
+- v1 (short category descriptions): 80% (16/20). Confusions: paper_details -> reading_help (2, e.g. "Summarise the Self-RAG paper", "Compare ReAct and Reflexion"), paper_details -> citation (1, "How many citations does ... have?"), citation -> reading_help (1, DOI vs arXiv ID).
+- v2 (detailed descriptions with rules for the confusing cases): 100% (20/20).
+- Caveat: I wrote the v2 rules after seeing the v1 mistakes, on the same 20 requests, so 100% is optimistic. It needs a fresh test set to be trusted. The intents that get confused are the ones that share words (paper, citation, summary).
+- The graph now uses the v2 prompt.
+
+**Reflect**
+1. Why is a structured-output classifier safer than asking the model to write the label? With structured output the model must return one of a fixed set of labels, so the router always receives a valid key. If the model writes free text ("This looks like a citation question!"), the string will not match any key in the mapping and the graph crashes or goes to the wrong branch. It also removes the need to parse text, and a wrong label is at least a valid, measurable one.
+2. Which requests belong to two intents? What should the router do with them? Example: "Recommend a paper on agents and give me its citation" (find_papers + citation), or "Summarise this paper and tell me how to cite it". The router can only pick one branch, so one part of the request is lost. Options: add a rule to pick the main intent (what I did), add a "multi" intent that goes to a general node, or later (Stage 9, planning) split the request into steps. For now I choose the main intent and accept the loss.
+
+**Limitation that remains:** each branch can still only talk. The answers about papers still come from the model's memory and can be wrong (Stage 4 adds tools).

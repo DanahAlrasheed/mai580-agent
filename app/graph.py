@@ -1,6 +1,7 @@
 from langgraph.graph import StateGraph, START, END
 from app.state import State
-from app.nodes import call_model, analyze, generate, review
+from app.nodes import (call_model, analyze, generate, review, classify, route_by_intent,
+                       answer_search, answer_paper, answer_citation, answer_general)
 
 
 def build_stage1_graph():
@@ -12,7 +13,7 @@ def build_stage1_graph():
     return builder.compile()
 
 
-def build_graph():
+def build_stage2_graph():
     """Stage 2: fixed sequential workflow START -> analyze -> generate -> review -> END."""
     builder = StateGraph(State)
     builder.add_node("analyze", analyze)
@@ -22,4 +23,25 @@ def build_graph():
     builder.add_edge("analyze", "generate")
     builder.add_edge("generate", "review")
     builder.add_edge("review", END)
+    return builder.compile()
+
+
+def build_graph():
+    """Stage 3: classify the request, then route to one answer node per intent."""
+    builder = StateGraph(State)
+    builder.add_node("classify", classify)
+    builder.add_node("answer_search", answer_search)
+    builder.add_node("answer_paper", answer_paper)
+    builder.add_node("answer_citation", answer_citation)
+    builder.add_node("answer_general", answer_general)
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "answer_search", "paper_details": "answer_paper",
+         "citation": "answer_citation", "reading_help": "answer_general",
+         "other": "answer_general"},
+    )
+    for name in ("answer_search", "answer_paper", "answer_citation", "answer_general"):
+        builder.add_edge(name, END)
     return builder.compile()
