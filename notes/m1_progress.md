@@ -95,3 +95,30 @@ Quality scores (1-5, my own judgement, see table): average Stage 1 = 3.8, Stage 
 1. Bad docstring: I replaced the `check_citation` docstring with "Does stuff." The question "Is 'Attention Is All You Need' (2017) a real citation?" still chose `check_citation` (the name and the word "citation" were enough), but "Does the paper 'Reflexion' from 2023 exist?" switched from `check_citation` to `search_papers`. So yes, selection changes. The model decides from the name, arguments and docstring, so the description is part of the interface, and a vague one makes the model pick a less precise tool.
 2. Why test tools without the LLM: a tool is plain Python, so `tool.invoke(...)` is fast, free, deterministic and needs no API key. If a test fails I know the tool is wrong, not the model's decision. LLM tests are slow, cost money and can vary between runs, so they only test the wiring.
 3. What the two-round request exposed: the graph can do one round only (agent -> tools -> final_answer). A step that depends on the result of an earlier tool (search first, then format the ID that was found) cannot be chained. The `final_answer` node has no tools, so the model fills the gap from its own text, which hides the failure because the output still looks plausible. The messages show it: one tool call, no `format_apa_citation`.
+
+## Stage 5 - The agent loop (ReAct)
+
+**What I built:** the one edge that makes the agent: `tools -> agent` (before it was `tools -> final_answer`), so after every tool round the model reads the results and decides whether to call more tools or answer. `final_answer` is removed from the graph. A step budget is applied with `run_with_budget(graph, inputs, limit=12)`, which sets `recursion_limit` and catches `GraphRecursionError`, returning "I could not finish this request within my step budget." instead of crashing. I added two tools, `list_papers_by_year` and `compare_papers` (6 tools total), and told the agent in its system prompt it may chain tools and should stop when it can answer. The Stage 4 graph is kept as `build_stage4_graph()`.
+
+**Experiment (10 multi-step requests, `eval/stage5_results.md`):**
+| | Stage 4 (one round) | Stage 5 (loop) |
+|---|---|---|
+| Task success | 9/10 | 10/10 |
+| Tool calls | 13 | 19 |
+| Total tokens | 9,931 | 17,436 (1.76x) |
+- The loop fixed the request where one round is not enough: "check whether the 2024 paper exists; if not, find papers about retrieval" (Stage 4 only checked, Stage 5 checked then searched).
+- It also stopped the bypass seen in Stage 4: for "find a paper about reflection in agents and give me its APA citation", Stage 5 called `search_papers` and then `format_apa_citation`, while Stage 4 wrote the citation itself.
+- Unnecessary tool calls: in "list the papers from 2020 and give me the APA citation for the Scaling Laws one", Stage 5 called `list_papers_by_year`, then `search_papers`, then `format_apa_citation`. The list already contained the arXiv ID, so the search was not needed. The model is free to decide the number of calls, so it sometimes double-checks. This costs tokens and time, and the call count varies between runs.
+- Honest limit of my success check: it looks for the expected facts in the final text, so it does not prove how the answer was produced.
+
+**Hand-built graph vs `create_agent`** (`eval/stage5_graphs.md`): the loop is the same, `model -> tools -> model`, with `model -> END` when there are no tool calls. The difference is that mine has an extra `classify` router and an `answer_general` branch before the loop, and my own system prompt. `create_agent` is only the loop, so it is a good shortcut now that I can explain every edge.
+
+**Reflect**
+1. Which single edge turned the workflow into an agent? `tools -> agent`. Without it the graph runs the tools once and must write the answer. With it, control returns to the model after each observation, so the model chooses the next action (reason, act, observe) until it answers.
+2. What should happen when the step budget runs out mid-task? The agent should stop, and tell the user clearly that it could not finish, not pretend it did. My `run_with_budget` returns a polite message. It should also keep what was found so far (partial results), so the user can continue. It must not return a half-finished answer as if it were complete.
+3. Is `recursion_limit` a cost control, a safety control, or both? Both. It is a cost control because it caps the number of model calls, so tokens, time and money are bounded (the loop used 1.76x tokens already). It is a safety control because it stops a runaway loop, for example a tool that keeps failing or a malicious abstract that tries to keep the agent busy. It is only a weak safety control: it limits how long the agent runs, not what it does in a single step, so approval and guardrails (later stages) are still needed.
+
+**Limitation that remains:** the agent forgets everything between turns (a follow-up like "and the second one?" fails). Stage 6 adds short-term memory.
+
+## M1 wrap-up
+Stages 1-5 are done, each tagged `stage-01` to `stage-05`, with tests (`pytest tests/ -q`) and experiments in `eval/`. The system went from one model call that invented paper facts (Stage 1) to a router plus a ReAct agent with six tools over a catalogue of 18 papers. The biggest gain came from tools (Stage 4, 7/7 vs 4/7 correct); the loop (Stage 5) added multi-step requests at about 1.8x the tokens. Main known gaps: no memory between turns, the catalogue is local and small (live arXiv and Semantic Scholar calls come later), no guardrails against prompt injection in abstracts, and no human approval for write actions.

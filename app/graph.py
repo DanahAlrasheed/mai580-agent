@@ -4,6 +4,8 @@ from app.nodes import (call_model, analyze, generate, review, classify, route_by
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
 from app.tools import TOOLS
+from langchain_core.messages import AIMessage
+from langgraph.errors import GraphRecursionError
 from langgraph.prebuilt import ToolNode, tools_condition
 
 
@@ -50,7 +52,7 @@ def build_stage3_graph():
     return builder.compile()
 
 
-def build_graph():
+def build_stage4_graph():
     """Stage 4: the router sends research intents to a tool branch (one round of tools)."""
     builder = StateGraph(State)
     builder.add_node("classify", classify)
@@ -70,3 +72,31 @@ def build_graph():
     builder.add_edge("final_answer", END)
     builder.add_edge("answer_general", END)
     return builder.compile()
+
+
+def build_graph():
+    """Stage 5: ReAct loop. The one change from Stage 4: tools -> agent (final_answer removed)."""
+    builder = StateGraph(State)
+    builder.add_node("classify", classify)
+    builder.add_node("agent", agent)
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node("answer_general", answer_general)
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition)   # tool_calls -> "tools", else END
+    builder.add_edge("tools", "agent")                        # closes the loop
+    builder.add_edge("answer_general", END)
+    return builder.compile()
+
+
+def run_with_budget(graph, inputs, limit=12):
+    """Invoke with a step budget; return a polite message instead of crashing when it runs out."""
+    try:
+        return graph.invoke(inputs, {"recursion_limit": limit})
+    except GraphRecursionError:
+        return {"messages": [AIMessage("I could not finish this request within my step budget.")]}

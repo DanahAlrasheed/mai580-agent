@@ -106,7 +106,9 @@ model_with_tools = model.bind_tools(TOOLS)
 def agent(state: State) -> dict:
     system = SystemMessage(
         "You are a research assistant. Use the tools for paper facts (IDs, authors, years, "
-        "citations) and never invent papers. If a tool finds nothing, say so.")
+        "citations) and never invent papers. You may call several tools one after another when a "
+        "step needs the result of an earlier one. Stop calling tools once you can answer. "
+        "If a tool finds nothing, say so.")
     return {"messages": [model_with_tools.invoke([system] + state["messages"])]}
 
 

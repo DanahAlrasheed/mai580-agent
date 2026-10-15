@@ -46,4 +46,27 @@ def format_apa_citation(arxiv_id: str) -> str:
     return f"{p['first_author']}, et al. ({p['year']}). {p['title']}. arXiv. https://arxiv.org/abs/{p['arxiv_id']}"
 
 
-TOOLS = [search_papers, get_paper, check_citation, format_apa_citation]
+@tool
+def list_papers_by_year(year: int) -> list[dict]:
+    """List every paper in the catalogue published in a given year (e.g. 2022).
+    Returns title, first author, year and arXiv ID. Use it for questions like 'what came out in 2023'."""
+    return [
+        {k: p[k] for k in ("title", "first_author", "year", "arxiv_id")}
+        for p in CATALOGUE.values() if p["year"] == year
+    ]
+
+
+@tool
+def compare_papers(arxiv_id_a: str, arxiv_id_b: str) -> dict:
+    """Compare two papers by arXiv ID: returns both records and which one is older.
+    Needs two valid arXiv IDs, so search first if you only know the titles."""
+    a = CATALOGUE.get(arxiv_id_a.replace("arXiv:", "").strip())
+    b = CATALOGUE.get(arxiv_id_b.replace("arXiv:", "").strip())
+    if a is None or b is None:
+        return {"error": "One of the arXiv IDs is not in the catalogue"}
+    older = "same year" if a["year"] == b["year"] else (a if a["year"] < b["year"] else b)["title"]
+    return {"a": a, "b": b, "older": older}
+
+
+TOOLS = [search_papers, get_paper, check_citation, format_apa_citation,
+         list_papers_by_year, compare_papers]
