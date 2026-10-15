@@ -1,0 +1,215 @@
+{
+  "1706.03762": {
+    "title": "Attention Is All You Need",
+    "first_author": "Vaswani, A.",
+    "year": 2017,
+    "arxiv_id": "1706.03762",
+    "topics": [
+      "transformer",
+      "attention",
+      "nlp"
+    ],
+    "summary": "Introduces the Transformer, a sequence model based only on attention."
+  },
+  "2005.11401": {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "first_author": "Lewis, P.",
+    "year": 2020,
+    "arxiv_id": "2005.11401",
+    "topics": [
+      "rag",
+      "retrieval",
+      "generation"
+    ],
+    "summary": "Combines a retriever with a generator so answers can use external documents."
+  },
+  "2201.11903": {
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "first_author": "Wei, J.",
+    "year": 2022,
+    "arxiv_id": "2201.11903",
+    "topics": [
+      "reasoning",
+      "prompting",
+      "chain of thought"
+    ],
+    "summary": "Shows that step-by-step reasoning examples improve LLM reasoning."
+  },
+  "2203.11171": {
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "first_author": "Wang, X.",
+    "year": 2022,
+    "arxiv_id": "2203.11171",
+    "topics": [
+      "reasoning",
+      "prompting",
+      "self-consistency"
+    ],
+    "summary": "Samples several reasoning paths and takes the most consistent answer."
+  },
+  "2203.02155": {
+    "title": "Training language models to follow instructions with human feedback",
+    "first_author": "Ouyang, L.",
+    "year": 2022,
+    "arxiv_id": "2203.02155",
+    "topics": [
+      "alignment",
+      "rlhf",
+      "instructgpt"
+    ],
+    "summary": "Fine-tunes GPT-3 with human feedback to follow instructions (InstructGPT)."
+  },
+  "2210.03629": {
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "first_author": "Yao, S.",
+    "year": 2022,
+    "arxiv_id": "2210.03629",
+    "topics": [
+      "agents",
+      "react",
+      "tool use",
+      "reasoning"
+    ],
+    "summary": "Interleaves reasoning steps and actions so an LLM can use tools while thinking."
+  },
+  "2302.04761": {
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "first_author": "Schick, T.",
+    "year": 2023,
+    "arxiv_id": "2302.04761",
+    "topics": [
+      "agents",
+      "tool use"
+    ],
+    "summary": "Trains a language model to decide when and how to call external APIs."
+  },
+  "2303.11366": {
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "first_author": "Shinn, N.",
+    "year": 2023,
+    "arxiv_id": "2303.11366",
+    "topics": [
+      "agents",
+      "reflection",
+      "reinforcement learning"
+    ],
+    "summary": "Agents improve by writing verbal reflections on past failures."
+  },
+  "2303.17580": {
+    "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+    "first_author": "Shen, Y.",
+    "year": 2023,
+    "arxiv_id": "2303.17580",
+    "topics": [
+      "agents",
+      "tool use",
+      "planning"
+    ],
+    "summary": "Uses an LLM as a controller that plans tasks and calls other models."
+  },
+  "2304.03442": {
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "first_author": "Park, J. S.",
+    "year": 2023,
+    "arxiv_id": "2304.03442",
+    "topics": [
+      "agents",
+      "memory",
+      "simulation"
+    ],
+    "summary": "Agents with memory, reflection and planning simulate believable behaviour."
+  },
+  "2305.10601": {
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "first_author": "Yao, S.",
+    "year": 2023,
+    "arxiv_id": "2305.10601",
+    "topics": [
+      "reasoning",
+      "planning",
+      "search"
+    ],
+    "summary": "Lets an LLM explore and compare several reasoning branches."
+  },
+  "2305.16291": {
+    "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+    "first_author": "Wang, G.",
+    "year": 2023,
+    "arxiv_id": "2305.16291",
+    "topics": [
+      "agents",
+      "memory",
+      "skills"
+    ],
+    "summary": "A Minecraft agent that keeps a growing library of skills."
+  },
+  "2308.08155": {
+    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+    "first_author": "Wu, Q.",
+    "year": 2023,
+    "arxiv_id": "2308.08155",
+    "topics": [
+      "agents",
+      "multi-agent"
+    ],
+    "summary": "A framework for building applications from conversing LLM agents."
+  },
+  "2310.11511": {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "first_author": "Asai, A.",
+    "year": 2023,
+    "arxiv_id": "2310.11511",
+    "topics": [
+      "rag",
+      "retrieval",
+      "reflection"
+    ],
+    "summary": "Trains a model to decide when to retrieve and to critique its own outputs."
+  },
+  "1810.04805": {
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "first_author": "Devlin, J.",
+    "year": 2018,
+    "arxiv_id": "1810.04805",
+    "topics": [
+      "transformer",
+      "pretraining",
+      "nlp"
+    ],
+    "summary": "Pre-trains a bidirectional Transformer encoder for language understanding."
+  },
+  "2005.14165": {
+    "title": "Language Models are Few-Shot Learners",
+    "first_author": "Brown, T.",
+    "year": 2020,
+    "arxiv_id": "2005.14165",
+    "topics": [
+      "llm",
+      "few-shot",
+      "gpt-3"
+    ],
+    "summary": "Presents GPT-3 and shows strong few-shot learning from prompts."
+  },
+  "2001.08361": {
+    "title": "Scaling Laws for Neural Language Models",
+    "first_author": "Kaplan, J.",
+    "year": 2020,
+    "arxiv_id": "2001.08361",
+    "topics": [
+      "llm",
+      "scaling"
+    ],
+    "summary": "Shows loss follows power laws in model size, data and compute."
+  },
+  "2302.13971": {
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "first_author": "Touvron, H.",
+    "year": 2023,
+    "arxiv_id": "2302.13971",
+    "topics": [
+      "llm",
+      "open models"
+    ],
+    "summary": "Releases a family of open foundation language models."
+  }
+}

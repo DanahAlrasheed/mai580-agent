@@ -1,6 +1,6 @@
 import pytest
 from langchain_core.messages import HumanMessage
-from app.graph import build_graph
+from app.graph import build_stage3_graph
 
 
 @pytest.mark.parametrize("text,intent", [
@@ -10,6 +10,6 @@ from app.graph import build_graph
     ("Hi there!", "other"),
 ])
 def test_router(text, intent):
-    out = build_graph().invoke({"messages": [HumanMessage(text)]})
+    out = build_stage3_graph().invoke({"messages": [HumanMessage(text)]})
     assert out["intent"] == intent
     assert out["messages"][-1].content

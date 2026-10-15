@@ -95,3 +95,20 @@ def answer_citation(state: State) -> dict:
 
 def answer_general(state: State) -> dict:
     return _answer(state, "You are a friendly research assistant. Answer briefly.")
+
+
+# ---- Stage 4: tools -------------------------------------------------------
+from app.tools import TOOLS
+
+model_with_tools = model.bind_tools(TOOLS)
+
+
+def agent(state: State) -> dict:
+    system = SystemMessage(
+        "You are a research assistant. Use the tools for paper facts (IDs, authors, years, "
+        "citations) and never invent papers. If a tool finds nothing, say so.")
+    return {"messages": [model_with_tools.invoke([system] + state["messages"])]}
+
+
+def final_answer(state: State) -> dict:
+    return {"messages": [model.invoke(state["messages"])]}

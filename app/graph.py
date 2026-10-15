@@ -1,7 +1,10 @@
 from langgraph.graph import StateGraph, START, END
 from app.state import State
 from app.nodes import (call_model, analyze, generate, review, classify, route_by_intent,
-                       answer_search, answer_paper, answer_citation, answer_general)
+                       answer_search, answer_paper, answer_citation, answer_general,
+                       agent, final_answer)
+from app.tools import TOOLS
+from langgraph.prebuilt import ToolNode, tools_condition
 
 
 def build_stage1_graph():
@@ -26,7 +29,7 @@ def build_stage2_graph():
     return builder.compile()
 
 
-def build_graph():
+def build_stage3_graph():
     """Stage 3: classify the request, then route to one answer node per intent."""
     builder = StateGraph(State)
     builder.add_node("classify", classify)
@@ -44,4 +47,26 @@ def build_graph():
     )
     for name in ("answer_search", "answer_paper", "answer_citation", "answer_general"):
         builder.add_edge(name, END)
+    return builder.compile()
+
+
+def build_graph():
+    """Stage 4: the router sends research intents to a tool branch (one round of tools)."""
+    builder = StateGraph(State)
+    builder.add_node("classify", classify)
+    builder.add_node("agent", agent)
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node("final_answer", final_answer)
+    builder.add_node("answer_general", answer_general)
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition)   # -> "tools" or END
+    builder.add_edge("tools", "final_answer")
+    builder.add_edge("final_answer", END)
+    builder.add_edge("answer_general", END)
     return builder.compile()

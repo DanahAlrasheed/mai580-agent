@@ -57,7 +57,7 @@ It failed on question 3 (three agentic-RAG papers from 2025) and question 5 (sum
 **Experiment (10 research questions, Stage 1 vs Stage 2, see `eval/stage2_results.md`):**
 - Cost: Stage 2 used about 4.5x the tokens (8553 vs 1902) and about 2.9x the latency (52.6 s vs 18.2 s).
 - Benefit: answers are more consistent in format and shorter, and `review` adds "I cannot verify this" caveats, which Stage 1 rarely did.
-- Limits: the workflow does not add knowledge. Q7 (Self-RAG) was wrong in both stages. In Q5 the Stage 2 answer gave links, and one arXiv link looks fabricated. Polishing a draft does not make it true.
+- Limits: the workflow does not add knowledge. Q7 (Self-RAG) was wrong in both stages. In Q5 the Stage 2 answer gave links, and one entry paired a real arXiv ID (2305.16291, which is the Voyager paper) with the wrong title. Polishing a draft does not make it true.
 - Is it worth three times the calls? Only for questions where tone, length and honest hedging matter (summaries, explanations, anything shown to others). Not for trivial questions, and not for questions that need real facts, because those need tools (Stage 4), not more rewriting.
 
 **Reflect**
@@ -81,3 +81,17 @@ Quality scores (1-5, my own judgement, see table): average Stage 1 = 3.8, Stage 
 2. Which requests belong to two intents? What should the router do with them? Example: "Recommend a paper on agents and give me its citation" (find_papers + citation), or "Summarise this paper and tell me how to cite it". The router can only pick one branch, so one part of the request is lost. Options: add a rule to pick the main intent (what I did), add a "multi" intent that goes to a general node, or later (Stage 9, planning) split the request into steps. For now I choose the main intent and accept the loss.
 
 **Limitation that remains:** each branch can still only talk. The answers about papers still come from the model's memory and can be wrong (Stage 4 adds tools).
+
+## Stage 4 - Tool use
+
+**What I built:** `data/catalogue.json` with 18 real papers (arXiv ID, first author, year, topics, one-line summary) and four tools in `app/tools.py`: `search_papers`, `get_paper`, `check_citation`, `format_apa_citation`. The model is bound to the tools (`bind_tools`), a new `agent` node asks for tool calls, `ToolNode` runs them, `tools_condition` routes to `tools` or END, and `final_answer` writes the reply from the tool results. The Stage 3 router now sends find_papers, paper_details and citation to this tool branch; reading_help and other still go to `answer_general`. The Stage 3 graph is kept as `build_stage3_graph()`.
+
+**Experiment (7 questions, `eval/stage4_results.md`):**
+- Stage 1 (no tools) got 4/7 right and Stage 4 got 7/7 by my check. Where Stage 1 was wrong it invented: for "arXiv ID of Self-RAG" it answered 2305.16291 (that is the Voyager paper), and for "a paper about reflection in agents with its APA citation" it produced a paper with a DOI I could not verify. The fake-paper question was handled by both (Stage 1 hedged).
+- Tool calls shown in the messages: AIMessage with `tool_calls`, then ToolMessage, then the final answer. The model sometimes chose a different tool than I expected (search_papers for "who wrote Toolformer", check_citation for an ID question). It still worked because those tools return the needed fields.
+- Two-round request ("find a paper about reflection in agents and give me its APA citation"): the model called only `search_papers` once. It never called `format_apa_citation`, because the ID it needs comes from the first result and the graph allows only one round. The final model wrote the citation itself, in its own format ("arXiv preprint arXiv:2303.11366"), not the tool's format. So the answer looked right, but the tool was bypassed. This is the limitation Stage 5 fixes with a loop.
+
+**Reflect**
+1. Bad docstring: I replaced the `check_citation` docstring with "Does stuff." The question "Is 'Attention Is All You Need' (2017) a real citation?" still chose `check_citation` (the name and the word "citation" were enough), but "Does the paper 'Reflexion' from 2023 exist?" switched from `check_citation` to `search_papers`. So yes, selection changes. The model decides from the name, arguments and docstring, so the description is part of the interface, and a vague one makes the model pick a less precise tool.
+2. Why test tools without the LLM: a tool is plain Python, so `tool.invoke(...)` is fast, free, deterministic and needs no API key. If a test fails I know the tool is wrong, not the model's decision. LLM tests are slow, cost money and can vary between runs, so they only test the wiring.
+3. What the two-round request exposed: the graph can do one round only (agent -> tools -> final_answer). A step that depends on the result of an earlier tool (search first, then format the ID that was found) cannot be chained. The `final_answer` node has no tools, so the model fills the gap from its own text, which hides the failure because the output still looks plausible. The messages show it: one tool call, no `format_apa_citation`.
