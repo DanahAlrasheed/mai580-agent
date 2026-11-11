@@ -6,6 +6,7 @@ from app.nodes import (call_model, analyze, generate, review, classify, route_by
 from app.tools import TOOLS
 from langchain_core.messages import AIMessage
 from langgraph.errors import GraphRecursionError
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.prebuilt import ToolNode, tools_condition
 
 
@@ -74,8 +75,8 @@ def build_stage4_graph():
     return builder.compile()
 
 
-def build_graph():
-    """Stage 5: ReAct loop. The one change from Stage 4: tools -> agent (final_answer removed)."""
+def _react_builder():
+    """The Stage 5 ReAct graph (classify -> agent <-> tools, or answer_general), not yet compiled."""
     builder = StateGraph(State)
     builder.add_node("classify", classify)
     builder.add_node("agent", agent)
@@ -91,12 +92,22 @@ def build_graph():
     builder.add_conditional_edges("agent", tools_condition)   # tool_calls -> "tools", else END
     builder.add_edge("tools", "agent")                        # closes the loop
     builder.add_edge("answer_general", END)
-    return builder.compile()
+    return builder
 
 
-def run_with_budget(graph, inputs, limit=12):
+def build_stage5_graph():
+    """Stage 5: ReAct loop, no memory (every call starts from an empty state)."""
+    return _react_builder().compile()
+
+
+def build_graph(checkpointer=None):
+    """Stage 6: the same graph with short-term memory. Every call needs a thread_id in the config."""
+    return _react_builder().compile(checkpointer=checkpointer or InMemorySaver())
+
+
+def run_with_budget(graph, inputs, limit=12, config=None):
     """Invoke with a step budget; return a polite message instead of crashing when it runs out."""
     try:
-        return graph.invoke(inputs, {"recursion_limit": limit})
+        return graph.invoke(inputs, {**(config or {}), "recursion_limit": limit})
     except GraphRecursionError:
         return {"messages": [AIMessage("I could not finish this request within my step budget.")]}

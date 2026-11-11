@@ -65,7 +65,7 @@ classifier = model.with_structured_output(Classification)
 
 
 def classify(state: State) -> dict:
-    result = classifier.invoke([SystemMessage(CLASSIFY_PROMPT)] + state["messages"])
+    result = classifier.invoke([SystemMessage(CLASSIFY_PROMPT)] + recent_messages(state))
     return {"intent": result.intent}
 
 
@@ -74,7 +74,7 @@ def route_by_intent(state: State) -> str:
 
 
 def _answer(state: State, system: str) -> dict:
-    reply = model.invoke([SystemMessage(system)] + state["messages"])
+    reply = model.invoke([SystemMessage(system)] + recent_messages(state))
     return {"messages": [reply]}
 
 
@@ -109,8 +109,22 @@ def agent(state: State) -> dict:
         "citations) and never invent papers. You may call several tools one after another when a "
         "step needs the result of an earlier one. Stop calling tools once you can answer. "
         "If a tool finds nothing, say so.")
-    return {"messages": [model_with_tools.invoke([system] + state["messages"])]}
+    return {"messages": [model_with_tools.invoke([system] + recent_messages(state))]}
 
 
 def final_answer(state: State) -> dict:
     return {"messages": [model.invoke(state["messages"])]}
+
+
+# ---- Stage 6: trim the history before every model call ---------------------
+from langchain_core.messages import trim_messages
+
+MAX_HISTORY = 20   # keep at most the last 20 messages (token_counter=len counts messages); None = no trimming
+
+
+def recent_messages(state: State) -> list:
+    """The part of the saved history the model sees. The checkpoint keeps everything."""
+    if not MAX_HISTORY:
+        return state["messages"]
+    return trim_messages(state["messages"], strategy="last", max_tokens=MAX_HISTORY,
+                         token_counter=len, start_on="human", include_system=True)

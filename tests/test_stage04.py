@@ -1,5 +1,5 @@
 from langchain_core.messages import HumanMessage, ToolMessage
-from app.graph import build_graph
+from app.graph import build_stage4_graph
 from app.tools import search_papers, get_paper, check_citation, format_apa_citation
 
 
@@ -25,6 +25,6 @@ def test_apa_tool():
 
 
 def test_graph_uses_tool():
-    out = build_graph().invoke({"messages": [HumanMessage("What is the arXiv ID of the Reflexion paper?")]})
+    out = build_stage4_graph().invoke({"messages": [HumanMessage("What is the arXiv ID of the Reflexion paper?")]})
     assert any(isinstance(m, ToolMessage) for m in out["messages"])
     assert "2303.11366" in out["messages"][-1].content

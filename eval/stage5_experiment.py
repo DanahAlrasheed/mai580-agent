@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import HumanMessage, AIMessage
 from langgraph.errors import GraphRecursionError
-from app.graph import build_stage4_graph, build_graph
+from app.graph import build_stage4_graph, build_stage5_graph
 
 # (question, required substrings, "any" = only one of them needed)
 QS = [
@@ -39,7 +39,7 @@ def ok(ans, need, any_):
     return any(hits) if any_ else all(hits)
 
 
-g4, g5 = build_stage4_graph(), build_graph()
+g4, g5 = build_stage4_graph(), build_stage5_graph()
 rows, details = [], []
 t4 = t5 = c4 = c5 = s4 = s5 = 0
 for i, (q, need, any_) in enumerate(QS, 1):
