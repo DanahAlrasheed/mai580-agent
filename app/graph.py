@@ -1,7 +1,8 @@
 from langgraph.graph import StateGraph, START, END
 from app.state import State
 from app.state import Context
-from app.nodes import (classify8, retrieve, grounded_answer, agent8, TOOLS8,
+from app.planning import build_plan_graph, make_plan_node
+from app.nodes import (classify9, classify8, retrieve, grounded_answer, agent8, TOOLS8,
                        load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
@@ -134,7 +135,7 @@ def build_stage7_graph(checkpointer=None, store=None):
     return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
 
 
-def build_graph(checkpointer=None, store=None, policy_route="workflow"):
+def build_stage8_graph(checkpointer=None, store=None, policy_route="workflow"):
     """Stage 8: Stage 7 plus retrieval over the policy documents.
     policy_route="workflow": policy -> retrieve -> grounded_answer (always retrieves, one extra step)
     policy_route="agentic":  policy -> agent, which decides whether to call search_policies
@@ -162,6 +163,53 @@ def build_graph(checkpointer=None, store=None, policy_route="workflow"):
     builder.add_edge("tools", "agent")
     builder.add_edge("retrieve", "grounded_answer")
     builder.add_edge("grounded_answer", "remember")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
+
+
+def build_agent_graph():
+    """The Stage 5 ReAct loop (agent <-> tools) with all tools, no classifier, no memory.
+    checkpointer=False: when it runs inside the executor it must not share the parent's checkpoints."""
+    builder = StateGraph(State)
+    builder.add_node("agent", agent8)
+    builder.add_node("tools", ToolNode(TOOLS8))
+    builder.add_edge(START, "agent")
+    builder.add_conditional_edges("agent", tools_condition)
+    builder.add_edge("tools", "agent")
+    return builder.compile(checkpointer=False)
+
+
+def build_graph(checkpointer=None, store=None, policy_route="workflow", planning_route="plan"):
+    """Stage 9: Stage 8 plus a planner for long requests.
+    planning_route="plan":  planning -> plan_execute (planner -> executor -> replanner loop)
+    planning_route="agent": planning -> agent (the plain ReAct loop; the baseline)"""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", classify9)
+    builder.add_node("agent", agent8)
+    builder.add_node("tools", ToolNode(TOOLS8))
+    builder.add_node("retrieve", retrieve)
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node("plan_execute", make_plan_node(build_plan_graph(build_agent_graph())))
+    builder.add_node("answer_general", answer_general)
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    policy_target = {"workflow": "retrieve", "agentic": "agent", "none": "answer_general"}[policy_route]
+    planning_target = {"plan": "plan_execute", "agent": "agent"}[planning_route]
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "policy": policy_target, "planning": planning_target,
+         "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", "remember")
+    builder.add_edge("plan_execute", "remember")
     builder.add_edge("answer_general", "remember")
     builder.add_edge("remember", END)
     return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())

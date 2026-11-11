@@ -2,7 +2,7 @@ import uuid
 from pathlib import Path
 from langchain_core.messages import HumanMessage
 from app.rag import retrieve_docs, load_chunks, search_policies
-from app.graph import build_graph
+from app.graph import build_stage8_graph
 from app.nodes import classify8
 from app.state import Context
 
@@ -40,12 +40,12 @@ def test_policy_question_is_classified_as_policy():
 
 
 def test_workflow_rag_answer_cites_its_source():
-    out = ask(build_graph(policy_route="workflow"), "What is the last week I can withdraw from a course without penalty?")
+    out = ask(build_stage8_graph(policy_route="workflow"), "What is the last week I can withdraw from a course without penalty?")
     answer = out["messages"][-1].content
     assert "[withdrawal.md]" in answer and "10" in answer
     assert any(d["source"] == "withdrawal.md" for d in out["retrieved_docs"])
 
 
 def test_agent_says_it_does_not_know_when_the_corpus_has_no_answer():
-    out = ask(build_graph(policy_route="workflow"), "What is the parking fee for graduate students?")
+    out = ask(build_stage8_graph(policy_route="workflow"), "What is the parking fee for graduate students?")
     assert "know" in out["messages"][-1].content.lower()

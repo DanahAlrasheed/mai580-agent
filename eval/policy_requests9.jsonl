@@ -1,0 +1,8 @@
+{"q": "Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.", "parts": [["reflexion", "2303.11366"], ["arxiv"], ["apa 7", "7th edition"]], "kind": "long"}
+{"q": "Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.", "parts": [["react"], ["reflexion"], ["preprint"]], "kind": "long"}
+{"q": "Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.", "parts": [["retrieval"], ["2310.11511"], ["5 years", "five years"]], "kind": "long"}
+{"q": "I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?", "parts": [["supervisor"], ["20", "twenty"], ["week 10", "10th week"]], "kind": "long"}
+{"q": "Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.", "parts": [["toolformer", "react", "hugginggpt"], ["arxiv"], ["statement"]], "kind": "long"}
+{"q": "List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.", "parts": [["scaling laws"], ["few-shot", "gpt-3"], ["80"]], "kind": "long"}
+{"q": "What is the arXiv ID of ReAct and who wrote it?", "parts": [["2210.03629"], ["yao"]], "kind": "short"}
+{"q": "Is 'Reflexion' from 2023 a real paper, and what year was BERT published?", "parts": [["reflexion"], ["2018"]], "kind": "short"}

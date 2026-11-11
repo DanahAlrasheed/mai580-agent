@@ -1,3 +1,4 @@
+import operator
 from dataclasses import dataclass
 from typing import Annotated
 from typing_extensions import TypedDict
@@ -10,6 +11,8 @@ class State(TypedDict, total=False):
     analysis: str   # Stage 2: what the user is really asking
     draft: str      # Stage 2: first answer before review
     intent: str     # Stage 3: label chosen by the classifier
+    plan: list[str]                                          # Stage 9: steps still to do
+    past_steps: Annotated[list[tuple[str, str]], operator.add]   # Stage 9: (step, result) pairs, appended
     retrieved_docs: list[dict]   # Stage 8: passages found in the policy documents
     profile: dict   # Stage 7: long-term facts about the user, loaded from the store
     # later stages add fields here — never create a second state class

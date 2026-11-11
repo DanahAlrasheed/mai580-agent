@@ -44,5 +44,5 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
             print("(profile deleted and a new thread started)")
             continue
         result = run_with_budget(graph, {"messages": [HumanMessage(question)]},
-                                 config=config, context=context)
+                                 limit=40, config=config, context=context)
         print("agent>", result["messages"][-1].content)

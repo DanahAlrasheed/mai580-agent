@@ -233,3 +233,25 @@ def agent8(state: State) -> dict:
         "you do not know. You may call several tools one after another. Stop calling tools once you "
         "can answer. If a tool finds nothing, say so." + profile_note(state))
     return {"messages": [model_with_tools8.invoke([system] + recent_messages(state))]}
+
+
+# ---- Stage 9: a "planning" intent for long, multi-part requests --------------
+Intent9 = Literal["find_papers", "paper_details", "citation", "reading_help", "policy", "planning", "other"]
+
+CLASSIFY_PROMPT9 = CLASSIFY_PROMPT8 + (
+    " planning = a long request with several separate parts that need several steps or tools, for example "
+    "planning a semester or a reading list, or asking to find papers AND cite them AND check a university rule "
+    "in one message. Choose planning when the request asks for three or more separate things. "
+    "A single question about one policy or one paper is NOT planning.")
+
+
+class Classification9(BaseModel):
+    intent: Intent9 = Field(description="The single best category for the request")
+
+
+classifier9 = model.with_structured_output(Classification9)
+
+
+def classify9(state: State) -> dict:
+    result = classifier9.invoke([SystemMessage(CLASSIFY_PROMPT9)] + recent_messages(state))
+    return {"intent": result.intent}

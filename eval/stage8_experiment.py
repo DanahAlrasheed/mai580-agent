@@ -8,7 +8,7 @@ from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.errors import GraphRecursionError
 from app.llm import model
-from app.graph import build_graph
+from app.graph import build_stage8_graph
 from app.state import Context
 from app.rag import retrieve_docs
 
@@ -58,9 +58,9 @@ def run(graph, question):
     return answer, passages, sources, called, tokens
 
 
-VERSIONS = {"No RAG": build_graph(policy_route="none"),
-            "Workflow RAG": build_graph(policy_route="workflow"),
-            "Agentic RAG": build_graph(policy_route="agentic")}
+VERSIONS = {"No RAG": build_stage8_graph(policy_route="none"),
+            "Workflow RAG": build_stage8_graph(policy_route="workflow"),
+            "Agentic RAG": build_stage8_graph(policy_route="agentic")}
 out = ["# Stage 8 experiment\n",
        "Corpus: 14 sample policy files in `data/policies/` (written for this project, not official rules). "
        "Questions: 15 with a known source file and fact, plus 3 whose answer is not in the corpus "
