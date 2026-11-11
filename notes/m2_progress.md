@@ -42,3 +42,29 @@ Danah Al-Rasheed - Use case B: Research Assistant - repo `DanahAlrasheed/mai580-
 3. Why must `user_id` come from the context and not from the conversation? If the user id were part of the chat text, the user (or text injected in a paper abstract or a tool result) could write "my id is s999" and make the agent read or overwrite another student's profile. The context is set by the application after login, so the model cannot choose or change whose memory is read; it only sees the profile that `load_profile` loaded. This is the access boundary between users.
 
 **Limitation that remains:** the store is `InMemoryStore`, so profiles are lost when the program stops (only the checkpointed threads survive in `memory.db`); the agent knows the user but not the rules, so policy answers are still not grounded (Stage 8 adds retrieval).
+
+## Stage 8 - Retrieval (RAG)
+
+**What I built:** a corpus of 14 Markdown policy files in `data/policies/` (withdrawal, thesis, plagiarism, AI use, citation style, IRB, data, authorship, library, funding, supervisor, leave, grade appeals, extensions). They are sample regulations I wrote for this project, modelled on typical graduate rules; they are not official rules of the university (`data/README_policies.txt`). `app/rag.py` cuts them into overlapping chunks that keep their file name as `source`, embeds them (`text-embedding-3-small`) in an `InMemoryVectorStore`, and exposes `retrieve_docs` and the tool `search_policies`. The graph got a new intent `policy` (new classifier prompt, because the old one called "which citation style is required" a citation question) and two ways to use retrieval, selected by `build_graph(policy_route=...)`: **workflow RAG** (`policy -> retrieve -> grounded_answer`: always retrieve, then answer only from the passages with `[file.md]` citations) and **agentic RAG** (`policy -> agent`, which may call `search_policies` itself). `search_policies` is added to the agent's tools in every mode except `none`, which is the no-RAG baseline. New state field `retrieved_docs`. Tests: `tests/test_stage08.py`. Total: 32 tests pass.
+
+**Experiment (`eval/stage8_results.md`)**: 15 labelled policy questions (known source file and fact) + 3 whose answer is not in the corpus.
+| | No RAG | Workflow RAG | Agentic RAG |
+|---|---|---|---|
+| Correct fact in answer | 4/15 | 15/15 | 15/15 |
+| Right source retrieved | 0/15 | 15/15 | 15/15 |
+| Citation `[file.md]` correct | 0/15 | 15/15 | 10/15 |
+| Grounded (judged by the model) | 0/15 | 15/15 | 15/15 |
+| Says "I do not know" (3 unanswerable) | 0/3 | 3/3 | 3/3 |
+| Called the search tool | 0 | 0 (always retrieves) | 15/15 (and 3/3 on the unanswerable ones) |
+| Tokens per question | 654 | 1,131 | 2,588 |
+- Without retrieval, 4 of 15 facts were right and those are the ones a model can guess (APA, disclose AI use, supervisor is corresponding author, zero for plagiarism). It never said "I do not know" for the 3 unanswerable questions.
+- Both RAG versions got every fact, every source and every groundedness check right. The difference is cost and citations: agentic RAG used 2.3x the tokens of workflow RAG (2,588 vs 1,131 per question; the agent loop plus the classifier and `remember`), and 5 of its 15 answers did not cite the right source in my `[file.md]` format (workflow: 0 misses). I did not open those 5 answers to see how they cited, so I do not know whether the source was missing or written differently.
+- Honest limits: groundedness was judged by the same model (gpt-4.1-mini), not by a person; only 3 unanswerable questions; the corpus is small and I wrote both the documents and the questions, so a hit rate of 15/15 is an easy test.
+- Chunk size (retrieval only, top 4): 400/75 gives 36 chunks, 800/150 gives 22 and 1600/300 gives 14. The hit rate and "fact text in the top 4" were 15/15 for all three sizes, so on this corpus chunk size did not change the hit rate. It changed the variety of the top 4: 2.7 different files with 400, 3.6 with 800, 4.0 with 1600. Small chunks let several pieces of the same file fill the top 4.
+
+**Reflect**
+1. When is workflow RAG better than agentic RAG? When the question type is known (here the router already finds `policy`): workflow RAG is predictable and cheaper (1,131 vs 2,588 tokens per question), always shows sources, and in my run cited correctly 15/15 vs 10/15. Agentic RAG is better when the agent must decide whether retrieval is needed or must search more than once (for example a question about a paper and a rule at the same time), because it can pick tools and refine its query. On this test it gave no accuracy gain, only flexibility, at more than twice the cost.
+2. How did chunk size change the hit rate? It did not: 15/15 at 400, 800 and 1600 characters, because every policy file is short (about 650 characters on average) so even the biggest chunk is about one file. What changed was the diversity of the results: with 400-character chunks the top 4 held 2.7 different files on average against 4.0 with 1600, so a question that needs two documents could lose one of them. Bigger chunks put more unrelated text in the prompt. My test is too easy to separate the sizes; longer documents would be needed.
+3. What should the agent do when retrieval returns nothing relevant? Say that it does not know, not cite any source, and point the student to the right office instead of guessing. A vector search always returns the 4 nearest chunks, even if none is relevant, so the model has to decide from the text; in my run both RAG versions did this correctly 3/3 while the no-RAG version never did. A stronger design would also use a similarity score threshold, so that irrelevant chunks are not shown to the model at all.
+
+**Limitation that remains:** long multi-part requests (a policy question plus papers plus a plan) still make the agent wander or drop parts. Stage 9 adds planning.

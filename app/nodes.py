@@ -173,3 +173,63 @@ def remember(state: State, runtime: Runtime[Context]) -> dict:
         "Ignore facts about other people and anything the student did not say.")] + talk)
     runtime.store.put(ns, "profile", new.model_dump())
     return {}
+
+
+# ---- Stage 8: retrieval (RAG) over the policy documents ---------------------
+from app.rag import retrieve_docs, search_policies
+
+TOOLS8 = TOOLS + [search_policies]            # the agent can also retrieve on its own (agentic RAG)
+model_with_tools8 = model.bind_tools(TOOLS8)
+
+Intent8 = Literal["find_papers", "paper_details", "citation", "reading_help", "policy", "other"]
+
+CLASSIFY_PROMPT8 = (
+    "Classify the user's latest request. "
+    "find_papers = looking for papers on a topic; "
+    "paper_details = questions about one specific paper (authors, ID, summary, whether it exists); "
+    "citation = citing a paper, formatting a reference or checking a citation; "
+    "reading_help = how to read, understand or organise research; "
+    "policy = what the university or the program requires, allows or limits: rules, deadlines, "
+    "fees, limits, approvals, procedures (withdrawal, thesis format, plagiarism, AI tools, ethics approval, "
+    "data storage, authorship, library access, funding, supervisors, leave, grade appeals, extensions); "
+    "other = greetings or anything else. Rules: if the request names or asks about a specific paper, "
+    "comparing papers, or whether a paper exists, choose paper_details. If the user asks for "
+    "recommendations to read on a topic, choose find_papers. Questions about what the university "
+    "requires (for example which citation style is required, or whether AI tools are allowed) are "
+    "policy, even when they mention citations, papers or AI. Choose other only for greetings, thanks, "
+    "or topics unrelated to research and university rules.")
+
+
+class Classification8(BaseModel):
+    intent: Intent8 = Field(description="The single best category for the request")
+
+
+classifier8 = model.with_structured_output(Classification8)
+
+
+def classify8(state: State) -> dict:
+    result = classifier8.invoke([SystemMessage(CLASSIFY_PROMPT8)] + recent_messages(state))
+    return {"intent": result.intent}
+
+
+def retrieve(state: State) -> dict:
+    return {"retrieved_docs": retrieve_docs(state["messages"][-1].content)}
+
+
+def grounded_answer(state: State) -> dict:
+    context = "\n\n".join(f"[{d['source']}] {d['text']}" for d in state["retrieved_docs"])
+    system = SystemMessage(
+        "Answer ONLY from the sources below. Cite every claim as [source]. "
+        "If the sources do not contain the answer, say you do not know.\n\n" + context + profile_note(state))
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
+
+
+def agent8(state: State) -> dict:
+    system = SystemMessage(
+        "You are a research assistant. Use the paper tools for paper facts (IDs, authors, years, "
+        "citations) and never invent papers. For questions about university regulations call "
+        "search_policies, answer only from the passages it returns, and cite the source file in "
+        "square brackets, for example [withdrawal.md]. If the passages do not contain the answer, say "
+        "you do not know. You may call several tools one after another. Stop calling tools once you "
+        "can answer. If a tool finds nothing, say so." + profile_note(state))
+    return {"messages": [model_with_tools8.invoke([system] + recent_messages(state))]}

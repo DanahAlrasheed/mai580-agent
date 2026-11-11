@@ -3,12 +3,12 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.messages import HumanMessage
 from langgraph.store.memory import InMemoryStore
-from app.graph import build_graph, build_stage6_graph
+from app.graph import build_stage7_graph, build_stage6_graph
 from app.state import Context
 from app.nodes import NAMESPACE
 
 store = InMemoryStore()
-g7 = build_graph(store=store)
+g7 = build_stage7_graph(store=store)
 out = ["# Stage 7 experiment\n"]
 
 

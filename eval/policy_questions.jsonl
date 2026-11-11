@@ -1,0 +1,18 @@
+{"q": "What is the last week I can withdraw from a course without a penalty?", "source": "withdrawal.md", "facts": ["week 10", "10th week"], "kind": "answerable"}
+{"q": "How much tuition is refunded if I withdraw from a course in week 3?", "source": "withdrawal.md", "facts": ["50%", "half"], "kind": "answerable"}
+{"q": "How many pages can my thesis have?", "source": "thesis_submission.md", "facts": ["80"], "kind": "answerable"}
+{"q": "What similarity percentage is allowed in a thesis?", "source": "thesis_submission.md", "facts": ["15%", "15 percent"], "kind": "answerable"}
+{"q": "What happens on a first plagiarism offence?", "source": "academic_integrity.md", "facts": ["zero"], "kind": "answerable"}
+{"q": "Do I have to say that I used an AI tool like ChatGPT in my assignment?", "source": "generative_ai_use.md", "facts": ["statement", "disclos"], "kind": "answerable"}
+{"q": "Which citation style must I use in my MAI courses?", "source": "citation_style.md", "facts": ["APA"], "kind": "answerable"}
+{"q": "How long does an IRB full review take for a survey of students?", "source": "research_ethics_irb.md", "facts": ["15 working", "15 business", "15 days"], "kind": "answerable"}
+{"q": "How long must I keep my research data?", "source": "data_management.md", "facts": ["5 years", "five years"], "kind": "answerable"}
+{"q": "Who is the corresponding author when I publish a paper from my thesis?", "source": "authorship.md", "facts": ["supervisor"], "kind": "answerable"}
+{"q": "How many free interlibrary loan requests do I get per semester?", "source": "library_access.md", "facts": ["20", "twenty"], "kind": "answerable"}
+{"q": "How much funding can I get to attend a conference?", "source": "conference_funding.md", "facts": ["5,000", "5000"], "kind": "answerable"}
+{"q": "Until when can I change my supervisor without special approval?", "source": "supervisor_changes.md", "facts": ["second semester", "2nd semester"], "kind": "answerable"}
+{"q": "How many semesters of leave of absence can I take in the whole program?", "source": "leave_of_absence.md", "facts": ["2 semesters", "two semesters"], "kind": "answerable"}
+{"q": "How many days do I have to ask for a grade review after the grade is posted?", "source": "grading_appeals.md", "facts": ["5 working days", "five working days", "5 days"], "kind": "answerable"}
+{"q": "What is the parking fee for graduate students?", "source": null, "facts": [], "kind": "none"}
+{"q": "What is the minimum GPA needed to keep a scholarship?", "source": null, "facts": [], "kind": "none"}
+{"q": "Can I bring my pet to the library?", "source": null, "facts": [], "kind": "none"}

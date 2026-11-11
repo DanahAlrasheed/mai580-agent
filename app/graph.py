@@ -1,7 +1,8 @@
 from langgraph.graph import StateGraph, START, END
 from app.state import State
 from app.state import Context
-from app.nodes import (load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
+from app.nodes import (classify8, retrieve, grounded_answer, agent8, TOOLS8,
+                       load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
 from app.tools import TOOLS
@@ -107,7 +108,7 @@ def build_stage6_graph(checkpointer=None):
     return _react_builder().compile(checkpointer=checkpointer or InMemorySaver())
 
 
-def build_graph(checkpointer=None, store=None):
+def build_stage7_graph(checkpointer=None, store=None):
     """Stage 7: Stage 6 plus long-term memory.
     START -> load_profile -> classify -> (agent <-> tools | answer_general) -> remember -> END
     Every call needs a thread_id in the config and context=Context(user_id=...)."""
@@ -128,6 +129,39 @@ def build_graph(checkpointer=None, store=None):
     )
     builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: "remember"})
     builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
+
+
+def build_graph(checkpointer=None, store=None, policy_route="workflow"):
+    """Stage 8: Stage 7 plus retrieval over the policy documents.
+    policy_route="workflow": policy -> retrieve -> grounded_answer (always retrieves, one extra step)
+    policy_route="agentic":  policy -> agent, which decides whether to call search_policies
+    policy_route="none":     policy -> answer_general (no retrieval; the baseline for the experiment)
+    In all modes the agent also has the search_policies tool, except "none" which has no policy route."""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", classify8)
+    builder.add_node("agent", agent8)
+    builder.add_node("tools", ToolNode(TOOLS8))
+    builder.add_node("retrieve", retrieve)
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node("answer_general", answer_general)
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    policy_target = {"workflow": "retrieve", "agentic": "agent", "none": "answer_general"}[policy_route]
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "policy": policy_target, "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", "remember")
     builder.add_edge("answer_general", "remember")
     builder.add_edge("remember", END)
     return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())

@@ -25,6 +25,7 @@ langgraph-checkpoint-sqlite==3.1.2
 langgraph-prebuilt==1.1.0
 langgraph-sdk==0.4.7
 langsmith==0.14.8
+numpy==2.5.4
 openai==3.31.0
 orjson==3.13.0
 ormsgpack==1.12.2
