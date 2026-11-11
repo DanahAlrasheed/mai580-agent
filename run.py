@@ -1,28 +1,48 @@
 import uuid
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.store.memory import InMemoryStore
 from app.graph import build_graph, run_with_budget
+from app.state import Context
+from app.nodes import NAMESPACE
 
 
 def new_config():
     return {"configurable": {"thread_id": str(uuid.uuid4())}}
 
 
-with SqliteSaver.from_conn_string("memory.db") as saver:    # saved to a file: survives a restart
-    graph = build_graph(checkpointer=saver)
+# The store is in memory: it is shared by all threads of this run, but it is empty after a restart.
+# The checkpointer is a file (memory.db), so a thread itself survives a restart.
+store = InMemoryStore()
+user_id = input("user id (set by the app, e.g. s123)> ").strip() or "s123"
+context = Context(user_id=user_id)
+
+with SqliteSaver.from_conn_string("memory.db") as saver:
+    graph = build_graph(checkpointer=saver, store=store)
     config = new_config()
-    print("Commands: /new = new thread, /state = show saved state, exit")
+    print("Commands: /new = new thread, /state = thread state, /profile = long-term profile, "
+          "/forget = delete my profile, exit")
     while True:
-        question = input("you> ").strip()
+        question = input(f"{user_id}> ").strip()
         if question in {"exit", "quit"}:
             break
         if question == "/new":
             config = new_config()
-            print("(new thread: the agent starts fresh)")
+            print("(new thread: the conversation is empty, the profile is kept)")
             continue
         if question == "/state":
             print(graph.get_state(config).values)
             print("saved steps in this thread:", len(list(graph.get_state_history(config))))
             continue
-        result = run_with_budget(graph, {"messages": [HumanMessage(question)]}, config=config)
+        if question == "/profile":
+            item = store.get((NAMESPACE, user_id), "profile")
+            print(item.value if item else "(no profile)")
+            continue
+        if question == "/forget":
+            store.delete((NAMESPACE, user_id), "profile")
+            config = new_config()      # the old thread still holds the messages, so leave it
+            print("(profile deleted and a new thread started)")
+            continue
+        result = run_with_budget(graph, {"messages": [HumanMessage(question)]},
+                                 config=config, context=context)
         print("agent>", result["messages"][-1].content)

@@ -74,7 +74,7 @@ def route_by_intent(state: State) -> str:
 
 
 def _answer(state: State, system: str) -> dict:
-    reply = model.invoke([SystemMessage(system)] + recent_messages(state))
+    reply = model.invoke([SystemMessage(system + profile_note(state))] + recent_messages(state))
     return {"messages": [reply]}
 
 
@@ -108,7 +108,7 @@ def agent(state: State) -> dict:
         "You are a research assistant. Use the tools for paper facts (IDs, authors, years, "
         "citations) and never invent papers. You may call several tools one after another when a "
         "step needs the result of an earlier one. Stop calling tools once you can answer. "
-        "If a tool finds nothing, say so.")
+        "If a tool finds nothing, say so." + profile_note(state))
     return {"messages": [model_with_tools.invoke([system] + recent_messages(state))]}
 
 
@@ -128,3 +128,48 @@ def recent_messages(state: State) -> list:
         return state["messages"]
     return trim_messages(state["messages"], strategy="last", max_tokens=MAX_HISTORY,
                          token_counter=len, start_on="human", include_system=True)
+
+
+# ---- Stage 7: long-term memory (a store keyed by user, not by thread) ------
+from langgraph.runtime import Runtime
+from langchain_core.messages import HumanMessage
+from app.state import Context
+
+NAMESPACE = "students"      # the store key for a user is (NAMESPACE, user_id)
+
+
+class Profile(BaseModel):
+    programme: str | None = None
+    completed: list[str] = []
+    preferences: list[str] = []
+
+
+extractor = model.with_structured_output(Profile)
+
+
+def profile_note(state: State) -> str:
+    """Text added to the system prompt when the store already knows something about the user."""
+    profile = state.get("profile") or {}
+    if not any(profile.values()):
+        return ""
+    return ("\n\nKnown facts about this student (long-term memory): "
+            f"{profile}. Use them when relevant and follow the stated preferences.")
+
+
+def load_profile(state: State, runtime: Runtime[Context]) -> dict:
+    item = runtime.store.get((NAMESPACE, runtime.context.user_id), "profile")
+    return {"profile": item.value if item else {}}
+
+
+def remember(state: State, runtime: Runtime[Context]) -> dict:
+    ns = (NAMESPACE, runtime.context.user_id)
+    old = runtime.store.get(ns, "profile")
+    # only what the student and the assistant said: tool calls and tool results are left out
+    talk = [m for m in state["messages"]
+            if isinstance(m, HumanMessage) or (isinstance(m, AIMessage) and not m.tool_calls)][-6:]
+    new = extractor.invoke([SystemMessage(
+        f"Current profile: {old.value if old else {}}. Update it with any new facts "
+        "the student stated about themselves. Keep existing facts unless the student corrected them. "
+        "Ignore facts about other people and anything the student did not say.")] + talk)
+    runtime.store.put(ns, "profile", new.model_dump())
+    return {}

@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import Annotated
 from typing_extensions import TypedDict
 from langchain_core.messages import AnyMessage
@@ -9,4 +10,11 @@ class State(TypedDict, total=False):
     analysis: str   # Stage 2: what the user is really asking
     draft: str      # Stage 2: first answer before review
     intent: str     # Stage 3: label chosen by the classifier
+    profile: dict   # Stage 7: long-term facts about the user, loaded from the store
     # later stages add fields here — never create a second state class
+
+
+@dataclass
+class Context:
+    """Run-time context (Stage 7). Set by the app after login, never by the model."""
+    user_id: str

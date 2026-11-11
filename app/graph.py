@@ -1,12 +1,14 @@
 from langgraph.graph import StateGraph, START, END
 from app.state import State
-from app.nodes import (call_model, analyze, generate, review, classify, route_by_intent,
+from app.state import Context
+from app.nodes import (load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
 from app.tools import TOOLS
 from langchain_core.messages import AIMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.store.memory import InMemoryStore
 from langgraph.prebuilt import ToolNode, tools_condition
 
 
@@ -100,14 +102,40 @@ def build_stage5_graph():
     return _react_builder().compile()
 
 
-def build_graph(checkpointer=None):
+def build_stage6_graph(checkpointer=None):
     """Stage 6: the same graph with short-term memory. Every call needs a thread_id in the config."""
     return _react_builder().compile(checkpointer=checkpointer or InMemorySaver())
 
 
-def run_with_budget(graph, inputs, limit=12, config=None):
+def build_graph(checkpointer=None, store=None):
+    """Stage 7: Stage 6 plus long-term memory.
+    START -> load_profile -> classify -> (agent <-> tools | answer_general) -> remember -> END
+    Every call needs a thread_id in the config and context=Context(user_id=...)."""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("load_profile", load_profile)
+    builder.add_node("classify", classify)
+    builder.add_node("agent", agent)
+    builder.add_node("tools", ToolNode(TOOLS))
+    builder.add_node("answer_general", answer_general)
+    builder.add_node("remember", remember)
+    builder.add_edge(START, "load_profile")
+    builder.add_edge("load_profile", "classify")
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: "remember"})
+    builder.add_edge("tools", "agent")
+    builder.add_edge("answer_general", "remember")
+    builder.add_edge("remember", END)
+    return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
+
+
+def run_with_budget(graph, inputs, limit=12, config=None, context=None):
     """Invoke with a step budget; return a polite message instead of crashing when it runs out."""
     try:
-        return graph.invoke(inputs, {**(config or {}), "recursion_limit": limit})
+        return graph.invoke(inputs, {**(config or {}), "recursion_limit": limit}, context=context)
     except GraphRecursionError:
         return {"messages": [AIMessage("I could not finish this request within my step budget.")]}

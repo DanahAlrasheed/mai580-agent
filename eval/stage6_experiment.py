@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import HumanMessage
 from app import nodes
-from app.graph import build_graph, build_stage5_graph
+from app.graph import build_stage6_graph, build_stage5_graph
 
 CONVO = ["My name is Sara and I am researching agentic RAG.",
          "I prefer very short answers.",
@@ -25,7 +25,7 @@ def say(graph, q, thread=None):
 
 
 # ---- A: three setups --------------------------------------------------------
-g5, g6 = build_stage5_graph(), build_graph()
+g5, g6 = build_stage5_graph(), build_stage6_graph()
 setups = {
     "No checkpointer (Stage 5 graph)": [say(g5, q) for q in CONVO],
     "Checkpointer, same thread": [say(g6, q, "exp-same") for q in CONVO],
@@ -62,7 +62,7 @@ LONG = ["In one sentence, what is ReAct?", "Who wrote it?", "In what year?", "Wh
 
 def run_long(max_history):
     nodes.MAX_HISTORY = max_history
-    g = build_graph()
+    g = build_stage6_graph()
     thread = f"long-{max_history}"
     per_turn, answers = [], []
     for q in LONG:

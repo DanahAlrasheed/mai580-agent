@@ -2,7 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-from app.graph import build_stage1_graph, build_graph
+from app.graph import build_stage1_graph, build_stage4_graph
 from app.llm import model
 from app.tools import TOOLS, check_citation
 
@@ -26,7 +26,7 @@ def tools_called(msgs):
     return [c["name"] for m in msgs if isinstance(m, AIMessage) for c in (m.tool_calls or [])]
 
 
-g1, g4 = build_stage1_graph(), build_graph()
+g1, g4 = build_stage1_graph(), build_stage4_graph()
 out = ["# Stage 4 experiment: tools vs no tools\n",
        "| # | Question | S1 correct | S4 correct | Tools called (S4) |", "|---|---|---|---|---|"]
 details = []
