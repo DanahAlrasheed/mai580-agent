@@ -274,7 +274,8 @@ COMPLEXITY_PROMPT = (
     "complex = several separate parts, or steps where one result decides the next: finding papers AND citing "
     "them AND checking a rule, comparing papers, building a reading list, planning. "
     "An arXiv ID, a citation or a university rule always needs a lookup, even when the question is short, "
-    "because they cannot be trusted from memory.")
+    "because they cannot be trusted from memory. Saving, adding or bookmarking a paper in the reading list "
+    "is always complex: the paper must be looked up first and then saved, and the second step depends on the first.")
 
 complexity_llm = model.with_structured_output(Complexity)
 
@@ -291,4 +292,72 @@ def route_by_complexity(state: State) -> str:
 def direct_answer(state: State) -> dict:
     """The cheapest architecture: one model call, no tools, no documents."""
     system = SystemMessage("You are a friendly research assistant. Answer briefly." + profile_note(state))
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
+
+
+# ---- Stage 11: human approval before a write tool runs ------------------------
+import os
+from langchain_core.messages import ToolMessage
+from langgraph.types import interrupt, Command
+from app.tools import save_to_reading_list, WRITE_TOOLS
+
+TOOLS11 = TOOLS8 + [save_to_reading_list]
+model_with_tools11 = model.bind_tools(TOOLS11)
+
+
+def agent11(state: State) -> dict:
+    system = SystemMessage(
+        "You are a research assistant. Use the paper tools for paper facts (IDs, authors, years, "
+        "citations) and never invent papers. For questions about university regulations call "
+        "search_policies, answer only from the passages it returns, and cite the source file in "
+        "square brackets, for example [withdrawal.md]. If the passages do not contain the answer, say "
+        "you do not know. To save a paper to the reading list call save_to_reading_list with its arXiv ID, "
+        "but only when the user asked to save, add or bookmark it; look the ID up first if you only have a "
+        "title. A person will be asked to approve every save. If a save is rejected, do not retry it: "
+        "tell the user it was not saved. You may call several tools one after another. Stop calling tools "
+        "once you can answer. If a tool finds nothing, say so." + profile_note(state))
+    return {"messages": [model_with_tools11.invoke([system] + recent_messages(state))]}
+
+
+def route_after_agent(state: State) -> str:
+    """Replaces tools_condition: write tools go through the approval node, read-only calls go straight to tools."""
+    last = state["messages"][-1]
+    if not getattr(last, "tool_calls", None):
+        return "__end__"
+    if any(c["name"] in WRITE_TOOLS for c in last.tool_calls):
+        return "approval"
+    return "tools"
+
+
+def approval(state: State) -> Command:
+    """Pauses before the tool calls run. On resume LangGraph runs this node again from its first line,
+    so nothing with a side effect may happen above interrupt()."""
+    if os.getenv("SHOW_APPROVAL_RERUN"):
+        print("   [approval node started]")      # Stage 11 task 4: this prints twice for one approval (pause + resume)
+    last = state["messages"][-1]
+    decision = interrupt({
+        "question": "Approve these actions?",
+        "tool_calls": [{"id": c["id"], "name": c["name"], "args": c["args"]} for c in last.tool_calls],
+    })
+    if decision["action"] == "approve":
+        return Command(goto="tools")
+    if decision["action"] == "edit":
+        new = decision["tool_calls"]          # [{"name":..., "args":...}, ...], same number and order as the originals
+        if len(new) == len(last.tool_calls):
+            calls = [{"name": n["name"], "args": n["args"], "id": o["id"], "type": "tool_call"}
+                     for n, o in zip(new, last.tool_calls)]
+            edited = last.model_copy(update={"tool_calls": calls})     # same message id: add_messages replaces it
+            return Command(goto="tools", update={"messages": [edited]})
+        decision = {"action": "reject", "reason": "the edit changed the number of actions"}
+    rejection = [ToolMessage(f"Rejected by advisor: {decision.get('reason', '')}", tool_call_id=c["id"])
+                 for c in last.tool_calls]
+    return Command(goto="agent", update={"messages": rejection})
+
+
+def final_answer11(state: State) -> dict:
+    """The last step of the fixed workflow has no tools, so it must not claim an action that no tool performed."""
+    system = SystemMessage(
+        "You have no tools in this step. Report only what the tool results in the conversation show. "
+        "Never say that you saved, added or bookmarked a paper unless a tool message says 'MOCK: saved'. "
+        "If the user asked to save something and no such tool message exists, say plainly that nothing was saved.")
     return {"messages": [model.invoke([system] + recent_messages(state))]}

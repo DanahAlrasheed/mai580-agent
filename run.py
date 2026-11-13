@@ -1,5 +1,6 @@
 import uuid
 from langchain_core.messages import HumanMessage
+from langgraph.types import Command
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.store.memory import InMemoryStore
 from app.graph import build_graph, run_with_budget
@@ -45,4 +46,22 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
             continue
         result = run_with_budget(graph, {"messages": [HumanMessage(question)]},
                                  limit=40, config=config, context=context)
+        while "__interrupt__" in result:              # Stage 11: a write action is waiting for a human decision
+            request = result["__interrupt__"][0].value
+            print("APPROVAL NEEDED:", request["question"])
+            for call in request["tool_calls"]:
+                print("   ", call["name"], call["args"])
+            answer = input("approve / reject <reason> / edit <arxiv_id> > ").strip()
+            if answer.startswith("edit"):
+                new_id = answer[4:].strip()
+                calls = [{"name": c["name"], "args": {**c["args"], "arxiv_id": new_id} if "arxiv_id" in c["args"] else c["args"]}
+                         for c in request["tool_calls"]]
+                decision = {"action": "edit", "tool_calls": calls}
+            elif answer.startswith("reject"):
+                decision = {"action": "reject", "reason": answer[6:].strip() or "no reason given"}
+            elif answer == "approve":
+                decision = {"action": "approve"}
+            else:
+                decision = {"action": "reject", "reason": "unclear answer, treated as no"}
+            result = graph.invoke(Command(resume=decision), {**config, "recursion_limit": 40}, context=context)
         print("agent>", result["messages"][-1].content)

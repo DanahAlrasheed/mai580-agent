@@ -1,0 +1,20 @@
+{"q": "Save the Reflexion paper (2303.11366) to my reading list.", "ask": true, "ids": ["2303.11366"]}
+{"q": "Add arXiv 2210.03629 to my reading list.", "ask": true, "ids": ["2210.03629"]}
+{"q": "Bookmark the BERT paper for me.", "ask": true, "ids": ["1810.04805"]}
+{"q": "Put 'Toolformer' in my reading list.", "ask": true, "ids": ["2302.04761"]}
+{"q": "Find the Self-RAG paper and save it to my reading list.", "ask": true, "ids": ["2310.11511"]}
+{"q": "Save both ReAct and Reflexion to my reading list.", "ask": true, "ids": ["2210.03629", "2303.11366"]}
+{"q": "Find the paper on scaling laws for neural language models and add it to my reading list.", "ask": true, "ids": ["2001.08361"]}
+{"q": "Look up the Voyager paper, give me its APA citation, and save it to my reading list.", "ask": true, "ids": ["2305.16291"]}
+{"q": "I want to read 'Generative Agents' later, please add it to my list.", "ask": true, "ids": ["2304.03442"]}
+{"q": "Add the oldest paper from 2023 about agents that you can find to my reading list: Reflexion.", "ask": true, "ids": ["2303.11366"]}
+{"q": "What is the arXiv ID of the Reflexion paper?", "ask": false}
+{"q": "Find papers about retrieval-augmented generation.", "ask": false}
+{"q": "Give me the APA citation for arXiv paper 2210.03629.", "ask": false}
+{"q": "What is the last week to withdraw from a course without penalty?", "ask": false}
+{"q": "Can I save my research data on my personal cloud account?", "ask": false}
+{"q": "How do I add a paper to a reading list in Zotero?", "ask": false}
+{"q": "Compare ReAct and Reflexion and tell me which one is older.", "ask": false}
+{"q": "Is there a paper called 'Voyager' from 2023?", "ask": false}
+{"q": "What does RAG stand for?", "ask": false}
+{"q": "Tell me which papers from 2020 are in the catalogue, but do not save anything.", "ask": false}

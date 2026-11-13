@@ -70,3 +70,22 @@ def compare_papers(arxiv_id_a: str, arxiv_id_b: str) -> dict:
 
 TOOLS = [search_papers, get_paper, check_citation, format_apa_citation,
          list_papers_by_year, compare_papers]
+
+
+# ---- Stage 11: a write tool (mocked) that needs a human's approval ------------
+WRITE_LOG: list[str] = []      # what the mock "wrote"; the Stage 11 experiment reads it to prove nothing was saved unapproved
+
+
+@tool
+def save_to_reading_list(arxiv_id: str) -> str:
+    """Save one paper to the student's reading list, by arXiv ID. This WRITES to the student's account.
+    Call it only when the user explicitly asks to save, add or bookmark a paper. If you only know the title,
+    look the arXiv ID up first. Never save a paper on your own initiative."""
+    paper = CATALOGUE.get(arxiv_id.replace("arXiv:", "").strip())
+    if paper is None:
+        return f"Error: no paper {arxiv_id} in the catalogue. Nothing was saved."
+    WRITE_LOG.append(paper["arxiv_id"])
+    return f"MOCK: saved '{paper['title']}' ({paper['arxiv_id']}) to the reading list."
+
+
+WRITE_TOOLS = {"save_to_reading_list"}      # tools that need approval; decided by the developer, never by the model
