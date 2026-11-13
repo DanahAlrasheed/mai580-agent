@@ -96,3 +96,41 @@ Danah Al-Rasheed - Use case B: Research Assistant - repo `DanahAlrasheed/mai580-
 2. Why does `past_steps` need a reducer and `plan` does not? Each executor run returns only the one new (step, result) pair. Without a reducer that update would replace the list and only the last step would be remembered, so the replanner would believe nothing else was done; `operator.add` joins the new pair to the old list. `plan` is different: the replanner always writes the complete list of remaining steps, so replacing it is exactly right, and an empty list means done. If `plan` were appended, finished steps would stay in it and the loop would never end.
 
 **Limitation that remains:** every request that the router calls "planning" pays for the heaviest architecture, and on my test that was often not worth it. Stage 10 chooses the architecture per request.
+
+
+## Stage 10 - Hybrid architecture
+
+**What I built.** `app/graph.py` now has one builder per architecture: `build_direct_graph` (one model call), `build_workflow_graph` (Stage 8/4 fixed pipeline: classify, then one path; one tool round at most, no loop), `build_agent_graph` (plain ReAct loop, all 7 tools) and `build_hybrid_graph`. The hybrid is `classify_complexity` (structured output `Complexity(level=simple|predictable|complex)`, `route_by_complexity`) followed by `direct_answer`, the `workflow` compiled subgraph, or the `planner` (the Stage 9 plan-execute-replan sub-flow). All of them share the same `State` (one new field, `complexity`). The planner is a node that wraps a compiled graph and invokes it on its own, not a mounted subgraph, so `past_steps` starts empty on every request instead of growing across turns. `build_graph()` is now the hybrid with memory (used by `run.py`); the Stage 9 graph is kept as `build_stage9_graph`. Besides the four required versions I added `hybrid_agent` (same router, but complex goes to the plain ReAct loop), because Stage 9 had shown the planner losing to the loop. Tests (`tests/test_stage10.py`, 50 passed in total): the router on one simple, one predictable and one complex request (the tutorial's examples are about course registration, so I wrote the same three levels for the research assistant), the router function, all builders compile, the hybrid has one branch per level, a simple request calls no tool, and a predictable request is answered from the policy.
+
+**Experiment** (`eval/stage10_experiment.py`, requests in `eval/requests10.jsonl`, answers in `eval/stage10_answers.md`). 30 requests, 10 per class, every request on 5 versions, one run each. Classes by what the request needs: simple = general knowledge, no lookup; predictable = one lookup (a catalogue record or one university rule); complex = several parts or dependent steps. A request succeeds when every expected keyword group appears in the answer. Tokens include the router, planner and nested runs. Cost uses an assumed gpt-4.1-mini list price ($0.40 per 1M input, $1.60 per 1M output tokens), which I did not check against the current price list.
+
+| Version | Success | Avg tokens | Avg cost (USD) | Avg s | Max s | Avg model calls |
+|---|---|---|---|---|---|---|
+| direct | 13/30 | 92 | 0.00010 | 1.2 | 2.3 | 1.0 |
+| workflow | 25/30 | 982 | 0.00051 | 2.9 | 5.5 | 2.4 |
+| agent | 30/30 | 1975 | 0.00094 | 3.2 | 6.9 | 2.3 |
+| hybrid (complex -> planner) | 26/30 | 2529 | 0.00132 | 6.1 | 25.2 | 4.8 |
+| hybrid_agent (complex -> loop) | 29/30 | 1941 | 0.00092 | 3.9 | 9.3 | 3.4 |
+
+By class (success / avg tokens / avg seconds):
+
+| Version | simple | predictable | complex |
+|---|---|---|---|
+| direct | 9/10 / 51 / 1.0 | 2/10 / 72 / 1.0 | 2/10 / 154 / 1.4 |
+| workflow | 9/10 / 654 / 2.1 | 10/10 / 951 / 2.8 | 6/10 / 1342 / 3.8 |
+| agent | 10/10 / 936 / 1.9 | 10/10 / 1462 / 2.6 | 10/10 / 3526 / 5.1 |
+| hybrid | 9/10 / 322 / 1.9 | 10/10 / 1223 / 4.0 | 7/10 / 6042 / 12.4 |
+| hybrid_agent | 9/10 / 322 / 1.8 | 10/10 / 1226 / 3.5 | 10/10 / 4274 / 6.4 |
+
+Router: 29/30 correct (all 10 simple, all 10 predictable, 9 of 10 complex). The chart is `eval/stage10_chart.png` (success against cost per 1,000 requests, one point per version).
+
+**Which version gives the best reliability for the cost?** On this test the plain agent loop: 30/30 at $0.94 per 1,000 requests. `hybrid_agent` is equal in cost ($0.92) with 29/30, so the router saved almost nothing overall. The workflow is the cheapest version that is still reliable on its own class (predictable: 10/10 at 951 tokens against 1,462 for the loop), but it fails on complex requests (6/10). Direct is the cheapest per request but only 13/30. The hybrid as the tutorial defines it (complex to the planner) was the worst of the three agentic options: lower success than the loop (26/30 against 30/30), about 40% higher cost and about twice the latency.
+
+**Reflect**
+
+1. Where did the hybrid lose to a single architecture, and why? The hybrid lost to the plain agent loop, on complex requests only: 7/10 against 10/10, at 6,042 tokens against 3,526 and 12.4 s against 5.1 s (one run took 25 s). All three failures (requests 21, 23, 30) have the same symptom: the answer got the paper part right but never looked up the university rule, and said the citation style or the funding "depends on your university" instead of calling `search_policies`. I did not read the planner traces for these three, so I do not know whether the plan left the policy step out or the replanner finished before it ran; the same planner weakness had already shown in Stage 9. Where the hybrid did win, it was by tokens on the easy classes: simple 322 against 936 tokens (about 66% less) and predictable 1,223 against 1,462 (16% less). On this 10/10/10 mix those savings were cancelled by the planner on the complex class, and the router call itself adds about 300 tokens to every request. Routing complex requests to the plain loop instead (`hybrid_agent`) removed the loss: 10/10 on complex.
+2. What does a misroute cost in each direction? Too simple is the expensive direction because it fails silently. Running the direct version on the predictable and complex classes gave 2/10 on each: for "Is there a 2022 paper called Chain-of-Thought Prompting..." it answered that the paper is from 2023 (the catalogue says 2022), for the withdrawal deadline it said "typically around week 6 to 8" (the policy says week 10), and for the citation style it asked which university I mean. It saves about 1,000 to 3,000 tokens and is confident and wrong. Too complex costs money and time but stays correct: the loop on simple requests used 936 tokens against 51 for direct (about 18 times) and 1.9 s against 1.0 s, and every answer was right. In my run the router did not send anything too simple; its one mistake went slightly too simple (request 28, leave of absence plus supervisor change, complex sent to predictable) and was harmless, because one policy retrieval covers both rules (1,120 tokens against 1,774 for the loop). The "too simple" figures come from running the direct version on those classes, not from real misroutes, so they are an upper bound for what a wrong router would do.
+
+**Limits and honest notes.** (a) Success is a keyword check, not a read of every answer. Request 9 ("Hi! What can you help me with?") failed for direct and both hybrids only because their generic reply did not contain "paper" or "research"; the answer is not wrong, so the strict numbers above may understate those versions by one. (b) One run per request and version; the same kind of request varies a lot between runs (for example hybrid_agent used between 2,876 and 5,923 tokens on different complex requests), so differences of one request are noise. (c) The 10/10/10 mix is my choice; with real traffic that is mostly simple questions the router would save more, and with mostly complex ones it would save less. (d) I wrote the router prompt knowing my three classes and my own test requests, so 29/30 is optimistic. (e) The workflow has no loop by design, so it cannot do dependent steps; that is why it fails on complex requests, not a bug. (f) Price is assumed, not checked.
+
+**Limitation that remains:** the agent can now act on the world (for example save a paper to a reading list, once that tool exists) without anyone approving it. Stage 11 adds human approval.

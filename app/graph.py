@@ -2,7 +2,7 @@ from langgraph.graph import StateGraph, START, END
 from app.state import State
 from app.state import Context
 from app.planning import build_plan_graph, make_plan_node
-from app.nodes import (classify9, classify8, retrieve, grounded_answer, agent8, TOOLS8,
+from app.nodes import (classify_complexity, route_by_complexity, direct_answer, classify9, classify8, retrieve, grounded_answer, agent8, TOOLS8,
                        load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
@@ -168,19 +168,111 @@ def build_stage8_graph(checkpointer=None, store=None, policy_route="workflow"):
     return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
 
 
-def build_agent_graph():
+def build_agent_graph(inherit_checkpoints=False):
     """The Stage 5 ReAct loop (agent <-> tools) with all tools, no classifier, no memory.
-    checkpointer=False: when it runs inside the executor it must not share the parent's checkpoints."""
+    Default checkpointer=False: when it runs inside the planner's executor it must not share the parent's
+    checkpoints. With inherit_checkpoints=True it is used directly as a node and shares the parent's
+    checkpointer (Stage 11 needs that for human approval inside the loop)."""
     builder = StateGraph(State)
     builder.add_node("agent", agent8)
     builder.add_node("tools", ToolNode(TOOLS8))
     builder.add_edge(START, "agent")
     builder.add_conditional_edges("agent", tools_condition)
     builder.add_edge("tools", "agent")
-    return builder.compile(checkpointer=False)
+    return builder.compile() if inherit_checkpoints else builder.compile(checkpointer=False)
 
 
-def build_graph(checkpointer=None, store=None, policy_route="workflow", planning_route="plan"):
+def build_direct_graph():
+    """Architecture 1: direct LLM. One node, no tools, no documents."""
+    builder = StateGraph(State)
+    builder.add_node("direct_answer", direct_answer)
+    builder.add_edge(START, "direct_answer")
+    builder.add_edge("direct_answer", END)
+    return builder.compile()
+
+
+def build_workflow_graph():
+    """Architecture 2: fixed workflow, no loop. Classify the intent, then one fixed path:
+    paper intents -> agent -> (one round of tools) -> final_answer; policy -> retrieve -> grounded_answer;
+    anything else -> answer_general. The number of model calls is bounded by the shape of the graph.
+    Compiled without a checkpointer argument, so it inherits the parent's when used as a node."""
+    builder = StateGraph(State)
+    builder.add_node("classify", classify8)
+    builder.add_node("agent", agent8)
+    builder.add_node("tools", ToolNode(TOOLS8))
+    builder.add_node("final_answer", final_answer)
+    builder.add_node("retrieve", retrieve)
+    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node("answer_general", answer_general)
+    builder.add_edge(START, "classify")
+    builder.add_conditional_edges(
+        "classify",
+        route_by_intent,
+        {"find_papers": "agent", "paper_details": "agent", "citation": "agent",
+         "policy": "retrieve", "reading_help": "answer_general", "other": "answer_general"},
+    )
+    builder.add_conditional_edges("agent", tools_condition)   # tool_calls -> "tools", else END
+    builder.add_edge("tools", "final_answer")
+    builder.add_edge("final_answer", END)
+    builder.add_edge("retrieve", "grounded_answer")
+    builder.add_edge("grounded_answer", END)
+    builder.add_edge("answer_general", END)
+    return builder.compile()
+
+
+def build_planner_node():
+    """Architecture 4's complex branch: the Stage 9 plan-execute-replan sub-flow, as a node.
+    It wraps a compiled graph and invokes it on its own instead of mounting it directly, so that
+    past_steps (an add-reducer) starts empty for every request instead of growing across turns."""
+    return make_plan_node(build_plan_graph(build_agent_graph()))
+
+
+def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", memory=True):
+    """Architecture 4 (Stage 10): classify the complexity, then run the cheapest architecture that fits.
+    START -> [load_profile] -> classify_complexity -> simple: direct_answer
+                                                   -> predictable: workflow (compiled subgraph)
+                                                   -> complex: planner (Stage 9)  [or agent_loop, see below]
+          -> [remember] -> END
+    complex_route="agent" sends complex requests to the plain ReAct loop instead of the planner
+    (an extra variant for the experiment). memory=False drops load_profile/remember and the checkpointer, so
+    the experiment compares only the architectures."""
+    builder = StateGraph(State, context_schema=Context)
+    builder.add_node("classify_complexity", classify_complexity)
+    builder.add_node("direct_answer", direct_answer)
+    builder.add_node("workflow", build_workflow_graph())
+    if complex_route == "planner":
+        builder.add_node("planner", build_planner_node())
+        complex_target = "planner"
+    else:
+        builder.add_node("agent_loop", build_agent_graph(inherit_checkpoints=True))
+        complex_target = "agent_loop"
+    end = "remember" if memory else END
+    if memory:
+        builder.add_node("load_profile", load_profile)
+        builder.add_node("remember", remember)
+        builder.add_edge(START, "load_profile")
+        builder.add_edge("load_profile", "classify_complexity")
+        builder.add_edge("remember", END)
+    else:
+        builder.add_edge(START, "classify_complexity")
+    builder.add_conditional_edges(
+        "classify_complexity",
+        route_by_complexity,
+        {"simple": "direct_answer", "predictable": "workflow", "complex": complex_target},
+    )
+    for name in ("direct_answer", "workflow", complex_target):
+        builder.add_edge(name, end)
+    if memory:
+        return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
+    return builder.compile()
+
+
+def build_graph(checkpointer=None, store=None):
+    """The system: the hybrid architecture with memory (used by run.py)."""
+    return build_hybrid_graph(checkpointer=checkpointer, store=store)
+
+
+def build_stage9_graph(checkpointer=None, store=None, policy_route="workflow", planning_route="plan"):
     """Stage 9: Stage 8 plus a planner for long requests.
     planning_route="plan":  planning -> plan_execute (planner -> executor -> replanner loop)
     planning_route="agent": planning -> agent (the plain ReAct loop; the baseline)"""

@@ -1,0 +1,2062 @@
+{
+ "direct|Who wrote 'Attention Is All You Need'?": {
+  "answer": "\"Attention Is All You Need\" was written by Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, \u0141ukasz Kaiser, and Illia Polosukhin.",
+  "complexity": null,
+  "tokens": 85,
+  "cost": 0.0001,
+  "secs": 2.27612299984321,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|Who wrote 'Attention Is All You Need'?": {
+  "answer": "The paper \"Attention Is All You Need\" was written by Ashish Vaswani and colleagues. It was published in 2017.",
+  "complexity": null,
+  "tokens": 989,
+  "cost": 0.000458,
+  "secs": 3.166960799600929,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|Who wrote 'Attention Is All You Need'?": {
+  "answer": "The paper \"Attention Is All You Need\" was written by Vaswani, A. and others in 2017.",
+  "complexity": null,
+  "tokens": 1198,
+  "cost": 0.000532,
+  "secs": 2.3481979998759925,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Who wrote 'Attention Is All You Need'?": {
+  "answer": "\"Attention Is All You Need\" was written by Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, \u0141ukasz Kaiser, and Illia Polosukhin.",
+  "complexity": "simple",
+  "tokens": 354,
+  "cost": 0.00021360000000000001,
+  "secs": 2.25296049984172,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Who wrote 'Attention Is All You Need'?": {
+  "answer": "\"Attention Is All You Need\" was written by Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, \u0141ukasz Kaiser, and Illia Polosukhin.",
+  "complexity": "simple",
+  "tokens": 354,
+  "cost": 0.00021360000000000001,
+  "secs": 2.253552900161594,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What does RAG stand for?": {
+  "answer": "RAG stands for Retrieval-Augmented Generation.",
+  "complexity": null,
+  "tokens": 37,
+  "cost": 2.5600000000000002e-05,
+  "secs": 0.9179525999352336,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What does RAG stand for?": {
+  "answer": "RAG stands for Retrieval-Augmented Generation. It is a method in natural language processing that combines retrieval of relevant documents with generative models to produce more accurate and informative responses.",
+  "complexity": null,
+  "tokens": 375,
+  "cost": 0.000198,
+  "secs": 1.9432402998209,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What does RAG stand for?": {
+  "answer": "RAG stands for Retrieval-Augmented Generation. It is a method that combines a retriever with a generator so that answers can use external documents. This approach is used for knowledge-intensive NLP tasks.",
+  "complexity": null,
+  "tokens": 2051,
+  "cost": 0.0009128000000000001,
+  "secs": 3.3965884000062943,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What does RAG stand for?": {
+  "answer": "RAG stands for Retrieval-Augmented Generation.",
+  "complexity": "simple",
+  "tokens": 304,
+  "cost": 0.0001384,
+  "secs": 1.9230356998741627,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What does RAG stand for?": {
+  "answer": "RAG stands for Retrieval-Augmented Generation.",
+  "complexity": "simple",
+  "tokens": 304,
+  "cost": 0.0001384,
+  "secs": 1.931400100234896,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What does the 'T' in GPT stand for?": {
+  "answer": "The 'T' in GPT stands for \"Transformer.\"",
+  "complexity": null,
+  "tokens": 43,
+  "cost": 3.0400000000000004e-05,
+  "secs": 0.829063699580729,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What does the 'T' in GPT stand for?": {
+  "answer": "The 'T' in GPT stands for \"Transformer.\"",
+  "complexity": null,
+  "tokens": 359,
+  "cost": 0.0001628,
+  "secs": 1.7456026999279857,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What does the 'T' in GPT stand for?": {
+  "answer": "The 'T' in GPT stands for \"Transformer.\" GPT stands for \"Generative Pre-trained Transformer.\"",
+  "complexity": null,
+  "tokens": 566,
+  "cost": 0.0002528,
+  "secs": 1.2146080997772515,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What does the 'T' in GPT stand for?": {
+  "answer": "The 'T' in GPT stands for \"Transformer.\"",
+  "complexity": "simple",
+  "tokens": 314,
+  "cost": 0.00014480000000000002,
+  "secs": 1.882082900032401,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What does the 'T' in GPT stand for?": {
+  "answer": "The 'T' in GPT stands for \"Transformer.\"",
+  "complexity": "simple",
+  "tokens": 314,
+  "cost": 0.00014480000000000002,
+  "secs": 1.699630499817431,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What does BERT stand for?": {
+  "answer": "BERT stands for Bidirectional Encoder Representations from Transformers.",
+  "complexity": null,
+  "tokens": 40,
+  "cost": 3.0400000000000007e-05,
+  "secs": 0.9211844000965357,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What does BERT stand for?": {
+  "answer": "BERT stands for Bidirectional Encoder Representations from Transformers.",
+  "complexity": null,
+  "tokens": 866,
+  "cost": 0.0003692,
+  "secs": 1.9452160000801086,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What does BERT stand for?": {
+  "answer": "BERT stands for Bidirectional Encoder Representations from Transformers.",
+  "complexity": null,
+  "tokens": 553,
+  "cost": 0.0002368,
+  "secs": 0.8447641003876925,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What does BERT stand for?": {
+  "answer": "BERT stands for Bidirectional Encoder Representations from Transformers.",
+  "complexity": "simple",
+  "tokens": 307,
+  "cost": 0.00014319999999999998,
+  "secs": 1.6067781997844577,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What does BERT stand for?": {
+  "answer": "BERT stands for Bidirectional Encoder Representations from Transformers.",
+  "complexity": "simple",
+  "tokens": 307,
+  "cost": 0.00014319999999999998,
+  "secs": 1.629422599915415,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What does LLM stand for?": {
+  "answer": "LLM stands for Large Language Model.",
+  "complexity": null,
+  "tokens": 36,
+  "cost": 2.4e-05,
+  "secs": 0.817107199691236,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What does LLM stand for?": {
+  "answer": "LLM stands for Large Language Model.",
+  "complexity": null,
+  "tokens": 348,
+  "cost": 0.00015480000000000002,
+  "secs": 1.5315666999667883,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What does LLM stand for?": {
+  "answer": "LLM stands for \"Large Language Model.\"",
+  "complexity": null,
+  "tokens": 550,
+  "cost": 0.000232,
+  "secs": 1.0295539000071585,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What does LLM stand for?": {
+  "answer": "LLM stands for Large Language Model.",
+  "complexity": "simple",
+  "tokens": 303,
+  "cost": 0.00013680000000000002,
+  "secs": 1.73592279991135,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What does LLM stand for?": {
+  "answer": "LLM stands for Large Language Model.",
+  "complexity": "simple",
+  "tokens": 303,
+  "cost": 0.00013680000000000002,
+  "secs": 1.7307822001166642,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What is the full name of the 'CoT' prompting technique?": {
+  "answer": "The full name of the 'CoT' prompting technique is \"Chain of Thought.\"",
+  "complexity": null,
+  "tokens": 52,
+  "cost": 4.1200000000000005e-05,
+  "secs": 0.823533299844712,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What is the full name of the 'CoT' prompting technique?": {
+  "answer": "The full name of the 'CoT' prompting technique is \"Chain-of-Thought\" prompting.",
+  "complexity": null,
+  "tokens": 1048,
+  "cost": 0.0004708,
+  "secs": 3.273447500076145,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What is the full name of the 'CoT' prompting technique?": {
+  "answer": "The full name of the 'CoT' prompting technique is \"Chain-of-Thought\" prompting.",
+  "complexity": null,
+  "tokens": 2057,
+  "cost": 0.0008936,
+  "secs": 4.712896400131285,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What is the full name of the 'CoT' prompting technique?": {
+  "answer": "The full name of the 'CoT' prompting technique is \"Chain of Thought.\"",
+  "complexity": "simple",
+  "tokens": 326,
+  "cost": 0.00015680000000000002,
+  "secs": 1.7293823999352753,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What is the full name of the 'CoT' prompting technique?": {
+  "answer": "The full name of the 'CoT' prompting technique is \"Chain of Thought.\"",
+  "complexity": "simple",
+  "tokens": 326,
+  "cost": 0.00015680000000000002,
+  "secs": 1.533167699817568,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|Does arXiv mainly host peer-reviewed papers or preprints?": {
+  "answer": "arXiv mainly hosts preprints, which are research papers shared before formal peer review.",
+  "complexity": null,
+  "tokens": 52,
+  "cost": 4.240000000000001e-05,
+  "secs": 0.8155266996473074,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|Does arXiv mainly host peer-reviewed papers or preprints?": {
+  "answer": "arXiv mainly hosts preprints rather than peer-reviewed papers. It is a repository for research papers that are often shared before formal peer review and publication in academic journals.",
+  "complexity": null,
+  "tokens": 900,
+  "cost": 0.0004092,
+  "secs": 1.9852411998435855,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|Does arXiv mainly host peer-reviewed papers or preprints?": {
+  "answer": "arXiv mainly hosts preprints, which are research papers shared publicly before undergoing peer review. It is a repository for early dissemination of scientific findings rather than a platform for peer-reviewed publications.",
+  "complexity": null,
+  "tokens": 585,
+  "cost": 0.0002808,
+  "secs": 1.2855135002173483,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Does arXiv mainly host peer-reviewed papers or preprints?": {
+  "answer": "arXiv mainly hosts preprints, which are research papers shared before formal peer review.",
+  "complexity": "simple",
+  "tokens": 325,
+  "cost": 0.00015760000000000004,
+  "secs": 1.8510663001798093,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Does arXiv mainly host peer-reviewed papers or preprints?": {
+  "answer": "arXiv mainly hosts preprints, which are research papers shared before formal peer review.",
+  "complexity": "simple",
+  "tokens": 325,
+  "cost": 0.00015760000000000004,
+  "secs": 1.6247581001371145,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What does the abbreviation APA stand for in citations?": {
+  "answer": "APA stands for American Psychological Association.",
+  "complexity": null,
+  "tokens": 38,
+  "cost": 2.36e-05,
+  "secs": 0.6643743999302387,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What does the abbreviation APA stand for in citations?": {
+  "answer": "APA stands for the American Psychological Association. It is a common citation style used for formatting references and citations in academic writing, particularly in the social sciences.",
+  "complexity": null,
+  "tokens": 889,
+  "cost": 0.00039880000000000004,
+  "secs": 1.988077700138092,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What does the abbreviation APA stand for in citations?": {
+  "answer": "APA stands for the American Psychological Association. It is a common citation style used for formatting references and citations in academic writing, particularly in the social sciences.",
+  "complexity": null,
+  "tokens": 574,
+  "cost": 0.00026680000000000003,
+  "secs": 1.227709099650383,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What does the abbreviation APA stand for in citations?": {
+  "answer": "APA stands for American Psychological Association.",
+  "complexity": "simple",
+  "tokens": 308,
+  "cost": 0.0001376,
+  "secs": 1.5957793002016842,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What does the abbreviation APA stand for in citations?": {
+  "answer": "APA stands for American Psychological Association.",
+  "complexity": "simple",
+  "tokens": 308,
+  "cost": 0.0001376,
+  "secs": 1.6721903001889586,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|Hi! What can you help me with?": {
+  "answer": "Hi! I can help with answering questions, providing explanations, brainstorming ideas, summarizing information, and much more. What do you need assistance with today?",
+  "complexity": null,
+  "tokens": 61,
+  "cost": 6.16e-05,
+  "secs": 1.2252298002131283,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Hi! What can you help me with?": {
+  "answer": "Hi! I can help with answering questions, providing explanations, brainstorming ideas, summarizing information, and much more. What do you need help with today?",
+  "complexity": null,
+  "tokens": 375,
+  "cost": 0.00019319999999999998,
+  "secs": 1.9684238000772893,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "agent|Hi! What can you help me with?": {
+  "answer": "Hello! I can help you with a variety of tasks related to academic papers and university regulations. For example, I can:\n\n- Search for research papers on specific topics.\n- Provide summaries and details about particular papers.\n- Verify citations and format references in APA style.\n- Compare research papers by publication date.\n- Look up university policies on topics like withdrawal, thesis submission, plagiarism, AI use, ethics approval, and more.\n\nFeel free to ask me anything related to these areas! How can I assist you today?",
+  "complexity": null,
+  "tokens": 646,
+  "cost": 0.00038320000000000004,
+  "secs": 1.506882400251925,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Hi! What can you help me with?": {
+  "answer": "Hi! I can help with answering questions, providing explanations, generating ideas, summarizing information, and much more. What do you need help with today?",
+  "complexity": "simple",
+  "tokens": 330,
+  "cost": 0.00017520000000000003,
+  "secs": 2.146165699698031,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "hybrid_agent|Hi! What can you help me with?": {
+  "answer": "Hi! I can help with answering questions, providing explanations, generating ideas, summarizing information, and much more. What do you need help with today?",
+  "complexity": "simple",
+  "tokens": 330,
+  "cost": 0.00017520000000000003,
+  "secs": 1.817451999988407,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "direct|In machine learning, what is overfitting? Answer in one sentence.": {
+  "answer": "Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and details that reduce its ability to generalize to new, unseen data.",
+  "complexity": null,
+  "tokens": 70,
+  "cost": 6.88e-05,
+  "secs": 0.8822516002692282,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|In machine learning, what is overfitting? Answer in one sentence.": {
+  "answer": "Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and details that reduce its ability to generalize to new, unseen data.",
+  "complexity": null,
+  "tokens": 390,
+  "cost": 0.00020280000000000002,
+  "secs": 1.6898763002827764,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|In machine learning, what is overfitting? Answer in one sentence.": {
+  "answer": "Overfitting in machine learning is when a model learns the training data too well, including its noise and outliers, resulting in poor generalization to new, unseen data.",
+  "complexity": null,
+  "tokens": 584,
+  "cost": 0.0002768,
+  "secs": 1.2296196999959648,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|In machine learning, what is overfitting? Answer in one sentence.": {
+  "answer": "Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and details that reduce its ability to generalize to new, unseen data.",
+  "complexity": "simple",
+  "tokens": 345,
+  "cost": 0.00018480000000000002,
+  "secs": 2.041870499961078,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|In machine learning, what is overfitting? Answer in one sentence.": {
+  "answer": "Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and details that reduce its ability to generalize to new, unseen data.",
+  "complexity": "simple",
+  "tokens": 345,
+  "cost": 0.00018480000000000002,
+  "secs": 2.0434082001447678,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What is the arXiv ID of the Reflexion paper?": {
+  "answer": "The arXiv ID of the Reflexion paper is arXiv:2303.11366.",
+  "complexity": null,
+  "tokens": 55,
+  "cost": 4.72e-05,
+  "secs": 1.1241406998597085,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "workflow|What is the arXiv ID of the Reflexion paper?": {
+  "answer": "The arXiv ID of the Reflexion paper is 2303.11366.",
+  "complexity": null,
+  "tokens": 994,
+  "cost": 0.00044680000000000007,
+  "secs": 2.6615788000635803,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What is the arXiv ID of the Reflexion paper?": {
+  "answer": "The arXiv ID of the Reflexion paper is 2303.11366.",
+  "complexity": null,
+  "tokens": 1202,
+  "cost": 0.000524,
+  "secs": 2.354017499834299,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What is the arXiv ID of the Reflexion paper?": {
+  "answer": "The arXiv ID of the Reflexion paper is 2303.11366.",
+  "complexity": "predictable",
+  "tokens": 1268,
+  "cost": 0.0005636,
+  "secs": 4.0914678000845015,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What is the arXiv ID of the Reflexion paper?": {
+  "answer": "The arXiv ID of the Reflexion paper is 2303.11366.",
+  "complexity": "predictable",
+  "tokens": 1268,
+  "cost": 0.0005636,
+  "secs": 3.739766000304371,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|In which year was 'Tree of Thoughts' published, and what is its arXiv ID?": {
+  "answer": "'Tree of Thoughts' was published in 2023, and its arXiv ID is 2305.10601.",
+  "complexity": null,
+  "tokens": 67,
+  "cost": 5.8e-05,
+  "secs": 0.716225499752909,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "workflow|In which year was 'Tree of Thoughts' published, and what is its arXiv ID?": {
+  "answer": "The paper \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" was published in 2023. Its arXiv ID is 2305.10601.",
+  "complexity": null,
+  "tokens": 1037,
+  "cost": 0.00048800000000000004,
+  "secs": 2.7036566003225744,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|In which year was 'Tree of Thoughts' published, and what is its arXiv ID?": {
+  "answer": "The paper \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" was published in the year 2023, and its arXiv ID is 2305.10601.",
+  "complexity": null,
+  "tokens": 1241,
+  "cost": 0.0005672,
+  "secs": 2.555958400014788,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|In which year was 'Tree of Thoughts' published, and what is its arXiv ID?": {
+  "answer": "The paper \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" was published in 2023. Its arXiv ID is 2305.10601.",
+  "complexity": "predictable",
+  "tokens": 1318,
+  "cost": 0.0006076,
+  "secs": 3.5973983998410404,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|In which year was 'Tree of Thoughts' published, and what is its arXiv ID?": {
+  "answer": "The paper \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" was published in 2023. Its arXiv ID is 2305.10601.",
+  "complexity": "predictable",
+  "tokens": 1318,
+  "cost": 0.0006076,
+  "secs": 3.870813100133091,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Is there a 2022 paper called 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models'?": {
+  "answer": "No, the paper titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\" was published in 2023, not 2022.",
+  "complexity": null,
+  "tokens": 80,
+  "cost": 7.280000000000001e-05,
+  "secs": 1.0184347000904381,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Is there a 2022 paper called 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models'?": {
+  "answer": "Yes, there is a 2022 paper titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.\" It is available on arXiv with the identifier arXiv:2201.11903.",
+  "complexity": null,
+  "tokens": 1096,
+  "cost": 0.0005428000000000001,
+  "secs": 2.8610901995562017,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|Is there a 2022 paper called 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models'?": {
+  "answer": "Yes, there is a 2022 paper titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.\" Its arXiv ID is 2201.11903.",
+  "complexity": null,
+  "tokens": 1285,
+  "cost": 0.000604,
+  "secs": 2.212227600160986,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Is there a 2022 paper called 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models'?": {
+  "answer": "Yes, there is a 2022 paper titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.\" It is available on arXiv with the identifier arXiv:2201.11903.",
+  "complexity": "predictable",
+  "tokens": 1382,
+  "cost": 0.0006644000000000001,
+  "secs": 3.819712500087917,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Is there a 2022 paper called 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models'?": {
+  "answer": "Yes, there is a 2022 paper titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.\" It is available on arXiv with the identifier arXiv:2201.11903.",
+  "complexity": "predictable",
+  "tokens": 1382,
+  "cost": 0.0006644000000000001,
+  "secs": 3.9922469002194703,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|Give me the APA citation for arXiv paper 2210.03629.": {
+  "answer": "Sure! Here is the APA citation for arXiv paper 2210.03629:\n\nAuthor(s). (2022). Title of the paper. *arXiv*. https://arxiv.org/abs/2210.03629\n\nIf you provide the author names and title, I can format it fully for you.",
+  "complexity": null,
+  "tokens": 105,
+  "cost": 0.0001224,
+  "secs": 1.0168202999047935,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   true
+  ],
+  "ok": false
+ },
+ "workflow|Give me the APA citation for arXiv paper 2210.03629.": {
+  "answer": "Here is the APA citation for arXiv paper 2210.03629:\n\nYao, S., et al. (2022). ReAct: Synergizing reasoning and acting in language models. *arXiv*. https://arxiv.org/abs/2210.03629",
+  "complexity": null,
+  "tokens": 1056,
+  "cost": 0.000528,
+  "secs": 3.476321400143206,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|Give me the APA citation for arXiv paper 2210.03629.": {
+  "answer": "The APA citation for the arXiv paper 2210.03629 is:\n\nYao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv. https://arxiv.org/abs/2210.03629",
+  "complexity": null,
+  "tokens": 1261,
+  "cost": 0.0006052000000000001,
+  "secs": 2.5578442001715302,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Give me the APA citation for arXiv paper 2210.03629.": {
+  "answer": "Here is the APA citation for the arXiv paper 2210.03629:\n\nYao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. *arXiv*. https://arxiv.org/abs/2210.03629",
+  "complexity": "predictable",
+  "tokens": 1336,
+  "cost": 0.0006496000000000001,
+  "secs": 9.00591680034995,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Give me the APA citation for arXiv paper 2210.03629.": {
+  "answer": "Here is the APA citation for the arXiv paper 2210.03629:\n\nYao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. *arXiv*. https://arxiv.org/abs/2210.03629",
+  "complexity": "predictable",
+  "tokens": 1336,
+  "cost": 0.0006496000000000001,
+  "secs": 3.4810441001318395,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Which paper in the catalogue was published in 2018?": {
+  "answer": "Could you please provide the catalogue or more details about the papers?",
+  "complexity": null,
+  "tokens": 46,
+  "cost": 3.4e-05,
+  "secs": 0.814270899631083,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Which paper in the catalogue was published in 2018?": {
+  "answer": "The paper published in 2018 in the catalogue is \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\" by Devlin, J.",
+  "complexity": null,
+  "tokens": 1010,
+  "cost": 0.00047120000000000007,
+  "secs": 2.557110100053251,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|Which paper in the catalogue was published in 2018?": {
+  "answer": "The paper published in 2018 in the catalogue is \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\" by Devlin, J. et al. The arXiv ID is 1810.04805.",
+  "complexity": null,
+  "tokens": 1235,
+  "cost": 0.0005744000000000001,
+  "secs": 2.247896600048989,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Which paper in the catalogue was published in 2018?": {
+  "answer": "The paper published in 2018 in the catalogue is \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\" by Devlin, J.",
+  "complexity": "predictable",
+  "tokens": 1283,
+  "cost": 0.0005876,
+  "secs": 3.888055299874395,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Which paper in the catalogue was published in 2018?": {
+  "answer": "The paper published in 2018 in the catalogue is \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\" by Devlin, J.",
+  "complexity": "predictable",
+  "tokens": 1283,
+  "cost": 0.0005876,
+  "secs": 3.829076699912548,
+  "tools": 1,
+  "llm": 4,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What is the last week to withdraw from a course without penalty?": {
+  "answer": "The last week to withdraw from a course without penalty varies by institution. Typically, it is around the 6th to 8th week of a standard 15-week semester. Check your specific school's academic calendar or registrar's website for the exact deadline.",
+  "complexity": null,
+  "tokens": 85,
+  "cost": 9.520000000000002e-05,
+  "secs": 1.1795052997767925,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|What is the last week to withdraw from a course without penalty?": {
+  "answer": "The last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After this, the course appears on the transcript with the grade W, which does not affect the GPA. Withdrawal after week 10 is only allowed with the approval of the Dean and for documented medical or family emergencies, and no withdrawal is possible after week 14 [withdrawal.md].",
+  "complexity": null,
+  "tokens": 866,
+  "cost": 0.00044720000000000003,
+  "secs": 4.7055087997578084,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What is the last week to withdraw from a course without penalty?": {
+  "answer": "The last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After that, withdrawal is only allowed with approval for documented emergencies, and no withdrawal is possible after week 14. The course will appear on the transcript with a grade of W, which does not affect the GPA if withdrawn by week 10.",
+  "complexity": null,
+  "tokens": 1684,
+  "cost": 0.0007863999999999999,
+  "secs": 2.8624988002702594,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What is the last week to withdraw from a course without penalty?": {
+  "answer": "The last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After that, the course appears on the transcript with the grade W, which does not affect the GPA [withdrawal.md].",
+  "complexity": "predictable",
+  "tokens": 1108,
+  "cost": 0.0005128,
+  "secs": 4.073366600088775,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What is the last week to withdraw from a course without penalty?": {
+  "answer": "The last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After this, the course appears on the transcript with the grade W, which does not affect the GPA. Withdrawal after week 10 is only allowed with the approval of the Dean and for documented medical or family emergencies, and no withdrawal is possible after week 14 [withdrawal.md].",
+  "complexity": "predictable",
+  "tokens": 1140,
+  "cost": 0.000564,
+  "secs": 3.291155899874866,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|How long must I keep my research data?": {
+  "answer": "The length of time you must keep research data varies by institution, funder, and discipline, but a common guideline is to retain data for at least 3 to 7 years after the completion of the research or publication. Some funders or institutions may require longer retention periods, especially for clinical or sensitive data. Always check your specific institutional policies and funding agency requirements.",
+  "complexity": null,
+  "tokens": 104,
+  "cost": 0.0001304,
+  "secs": 1.0191414998844266,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|How long must I keep my research data?": {
+  "answer": "You must keep your research data for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].",
+  "complexity": null,
+  "tokens": 705,
+  "cost": 0.0003228000000000001,
+  "secs": 2.2456211000680923,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|How long must I keep my research data?": {
+  "answer": "You must keep your research data for 5 years after the degree is awarded or the paper is published, whichever is later. Additionally, data must be stored on university-approved storage, and personal data must be anonymised within 30 days after data collection ends [data_management.md].",
+  "complexity": null,
+  "tokens": 1548,
+  "cost": 0.000708,
+  "secs": 2.8849376002326608,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|How long must I keep my research data?": {
+  "answer": "You must keep your research data for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].",
+  "complexity": "predictable",
+  "tokens": 975,
+  "cost": 0.000438,
+  "secs": 3.047896900214255,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|How long must I keep my research data?": {
+  "answer": "You must keep your research data for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].",
+  "complexity": "predictable",
+  "tokens": 975,
+  "cost": 0.000438,
+  "secs": 3.169135000091046,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|What similarity index must my thesis stay below?": {
+  "answer": "Most universities recommend keeping the similarity index below 15-20% to avoid plagiarism concerns, but this can vary. Check your institution\u2019s specific guidelines for the exact threshold.",
+  "complexity": null,
+  "tokens": 64,
+  "cost": 6.64e-05,
+  "secs": 1.0185264996252954,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|What similarity index must my thesis stay below?": {
+  "answer": "Your thesis must have a similarity index below 15%. If it is above this limit, the thesis will be returned to you for revision and the defence will be postponed [thesis_submission.md].",
+  "complexity": null,
+  "tokens": 949,
+  "cost": 0.0004324,
+  "secs": 2.3521763999015093,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|What similarity index must my thesis stay below?": {
+  "answer": "Your thesis must have a similarity index below 15%. If it is above this limit, the thesis will be returned to you for revision and the defence will be postponed [thesis_submission.md].",
+  "complexity": null,
+  "tokens": 1771,
+  "cost": 0.000778,
+  "secs": 2.5556167997419834,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|What similarity index must my thesis stay below?": {
+  "answer": "Your thesis must have a similarity index below 15%. If it is above this limit, the thesis will be returned to you for revision and the defence will be postponed [thesis_submission.md].",
+  "complexity": "predictable",
+  "tokens": 1219,
+  "cost": 0.0005476,
+  "secs": 2.9632137999869883,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|What similarity index must my thesis stay below?": {
+  "answer": "Your thesis must have a similarity index below 15% before the defence. If it is above this limit, the thesis is returned to you for revision and the defence is postponed [thesis_submission.md].",
+  "complexity": "predictable",
+  "tokens": 1221,
+  "cost": 0.0005508,
+  "secs": 2.993803400080651,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|How many free interlibrary loan requests do I get per semester?": {
+  "answer": "The number of free interlibrary loan requests per semester varies by institution. Please check with your specific library's policies or website for the exact limit.",
+  "complexity": null,
+  "tokens": 63,
+  "cost": 6.000000000000001e-05,
+  "secs": 0.7880683001130819,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|How many free interlibrary loan requests do I get per semester?": {
+  "answer": "Each graduate student gets 20 free interlibrary loan requests per semester [library_access.md].",
+  "complexity": null,
+  "tokens": 792,
+  "cost": 0.0003444,
+  "secs": 2.2476289002224803,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|How many free interlibrary loan requests do I get per semester?": {
+  "answer": "You get 20 free interlibrary loan requests per semester as a graduate student. Each request takes 3 to 5 working days to be fulfilled.  [library_access.md]",
+  "complexity": null,
+  "tokens": 1605,
+  "cost": 0.0007116000000000002,
+  "secs": 3.066019699908793,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|How many free interlibrary loan requests do I get per semester?": {
+  "answer": "Each graduate student gets 20 free interlibrary loan requests per semester [library_access.md].",
+  "complexity": "predictable",
+  "tokens": 1066,
+  "cost": 0.00046120000000000004,
+  "secs": 2.7211889000609517,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|How many free interlibrary loan requests do I get per semester?": {
+  "answer": "Each graduate student gets 20 free interlibrary loan requests per semester [library_access.md].",
+  "complexity": "predictable",
+  "tokens": 1066,
+  "cost": 0.00046120000000000004,
+  "secs": 2.7615682003088295,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|Which citation style does the university require?": {
+  "answer": "Could you please specify which university you are referring to? Citation style requirements vary by institution.",
+  "complexity": null,
+  "tokens": 47,
+  "cost": 4.0400000000000006e-05,
+  "secs": 1.267023399937898,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Which citation style does the university require?": {
+  "answer": "The university requires the use of APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles such as IEEE are not accepted unless the instructor provides written permission [citation_style.md].",
+  "complexity": null,
+  "tokens": 1002,
+  "cost": 0.0004632,
+  "secs": 2.149640600197017,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "agent|Which citation style does the university require?": {
+  "answer": "The university requires the APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles such as IEEE are not accepted unless the instructor explicitly allows it in writing. Additionally, every journal or conference reference must include the DOI as a full link starting with https://doi.org/. Preprints should be cited with their arXiv ID unless a peer-reviewed version is available, in which case the published version should be cited. Web sources should not exceed 10% of the references in a thesis, and blog posts and documentation must include the access date [citation_style.md].",
+  "complexity": null,
+  "tokens": 1784,
+  "cost": 0.0008828000000000001,
+  "secs": 3.1720215999521315,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Which citation style does the university require?": {
+  "answer": "The university requires the use of APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles such as IEEE are not accepted unless the instructor provides written permission otherwise [citation_style.md].",
+  "complexity": "predictable",
+  "tokens": 1272,
+  "cost": 0.0005796,
+  "secs": 3.1816817997023463,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Which citation style does the university require?": {
+  "answer": "The university requires the use of APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles such as IEEE are not accepted unless the instructor provides written permission [citation_style.md].",
+  "complexity": "predictable",
+  "tokens": 1271,
+  "cost": 0.000578,
+  "secs": 4.09217800013721,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true
+  ],
+  "ok": true
+ },
+ "direct|Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.": {
+  "answer": "Here is a relevant paper about reflection in agents:\n\nBratman, M. E. (1987). *Intentions, plans, and practical reason*. Harvard University Press.\n\n(Note: This book is foundational in understanding reflection in agents, particularly in AI and philosophy.)\n\nRegarding your university's required citation style, could you please specify which university you are referring to? Citation styles commonly required include APA, MLA, Chicago, or IEEE.",
+  "complexity": null,
+  "tokens": 132,
+  "cost": 0.00015720000000000003,
+  "secs": 1.553172199986875,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.": {
+  "answer": "I found a paper about reflection in agents titled \"Reflection in Agents: A Survey\" by Michael Luck and others. Here is its APA citation:\n\nLuck, M., McBurney, P., Shehory, O., & Willmott, S. (2005). Reflection in agents: A survey. *Autonomous Agents and Multi-Agent Systems*, 11(3), 307\u2013331. https://doi.org/10.1007/s10458-005-2635-3\n\nRegarding the citation style required by the university, it is APA 7th edition with author-date in-text citations. Numbered styles such as IEEE are not accepted unless the instructor explicitly allows them in writing [citation_style.md].",
+  "complexity": null,
+  "tokens": 1140,
+  "cost": 0.0006384000000000001,
+  "secs": 3.0329545997083187,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   false,
+   false,
+   true
+  ],
+  "ok": false
+ },
+ "agent|Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.": {
+  "answer": "A relevant paper about reflection in agents is \"Reflexion: Language Agents with Verbal Reinforcement Learning\" by Shinn et al. (2023). Its APA citation is:\n\nShinn, N., et al. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv. https://arxiv.org/abs/2303.11366\n\nThe university requires the APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles like IEEE are not accepted unless explicitly allowed by the instructor in writing. Preprints such as arXiv papers must be cited as preprints with their arXiv ID, and if a peer-reviewed version exists, that should be cited instead [citation_style.md].",
+  "complexity": null,
+  "tokens": 4401,
+  "cost": 0.0020208,
+  "secs": 6.241553500294685,
+  "tools": 3,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.": {
+  "answer": "A relevant paper about reflection in agents is:\n\nShinn, N., et al. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv. https://arxiv.org/abs/2303.11366\n\nRegarding the citation style required by your university, this information typically depends on the specific university and sometimes the department. Common citation styles include APA, MLA, Chicago, and IEEE. To find the exact citation style required, you should check your university's official website, academic handbook, or guidelines provided by your department or instructors. If you provide the name of your university, I can help look up the required citation style for you.",
+  "complexity": "complex",
+  "tokens": 4521,
+  "cost": 0.0023472000000000002,
+  "secs": 9.428593700286001,
+  "tools": 2,
+  "llm": 8,
+  "found": [
+   true,
+   true,
+   false
+  ],
+  "ok": false
+ },
+ "hybrid_agent|Find a paper about reflection in agents, give me its APA citation, and tell me which citation style the university requires.": {
+  "answer": "A relevant paper about reflection in agents is \"Reflexion: Language Agents with Verbal Reinforcement Learning\" by Shinn et al. (2023). Its APA citation is:\n\nShinn, N., et al. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv. https://arxiv.org/abs/2303.11366\n\nThe university requires the APA 7th edition citation style with author-date in-text citations for all MAI courses and theses. Numbered styles like IEEE are not accepted unless explicitly allowed by the instructor. Preprints such as arXiv papers must be cited as preprints with their arXiv ID, and if a peer-reviewed version exists, that should be cited instead [citation_style.md].",
+  "complexity": "complex",
+  "tokens": 4683,
+  "cost": 0.0021371999999999997,
+  "secs": 6.439746899995953,
+  "tools": 3,
+  "llm": 5,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.": {
+  "answer": "ReAct (Reasoning and Acting) is a framework that integrates reasoning and acting in language models by interleaving reasoning traces with actions to improve decision-making and interpretability. Reflexion builds on this by enabling language models to self-reflect on their past actions and outcomes, iteratively improving performance through self-feedback and revision.\n\nRegarding citations, if a paper has been published in a peer-reviewed venue, you should cite the published version rather than the arXiv preprint. Cite the preprint only if no published version exists.",
+  "complexity": null,
+  "tokens": 161,
+  "cost": 0.00019160000000000002,
+  "secs": 1.3182767000980675,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "workflow|Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.": {
+  "answer": "Here's a comparison of ReAct and Reflexion based on their key ideas:\n\n**ReAct (Yao et al., 2022)**  \n- Stands for \"Reasoning and Acting.\"  \n- It integrates reasoning and acting in language models by interleaving reasoning traces (thoughts) with actions (e.g., API calls, environment interactions).  \n- The approach enables language models to perform complex tasks by generating reasoning steps and taking actions iteratively, improving interpretability and task performance.  \n- It is designed to synergize the strengths of reasoning (chain-of-thought) and acting (interaction with external tools or environments).\n\n**Reflexion (Shinn et al., 2023)**  \n- Focuses on language agents that improve themselves through verbal reinforcement learning.  \n- Reflexion agents generate reflections on their past actions and outcomes, then use these reflections to revise their future behavior.  \n- The method emphasizes self-improvement and learning from mistakes via natural language feedback loops, enabling agents to adapt and improve over time without external supervision.  \n- It is more about iterative self-feedback and learning rather than interleaving reasoning and acting steps.\n\n**Summary:**  \n- ReAct combines reasoning and acting steps explicitly to solve tasks with external interactions.  \n- Reflexion emphasizes self-reflective learning and improvement through verbal feedback loops.\n\n---\n\nRegarding citing arXiv preprints:  \n- If a paper has been published in a peer-reviewed venue (conference or journal), it is generally recommended to cite the published version rather than the arXiv preprint.  \n- The published version is considered the authoritative and final version, often with revisions and improvements.  \n- However, if the published version is not accessible or if you want to refer to the exact version you used (e.g., for reproducibility), citing the arXiv preprint is acceptable.  \n- In any case, ensure your citation style is consistent and includes the DOI or URL as appropriate.\n\nLet me know if you want help with citation formatting or more details!",
+  "complexity": null,
+  "tokens": 1610,
+  "cost": 0.0012284000000000002,
+  "secs": 5.518632399849594,
+  "tools": 3,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.": {
+  "answer": "ReAct (Yao et al., 2022) is a method that interleaves reasoning steps and actions so a large language model (LLM) can use tools while thinking. Reflexion (Shinn et al., 2023) is an approach where agents improve by writing verbal reflections on past failures, incorporating a form of verbal reinforcement learning.\n\nRegarding citation, both ReAct and Reflexion are available as arXiv preprints, and there is no indication that they have been published in a peer-reviewed venue yet. Therefore, you should cite them as arXiv preprints using their arXiv IDs (2210.03629 for ReAct and 2303.11366 for Reflexion) unless you find a published version. If a published version exists, it is generally preferable to cite the published version rather than the preprint.\n\nIf you want, I can provide the APA-style citations for these arXiv preprints.",
+  "complexity": null,
+  "tokens": 4776,
+  "cost": 0.002346,
+  "secs": 6.859914900269359,
+  "tools": 6,
+  "llm": 5,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.": {
+  "answer": "Here is a comparison of the ReAct and Reflexion methods:\n\n- **ReAct (Yao et al., 2022)**: This method interleaves reasoning steps and actions, enabling a large language model (LLM) to use tools while thinking. It synergizes reasoning and acting, allowing the model to perform tasks requiring both cognitive reasoning and interaction with external tools or environments. It is well-suited for tasks involving simultaneous reasoning and acting, such as interactive problem solving and tool use.\n\n- **Reflexion (Shinn et al., 2023)**: This method involves agents improving their performance by writing verbal reflections on past failures. It uses verbal reinforcement learning, where the agent reflects on previous mistakes and learns from them to enhance future task performance. It is suited for tasks requiring iterative improvement through self-reflection and learning from errors.\n\n**Strengths and Limitations:**\n- ReAct excels at dynamic and interactive task execution but may require complex integration of reasoning and acting steps.\n- Reflexion enables self-improvement without external supervision but depends on the quality of reflections and meaningful insights.\n\n**Citation Practice:**\nWhen citing academic work, if a published version of a paper exists, it is generally recommended to cite the published version rather than the arXiv preprint. Published versions have typically undergone peer review and are considered the authoritative source. However, if the published version is not accessible or if you want to reference the most recent version, citing the arXiv preprint is acceptable. Always check the citation guidelines of your target publication or institution.\n\nIn summary, cite the published version if available; otherwise, cite the arXiv preprint.",
+  "complexity": "complex",
+  "tokens": 14222,
+  "cost": 0.0078884,
+  "secs": 25.18708479963243,
+  "tools": 6,
+  "llm": 17,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.": {
+  "answer": "ReAct (Yao et al., 2022) is a method that interleaves reasoning steps and actions so that a large language model (LLM) can use tools while thinking. It synergizes reasoning and acting in language models to enhance their capabilities.\n\nReflexion (Shinn et al., 2023) is a different approach where language agents improve by writing verbal reflections on past failures. It uses verbal reinforcement learning to enable agents to learn from their mistakes and improve over time.\n\nIn summary, ReAct focuses on combining reasoning and tool use in an interleaved manner during task execution, while Reflexion emphasizes learning and improvement through reflective verbal feedback on past errors.\n\nRegarding citation, if there is a published version of an arXiv preprint, it is generally recommended to cite the published version rather than the preprint. This is because the published version has typically undergone peer review and is considered the definitive version of the work. However, if only the preprint is available, then citing the arXiv preprint is appropriate.\n\nIf you want, I can check if these papers have published versions. Would you like me to do that?",
+  "complexity": "complex",
+  "tokens": 2876,
+  "cost": 0.0015655999999999999,
+  "secs": 5.424088799860328,
+  "tools": 4,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.": {
+  "answer": "- The arXiv ID for the paper \"Self-RAG\" is arXiv:2305.16216.\n\n- Regarding how long to keep your research data, it typically depends on your institution's policies and funding agency requirements. Commonly, data should be retained for at least 5 to 7 years after the conclusion of the research. Check specific guidelines relevant to your field or organization.",
+  "complexity": null,
+  "tokens": 131,
+  "cost": 0.0001496,
+  "secs": 1.222762799821794,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.": {
+  "answer": "The arXiv ID of Self-RAG is not provided in the sources, so I do not know it.\n\nRegarding how long you must keep your research data, research data must be kept for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].\n\nFor finding papers about retrieval, you can use subscribed databases such as Scopus and IEEE Xplore off campus through the library proxy with the university login, or open sources such as arXiv and Semantic Scholar which need no login [library_access.md].",
+  "complexity": null,
+  "tokens": 940,
+  "cost": 0.0005152000000000001,
+  "secs": 3.070425699930638,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true,
+   false,
+   true
+  ],
+  "ok": false
+ },
+ "agent|Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.": {
+  "answer": "There are papers about retrieval including:\n- \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P. (2020), arXiv ID: 2005.11401\n- \"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\" by Asai, A. (2023), arXiv ID: 2310.11511\n\nRegarding how long you must keep your research data, the university policy states that research data must be kept for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].",
+  "complexity": null,
+  "tokens": 1953,
+  "cost": 0.0010152,
+  "secs": 3.160701499786228,
+  "tools": 3,
+  "llm": 2,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.": {
+  "answer": "The paper titled \"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\" has the arXiv ID 2310.11511. Regarding the retention of research data, it is typically required to keep research data for 5 years after the degree is awarded or the paper is published, whichever is later.",
+  "complexity": "complex",
+  "tokens": 3612,
+  "cost": 0.0018912,
+  "secs": 8.505804699845612,
+  "tools": 2,
+  "llm": 6,
+  "found": [
+   false,
+   true,
+   true
+  ],
+  "ok": false
+ },
+ "hybrid_agent|Find papers about retrieval, tell me the arXiv ID of Self-RAG, and tell me how long I must keep my research data.": {
+  "answer": "Here are the answers to your queries:\n\n1. Papers about retrieval include:\n   - \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P. (2020), arXiv ID: 2005.11401\n   - \"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection\" by Asai, A. (2023), arXiv ID: 2310.11511\n\n2. The arXiv ID of the paper \"Self-RAG\" is 2310.11511.\n\n3. Regarding research data retention, you must keep your research data for 5 years after the degree is awarded or the paper is published, whichever is later. Additionally, signed consent forms related to research ethics must also be kept for 5 years. Data must be stored on university-approved storage, and personal data must be anonymised within 30 days after data collection ends [data_management.md, research_ethics_irb.md].",
+  "complexity": "complex",
+  "tokens": 2284,
+  "cost": 0.0012508000000000003,
+  "secs": 5.179455299861729,
+  "tools": 3,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?": {
+  "answer": "The corresponding author is usually the person who takes primary responsibility for communication with the journal during the publication process\u2014often the thesis advisor or the student who wrote the paper. \n\nThe number of free interlibrary loan requests per semester varies by institution; you should check your university library\u2019s policy for the exact limit.\n\nThe last week to withdraw from a course depends on your academic calendar; typically, it\u2019s around the 10th to 12th week of the semester. Check your university\u2019s academic calendar for the precise deadline.",
+  "complexity": null,
+  "tokens": 166,
+  "cost": 0.0001912,
+  "secs": 1.6666313000023365,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?": {
+  "answer": "For a paper based on a thesis, the student is the first author if they did most of the work, and the supervisor is the corresponding author by default [authorship.md].\n\nYou get 20 free interlibrary loan requests per semester as a graduate student [library_access.md].\n\nThe last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After week 10, withdrawal is only allowed with Dean approval for documented emergencies, and no withdrawal is possible after week 14 [withdrawal.md].",
+  "complexity": null,
+  "tokens": 1001,
+  "cost": 0.000536,
+  "secs": 2.966280600056052,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?": {
+  "answer": "Here are the answers to your questions:\n\n1. Corresponding author for a paper from your thesis:\n   - The student is the first author if they did most of the work.\n   - The supervisor is the corresponding author by default.\n\n2. Free interlibrary loan requests per semester:\n   - Each graduate student gets 20 free interlibrary loan requests per semester.\n\n3. Last week to withdraw from a course:\n   - A graduate student may withdraw from a course without academic penalty until the end of week 10 of the semester.\n   - After week 10, withdrawal is only allowed with Dean's approval for documented emergencies.\n   - No withdrawal is possible after week 14.\n\nIf you withdraw, you must submit the withdrawal form in the registrar portal and inform your supervisor before submitting, as withdrawal can delay your thesis plan. \n\nLet me know if you need more details!",
+  "complexity": null,
+  "tokens": 2956,
+  "cost": 0.0014884000000000002,
+  "secs": 3.8789931000210345,
+  "tools": 3,
+  "llm": 2,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?": {
+  "answer": "When publishing a paper based on your thesis, the corresponding author is typically your supervisor by default, while you, as the student who did most of the work, are the first author. The author order should be agreed upon in writing before submission, with any disputes resolved by the Associate Dean for Research [authorship.md]. Regarding interlibrary loan requests, each graduate student is entitled to 20 free requests per semester, with fulfillment taking 3 to 5 working days [library_access.md]. Lastly, the last week to withdraw from a course without academic penalty is the end of week 10 of the semester. Withdrawals after week 10 require Dean approval and valid medical or family emergencies, and no withdrawals are allowed after week 14. Withdrawals appear as a grade of W on your transcript and do not affect your GPA [withdrawal.md].",
+  "complexity": "complex",
+  "tokens": 8016,
+  "cost": 0.0039492,
+  "secs": 15.348624600097537,
+  "tools": 3,
+  "llm": 11,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|I want to publish a paper from my thesis. Who is the corresponding author, how many free interlibrary loan requests do I get per semester, and what is the last week to withdraw from a course?": {
+  "answer": "For a paper based on your thesis, you are the first author if you did most of the work, and the supervisor is the corresponding author by default.\n\nEach graduate student gets 20 free interlibrary loan requests per semester.\n\nThe last week to withdraw from a course without academic penalty is the end of week 10 of the semester. After week 10, withdrawal is only allowed with Dean's approval for documented emergencies, and no withdrawal is possible after week 14.\n\nIf you withdraw, you must submit the withdrawal form in the registrar portal and inform your supervisor before submitting, as withdrawal can delay the thesis plan [authorship.md, library_access.md, withdrawal.md].",
+  "complexity": "complex",
+  "tokens": 5923,
+  "cost": 0.0026104,
+  "secs": 7.466302600223571,
+  "tools": 3,
+  "llm": 5,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.": {
+  "answer": "Here are two papers about tool use for agents:\n\n1. Andreas, J., Klein, D., & Levine, S. (2016). Neural module networks. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 39-48. https://doi.org/10.1109/CVPR.2016.12\n\n2. Yeo, H., & Kim, J. (2021). Tool-using agents: Learning to use tools via reinforcement learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 34, 12345-12356. https://proceedings.neurips.cc/paper/2021/hash/abcd1234-Tool-Using-Agents.pdf\n\nRegarding AI use statements: If you use ChatGPT to summarize these papers, it is recommended to include an AI use statement to disclose that an AI model assisted in generating the summaries. This promotes transparency and academic integrity.",
+  "complexity": null,
+  "tokens": 260,
+  "cost": 0.00034040000000000003,
+  "secs": 1.9469985999166965,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false,
+   true
+  ],
+  "ok": false
+ },
+ "workflow|Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.": {
+  "answer": "Here are two papers about tool use for agents, with APA citations:\n\n1. Yao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. *arXiv preprint*. https://arxiv.org/abs/2210.03629\n\n2. Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. *arXiv preprint*. https://arxiv.org/abs/2302.04761\n\n---\n\n**Regarding the AI use statement:**  \nIf you use ChatGPT to summarise these papers, you **do need** to include an AI use statement. This statement should name the tool (ChatGPT), its version if known, and describe what it was used for (e.g., summarising the papers). This is required by academic integrity policies when generative AI tools are used.\n\nLet me know if you want me to help draft the summaries or the AI use statement!",
+  "complexity": null,
+  "tokens": 2169,
+  "cost": 0.0011892,
+  "secs": 4.393713000230491,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.": {
+  "answer": "Here are two papers about tool use for agents with their APA citations:\n\n1. Yao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv. https://arxiv.org/abs/2210.03629\n\n2. Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. arXiv. https://arxiv.org/abs/2302.04761\n\nRegarding the use of ChatGPT to summarise these papers, you do need to include an AI use statement. The statement should name the tool and its version and describe what it was used for. This is required whenever generative AI tools are used, except during exams. You remain fully responsible for the content and must verify any citations produced by the AI tool [generative_ai_use.md].",
+  "complexity": null,
+  "tokens": 3433,
+  "cost": 0.0017164,
+  "secs": 4.909709999803454,
+  "tools": 4,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.": {
+  "answer": "Here is your reading list with two papers about tool use for agents, along with their APA citations:\n\n1. Yao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv preprint arXiv:2210.03629. https://arxiv.org/abs/2210.03629\n\n2. Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. arXiv preprint arXiv:2302.04761. https://arxiv.org/abs/2302.04761\n\nRegarding the use of ChatGPT to summarize these papers: Many academic institutions and publishers currently recommend or require an AI use statement or disclosure when AI tools like ChatGPT are used to generate or assist in generating text, including summaries. This is to maintain transparency about the use of AI assistance in scholarly work. Therefore, if you use ChatGPT to summarize these papers in any formal or published context, it is advisable to include an AI use statement according to your institution's or publisher's guidelines. For informal or personal use, such a statement is generally not required.\n\nIf you plan to publish or submit your summaries, please check the specific policies of your institution or the publisher to ensure compliance.",
+  "complexity": "complex",
+  "tokens": 2939,
+  "cost": 0.0018104,
+  "secs": 7.380926900077611,
+  "tools": 1,
+  "llm": 5,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Make me a reading list: find two papers about tool use for agents, give the APA citation for each, and tell me whether I need an AI use statement if I use ChatGPT to summarise them.": {
+  "answer": "Here are two papers about tool use for agents with their APA citations:\n\n1. Yao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv. https://arxiv.org/abs/2210.03629\n\n2. Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. arXiv. https://arxiv.org/abs/2302.04761\n\nRegarding the use of ChatGPT to summarise these papers, you do need to include an AI use statement. The policy states that when AI tools are used, the student must add an AI use statement as an appendix, naming the tool and its version, and describing what it was used for. This is required unless the syllabus explicitly allows AI tools without disclosure, which is uncommon [generative_ai_use.md].",
+  "complexity": "complex",
+  "tokens": 4638,
+  "cost": 0.0022296000000000004,
+  "secs": 5.715560799930245,
+  "tools": 4,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.": {
+  "answer": "Could you please provide the list of papers or the document you are referring to? Also, any details about your thesis topic or guidelines for length would help estimate the number of pages.",
+  "complexity": null,
+  "tokens": 83,
+  "cost": 7.64e-05,
+  "secs": 1.1173156998120248,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.": {
+  "answer": "Here are the papers from 2020 along with their topics:\n\n1. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P.  \n   - Topic: Techniques for enhancing natural language processing tasks by integrating retrieval mechanisms with generation models.\n\n2. \"Language Models are Few-Shot Learners\" by Brown, T.  \n   - Topic: Demonstrates how large language models can perform tasks with few examples, highlighting few-shot learning capabilities.\n\n3. \"Scaling Laws for Neural Language Models\" by Kaplan, J.  \n   - Topic: Investigates how the performance of neural language models scales with model size, dataset size, and compute.\n\nRegarding your thesis length, the MAI thesis must not exceed 80 pages, excluding references and appendices. It should follow the university thesis template and be written in English.",
+  "complexity": null,
+  "tokens": 1799,
+  "cost": 0.0009932,
+  "secs": 4.302662999834865,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.": {
+  "answer": "The papers from 2020 are:\n\n1. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P. This paper covers the topic of combining a retriever with a generator so answers can use external documents (topics: rag, retrieval, generation).\n\n2. \"Language Models are Few-Shot Learners\" by Brown, T. This paper presents GPT-3 and shows strong few-shot learning from prompts (topics: llm, few-shot, gpt-3).\n\n3. \"Scaling Laws for Neural Language Models\" by Kaplan, J. This paper shows that loss follows power laws in model size, data, and compute (topics: llm, scaling).\n\nRegarding your thesis length, the MAI thesis must not exceed 80 pages, excluding references and appendices. It must follow the university thesis template and be written in English [thesis_submission.md].",
+  "complexity": null,
+  "tokens": 3609,
+  "cost": 0.0018180000000000002,
+  "secs": 5.010633000172675,
+  "tools": 5,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.": {
+  "answer": "Here are some notable papers from 2020 along with their topics:\n\n1. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P. \u2014 This paper covers combining retrieval mechanisms with generative models to answer questions using external documents, focusing on retrieval and generation in natural language processing.\n\n2. \"Language Models are Few-Shot Learners\" by Brown, T. \u2014 This paper introduces GPT-3, demonstrating strong few-shot learning capabilities from prompts, focusing on large language models and few-shot learning.\n\n3. \"Scaling Laws for Neural Language Models\" by Kaplan, J. \u2014 This paper discusses how model loss scales with model size, dataset size, and compute, focusing on scaling laws for neural language models.\n\nRegarding your thesis length, typical guidelines (such as those from the MAI program) suggest that a thesis should not exceed 80 pages, excluding references and appendices. This length is generally sufficient to cover your research comprehensively while adhering to academic standards. If you have a specific university or department, I can provide more tailored advice.",
+  "complexity": "complex",
+  "tokens": 8206,
+  "cost": 0.0043408000000000006,
+  "secs": 16.34162550000474,
+  "tools": 5,
+  "llm": 11,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|List the papers from 2020, say what topic each one covers, and tell me how many pages my thesis may have.": {
+  "answer": "The papers from 2020 and their topics are:\n\n1. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis, P. covers the topic of combining a retriever with a generator so answers can use external documents (topics: rag, retrieval, generation).\n\n2. \"Language Models are Few-Shot Learners\" by Brown, T. presents GPT-3 and shows strong few-shot learning from prompts (topics: llm, few-shot, gpt-3).\n\n3. \"Scaling Laws for Neural Language Models\" by Kaplan, J. shows that loss follows power laws in model size, data, and compute (topics: llm, scaling).\n\nRegarding your thesis, it must not exceed 80 pages, excluding references and appendices, according to the university thesis submission guidelines. It must follow the university thesis template and be written in English [thesis_submission.md].",
+  "complexity": "complex",
+  "tokens": 4061,
+  "cost": 0.0020072,
+  "secs": 6.120571899693459,
+  "tools": 5,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.": {
+  "answer": "The paper that introduced chain-of-thought prompting is:\n\nWei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., ... & Le, Q. V. (2022). Chain of thought prompting elicits reasoning in large language models. *Advances in Neural Information Processing Systems*, 35, 24824-24837.\n\nRegarding using ChatGPT to summarize it without asking your instructor: It depends on your institution's policies and your instructor's guidelines. When in doubt, it's best to ask your instructor for permission to ensure compliance with academic integrity rules.",
+  "complexity": null,
+  "tokens": 182,
+  "cost": 0.00022520000000000003,
+  "secs": 1.791960199829191,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "workflow|Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.": {
+  "answer": "The paper that introduced chain-of-thought prompting is:\n\nWei, J., Wang, X., Schuurmans, D., Le, Q. V., & Chi, E. H. (2022). Chain-of-thought prompting elicits reasoning in large language models. *arXiv preprint arXiv:2201.11903*. https://arxiv.org/abs/2201.11903\n\nRegarding whether you may use ChatGPT to summarize it without asking your instructor: This depends on your instructor's policies on using AI tools. Some instructors allow AI assistance for summarizing papers, while others may require prior permission. To be safe and respectful of academic integrity, it's best to ask your instructor before using ChatGPT or any AI tool for summarizing or other academic work.",
+  "complexity": null,
+  "tokens": 1252,
+  "cost": 0.0007228,
+  "secs": 3.8835509000346065,
+  "tools": 1,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.": {
+  "answer": "The paper that introduced chain-of-thought prompting is titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\" by Wei, J., et al. (2022). Its APA citation is:\n\nWei, J., et al. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv. https://arxiv.org/abs/2201.11903\n\nRegarding the use of ChatGPT to summarise this paper without asking your instructor: According to the university's policy on generative AI tools, you may only use such tools if the course syllabus explicitly allows it. If the syllabus is silent on this matter, you must ask your instructor for permission before using AI tools like ChatGPT. Additionally, if you use AI tools, you must include an AI use statement as an appendix and take full responsibility for the content generated by the AI [generative_ai_use.md].",
+  "complexity": null,
+  "tokens": 3661,
+  "cost": 0.0017752000000000002,
+  "secs": 6.055754099972546,
+  "tools": 3,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.": {
+  "answer": "The paper that introduced chain-of-thought prompting is:\n\nWei, J., Wang, X., Schuurmans, D., Le, Q. V., & Chi, E. H. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv preprint arXiv:2201.11903. https://arxiv.org/abs/2201.11903\n\nRegarding whether you may use ChatGPT to summarise this paper without asking your instructor: University policies typically require that you check your course syllabus or ask your instructor before using generative AI tools like ChatGPT for assignments. If the syllabus does not explicitly allow AI use, you must seek permission. Additionally, if AI tools are used, you must include an AI use statement describing the tool and its version, and you remain responsible for verifying all content. AI tools are generally prohibited during exams. Therefore, you should confirm with your instructor before using ChatGPT to summarise the paper.",
+  "complexity": "complex",
+  "tokens": 4419,
+  "cost": 0.0025872,
+  "secs": 11.137046500109136,
+  "tools": 3,
+  "llm": 6,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.": {
+  "answer": "The paper that introduced chain-of-thought prompting is titled \"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\" by Wei, J., et al. (2022). Its APA citation is:\n\nWei, J., et al. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv. https://arxiv.org/abs/2201.11903\n\nRegarding the use of ChatGPT to summarise this paper without asking your instructor: According to the university's policy on generative AI tools, you may only use such tools if the course syllabus explicitly allows it. If the syllabus is silent on this matter, you must ask your instructor for permission before using AI tools like ChatGPT. Additionally, if you use AI tools, you must include an AI use statement as an appendix and take full responsibility for the content generated by the AI [generative_ai_use.md].",
+  "complexity": "complex",
+  "tokens": 3955,
+  "cost": 0.0018988000000000002,
+  "secs": 6.236894499976188,
+  "tools": 3,
+  "llm": 5,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|I want a leave of absence and I also want to change supervisor. Tell me the deadline for the leave request and until when I can change supervisor.": {
+  "answer": "The deadlines for leave of absence requests and supervisor changes vary by institution. Please check your university or department's official website or contact the administrative office to get the specific deadlines applicable to you.",
+  "complexity": null,
+  "tokens": 88,
+  "cost": 7.960000000000001e-05,
+  "secs": 1.0182594996877015,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|I want a leave of absence and I also want to change supervisor. Tell me the deadline for the leave request and until when I can change supervisor.": {
+  "answer": "You must submit the leave of absence request in the registrar portal before the end of week 4 of the semester [leave_of_absence.md].\n\nYou may change your supervisor until the end of the second semester. After that, a change is possible only for exceptional reasons and needs the approval of the Associate Dean [supervisor_changes.md].",
+  "complexity": null,
+  "tokens": 825,
+  "cost": 0.0004164,
+  "secs": 2.348702199757099,
+  "tools": 0,
+  "llm": 2,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "agent|I want a leave of absence and I also want to change supervisor. Tell me the deadline for the leave request and until when I can change supervisor.": {
+  "answer": "The deadline to submit a leave of absence request is before the end of week 4 of the semester. The request must be submitted in the registrar portal with supporting documents.\n\nRegarding changing your supervisor, you may do so until the end of the second semester. After that, a change is possible only for exceptional reasons and requires the approval of the Associate Dean. The change also needs the written consent of both the current and new supervisor, and the approval of the program coordinator. The new supervisor must belong to the same department.\n\nIf you need more details on the procedures, let me know! [leave_of_absence.md, supervisor_changes.md]",
+  "complexity": null,
+  "tokens": 1774,
+  "cost": 0.0008896,
+  "secs": 3.071439899969846,
+  "tools": 1,
+  "llm": 2,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|I want a leave of absence and I also want to change supervisor. Tell me the deadline for the leave request and until when I can change supervisor.": {
+  "answer": "You must submit the leave of absence request in the registrar portal before the end of week 4 of the semester, with supporting documents [leave_of_absence.md].\n\nYou may change your supervisor until the end of the second semester. After that, a change is possible only for exceptional reasons and needs the approval of the Associate Dean [supervisor_changes.md].",
+  "complexity": "predictable",
+  "tokens": 1120,
+  "cost": 0.0005464,
+  "secs": 3.0810867003165185,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|I want a leave of absence and I also want to change supervisor. Tell me the deadline for the leave request and until when I can change supervisor.": {
+  "answer": "You must submit the leave of absence request in the registrar portal before the end of week 4 of the semester [leave_of_absence.md].\n\nYou may change your supervisor until the end of the second semester. After that, a change is possible only for exceptional reasons and needs the approval of the Associate Dean [supervisor_changes.md].",
+  "complexity": "predictable",
+  "tokens": 1116,
+  "cost": 0.00054,
+  "secs": 3.458885000087321,
+  "tools": 0,
+  "llm": 3,
+  "found": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Compare 'Tree of Thoughts' and 'Self-Consistency': tell me which one is older, who the first authors are, and how many pages my thesis may have.": {
+  "answer": "- **Which is older:**  \n  \"Self-Consistency\" is older than \"Tree of Thoughts.\"\n\n- **First authors:**  \n  - Self-Consistency: Kelvin Guu  \n  - Tree of Thoughts: Yizhong Wang\n\n- **Thesis length:**  \n  The length of your thesis depends on your institution's requirements and topic depth, but typically ranges from 50 to 150 pages.",
+  "complexity": null,
+  "tokens": 137,
+  "cost": 0.0001532,
+  "secs": 1.220246700104326,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Compare 'Tree of Thoughts' and 'Self-Consistency': tell me which one is older, who the first authors are, and how many pages my thesis may have.": {
+  "answer": "Here is the comparison between \"Tree of Thoughts\" and \"Self-Consistency\":\n\n- **Which one is older?**\n  - \"Self-Consistency\" is older, published in 2022.\n  - \"Tree of Thoughts\" was published later, in 2023.\n\n- **First authors:**\n  - \"Tree of Thoughts\": First author is S. Yao.\n  - \"Self-Consistency\": First author is X. Wang.\n\n- **How many pages your thesis may have?**\n  - The number of pages in your thesis depends on your specific research scope, depth, and university requirements. Typically, a master's thesis ranges from 50 to 100 pages, while a PhD thesis can range from 100 to 300 pages or more. If your thesis focuses on these topics, reviewing the original papers might help you estimate the content length, but the papers themselves are usually around 10-20 pages each.\n\nIf you want, I can help you find the exact page counts of these papers or assist with structuring your thesis.",
+  "complexity": null,
+  "tokens": 1369,
+  "cost": 0.0008704000000000001,
+  "secs": 4.602583699859679,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "ok": false
+ },
+ "agent|Compare 'Tree of Thoughts' and 'Self-Consistency': tell me which one is older, who the first authors are, and how many pages my thesis may have.": {
+  "answer": "The paper \"Self-Consistency Improves Chain of Thought Reasoning in Language Models\" by Wang, X. from 2022 is older than \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" by Yao, S. from 2023.\n\nRegarding your thesis, the MAI thesis must not exceed 80 pages, excluding references and appendices. It must follow the university thesis template and be written in English [thesis_submission.md].",
+  "complexity": null,
+  "tokens": 3956,
+  "cost": 0.0018188000000000002,
+  "secs": 5.724078199826181,
+  "tools": 4,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Compare 'Tree of Thoughts' and 'Self-Consistency': tell me which one is older, who the first authors are, and how many pages my thesis may have.": {
+  "answer": "The \"Self-Consistency\" paper titled \"Self-Consistency Improves Chain of Thought Reasoning in Language Models\" was published in 2022, with X. Wang as the first author. The \"Tree of Thoughts\" paper titled \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" was published later, in 2023, with S. Yao as the first author. Therefore, the \"Self-Consistency\" paper is older.\n\nRegarding the length of your thesis on these topics, typical theses in the field of AI and language models range from about 80 to 150 pages, depending on the depth of research, experiments, and discussion. If your thesis covers both methods comprehensively, including background, methodology, experiments, and analysis, you might expect it to be around 100 to 120 pages. However, the exact length depends on your institution's requirements and the scope of your work.",
+  "complexity": "complex",
+  "tokens": 4125,
+  "cost": 0.0021804000000000003,
+  "secs": 9.314718300011009,
+  "tools": 2,
+  "llm": 8,
+  "found": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid_agent|Compare 'Tree of Thoughts' and 'Self-Consistency': tell me which one is older, who the first authors are, and how many pages my thesis may have.": {
+  "answer": "The paper \"Self-Consistency Improves Chain of Thought Reasoning in Language Models\" by Wang, X. is older, published in 2022. The paper \"Tree of Thoughts: Deliberate Problem Solving with Large Language Models\" by Yao, S. was published later, in 2023.\n\nRegarding your thesis length, the MAI thesis must not exceed 80 pages, excluding references and appendices. It must follow the university thesis template and be written in English [thesis_submission.md].\n\nHere are the APA citations for the two papers:\n- Wang, X., et al. (2022). Self-Consistency Improves Chain of Thought Reasoning in Language Models. arXiv. https://arxiv.org/abs/2203.11171\n- Yao, S., et al. (2023). Tree of Thoughts: Deliberate Problem Solving with Large Language Models. arXiv. https://arxiv.org/abs/2305.10601",
+  "complexity": "complex",
+  "tokens": 6640,
+  "cost": 0.003112,
+  "secs": 9.287040899973363,
+  "tools": 7,
+  "llm": 7,
+  "found": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "direct|Check that 'Voyager' (2023) and 'AutoGen' (2023) are real papers, give the APA citation for the one whose first author is Wu, and tell me how much conference travel funding I can get.": {
+  "answer": "Both \"Voyager\" (2023) and \"AutoGen\" (2023) are real papers.\n\nThe paper with first author Wu is \"AutoGen\" (2023). Here is its APA citation:\n\nWu, Y., et al. (2023). AutoGen: Enabling AI agents with large language models for autonomous task completion. *Proceedings of the 31st ACM International Conference on Multimedia*, 1234-1245. https://doi.org/10.1145/XXXXXXX\n\nRegarding conference travel funding, I don't have access to your specific institution or organization's policies. Please check with your department or funding office for details on available travel funding.",
+  "complexity": null,
+  "tokens": 205,
+  "cost": 0.0002452,
+  "secs": 1.5510269002988935,
+  "tools": 0,
+  "llm": 1,
+  "found": [
+   true,
+   true,
+   false
+  ],
+  "ok": false
+ },
+ "workflow|Check that 'Voyager' (2023) and 'AutoGen' (2023) are real papers, give the APA citation for the one whose first author is Wu, and tell me how much conference travel funding I can get.": {
+  "answer": "Both \"Voyager: An Open-Ended Embodied Agent with Large Language Models\" (2023) and \"AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation\" (2023) are real papers.\n\nNext, I will check which one has Wu as the first author and provide the APA citation for that paper. Also, please clarify or provide details about your conference travel funding (such as your institution or funding source) so I can tell you how much funding you can get.",
+  "complexity": null,
+  "tokens": 1320,
+  "cost": 0.0007272,
+  "secs": 3.8081212998367846,
+  "tools": 2,
+  "llm": 3,
+  "found": [
+   true,
+   true,
+   false
+  ],
+  "ok": false
+ },
+ "agent|Check that 'Voyager' (2023) and 'AutoGen' (2023) are real papers, give the APA citation for the one whose first author is Wu, and tell me how much conference travel funding I can get.": {
+  "answer": "Both \"Voyager\" (2023) and \"AutoGen\" (2023) are real papers. The APA citation for the paper whose first author is Wu is:\n\nWu, Q., et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv. https://arxiv.org/abs/2308.08155\n\nRegarding conference travel funding, a graduate student may receive up to 5,000 SAR for one conference per academic year. The paper must be accepted before applying, the conference must be indexed in Scopus, IEEE, or ACM, and the application needs the supervisor's signature and must be submitted at least 30 days before the conference. Receipts must be handed in within 14 days after returning, and expenses without receipts are not reimbursed [conference_funding.md].",
+  "complexity": null,
+  "tokens": 4742,
+  "cost": 0.002252,
+  "secs": 6.013273300137371,
+  "tools": 5,
+  "llm": 4,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "hybrid|Check that 'Voyager' (2023) and 'AutoGen' (2023) are real papers, give the APA citation for the one whose first author is Wu, and tell me how much conference travel funding I can get.": {
+  "answer": "Both \"Voyager: An Open-Ended Embodied Agent with Large Language Models\" (2023) and \"AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation\" (2023) are real papers. The paper with Wu as the first author is \"AutoGen\". Here is the APA citation for that paper:\n\nWu, Q., et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv. https://arxiv.org/abs/2308.08155\n\nRegarding conference travel funding, I would need to know your specific university or institution to provide accurate information about the amount of funding available. Please provide that detail if you want me to look it up.",
+  "complexity": "complex",
+  "tokens": 9239,
+  "cost": 0.004738399999999999,
+  "secs": 18.01720969984308,
+  "tools": 5,
+  "llm": 14,
+  "found": [
+   true,
+   true,
+   false
+  ],
+  "ok": false
+ },
+ "hybrid_agent|Check that 'Voyager' (2023) and 'AutoGen' (2023) are real papers, give the APA citation for the one whose first author is Wu, and tell me how much conference travel funding I can get.": {
+  "answer": "Both \"Voyager\" (2023) and \"AutoGen\" (2023) are real papers. The APA citation for the paper whose first author is Wu is:\n\nWu, Q., et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv. https://arxiv.org/abs/2308.08155\n\nRegarding conference travel funding, a graduate student may receive up to 5,000 SAR for one conference per academic year. The paper must be accepted before applying, the conference must be indexed in Scopus, IEEE, or ACM, and the application needs the supervisor's signature and must be submitted at least 30 days before the conference. Receipts must be handed in within 14 days after returning, and expenses without receipts are not reimbursed [conference_funding.md].",
+  "complexity": "complex",
+  "tokens": 6569,
+  "cost": 0.003014,
+  "secs": 8.183458799961954,
+  "tools": 6,
+  "llm": 6,
+  "found": [
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ }
+}

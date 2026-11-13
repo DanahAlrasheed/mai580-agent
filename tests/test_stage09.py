@@ -7,7 +7,7 @@ from app import planning
 from app.planning import should_continue, make_executor, replanner, planner, build_plan_graph
 from app.state import State, Context
 from app.nodes import classify9
-from app.graph import build_graph, build_agent_graph
+from app.graph import build_stage9_graph, build_agent_graph
 
 
 def test_should_continue():
@@ -68,7 +68,7 @@ def test_long_request_is_routed_to_planning_and_a_short_one_is_not():
 
 
 def test_full_graph_answers_a_multi_part_request():
-    out = build_graph().invoke(
+    out = build_stage9_graph().invoke(
         {"messages": [HumanMessage("Find the Reflexion paper's arXiv ID, and tell me how many pages my thesis can have, "
                                    "and which citation style the university requires.")]},
         {"configurable": {"thread_id": str(uuid.uuid4())}, "recursion_limit": 40}, context=Context(user_id="t"))

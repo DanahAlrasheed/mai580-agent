@@ -255,3 +255,40 @@ classifier9 = model.with_structured_output(Classification9)
 def classify9(state: State) -> dict:
     result = classifier9.invoke([SystemMessage(CLASSIFY_PROMPT9)] + recent_messages(state))
     return {"intent": result.intent}
+
+
+# ---- Stage 10: choose the architecture per request ---------------------------
+class Complexity(BaseModel):
+    level: Literal["simple", "predictable", "complex"] = Field(
+        description="The cheapest level that can answer the request correctly")
+
+
+COMPLEXITY_PROMPT = (
+    "Decide how much machinery the user's latest request needs. Choose the cheapest level that can answer "
+    "it correctly. "
+    "simple = answerable from general knowledge in a sentence or two, with no lookup: what an abbreviation "
+    "stands for, a definition, a well-known fact about the field, a greeting. "
+    "predictable = needs exactly ONE lookup whose steps are known in advance, then an answer: look up one "
+    "record in the paper catalogue (an arXiv ID, an APA citation, whether a paper exists, the papers of one "
+    "year) or look up one university rule (a deadline, a limit, a requirement). "
+    "complex = several separate parts, or steps where one result decides the next: finding papers AND citing "
+    "them AND checking a rule, comparing papers, building a reading list, planning. "
+    "An arXiv ID, a citation or a university rule always needs a lookup, even when the question is short, "
+    "because they cannot be trusted from memory.")
+
+complexity_llm = model.with_structured_output(Complexity)
+
+
+def classify_complexity(state: State) -> dict:
+    result = complexity_llm.invoke([SystemMessage(COMPLEXITY_PROMPT)] + recent_messages(state))
+    return {"complexity": result.level}
+
+
+def route_by_complexity(state: State) -> str:
+    return state["complexity"]
+
+
+def direct_answer(state: State) -> dict:
+    """The cheapest architecture: one model call, no tools, no documents."""
+    system = SystemMessage("You are a friendly research assistant. Answer briefly." + profile_note(state))
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
