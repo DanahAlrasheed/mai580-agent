@@ -1,3 +1,4 @@
+from app.monitor import emit
 from langchain_core.messages import AIMessage, SystemMessage
 from app.llm import model
 from app.state import State
@@ -213,7 +214,9 @@ def classify8(state: State) -> dict:
 
 
 def retrieve(state: State) -> dict:
-    return {"retrieved_docs": retrieve_docs(state["messages"][-1].content)}
+    docs = retrieve_docs(state["messages"][-1].content)
+    emit("retrieval", where="retrieve", n_docs=len(docs), sources=sorted({d["source"] for d in docs}))
+    return {"retrieved_docs": docs}
 
 
 def grounded_answer(state: State) -> dict:
@@ -282,6 +285,7 @@ complexity_llm = model.with_structured_output(Complexity)
 
 def classify_complexity(state: State) -> dict:
     result = complexity_llm.invoke([SystemMessage(COMPLEXITY_PROMPT)] + recent_messages(state))
+    emit("route", level=result.level)
     return {"complexity": result.level}
 
 
@@ -335,6 +339,7 @@ def approval(state: State) -> Command:
     if os.getenv("SHOW_APPROVAL_RERUN"):
         print("   [approval node started]")      # Stage 11 task 4: this prints twice for one approval (pause + resume)
     last = state["messages"][-1]
+    emit("approval_requested", n_calls=len(last.tool_calls), tools=[c["name"] for c in last.tool_calls])
     decision = interrupt({
         "question": "Approve these actions?",
         "tool_calls": [{"id": c["id"], "name": c["name"], "args": c["args"]} for c in last.tool_calls],

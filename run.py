@@ -3,7 +3,8 @@ from langchain_core.messages import HumanMessage
 from langgraph.types import Command
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.store.memory import InMemoryStore
-from app.graph import build_graph, run_with_budget
+from app.graph import build_graph
+from app.monitor import run_traced
 from app.state import Context
 from app.nodes import NAMESPACE
 
@@ -44,8 +45,8 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
             config = new_config()      # the old thread still holds the messages, so leave it
             print("(profile deleted and a new thread started)")
             continue
-        result = run_with_budget(graph, {"messages": [HumanMessage(question)]},
-                                 limit=40, config=config, context=context)
+        result = run_traced(graph, {"messages": [HumanMessage(question)]}, limit=40,
+                            config=config, context=context, user_id=user_id)
         while "__interrupt__" in result:              # Stage 11: a write action is waiting for a human decision
             request = result["__interrupt__"][0].value
             print("APPROVAL NEEDED:", request["question"])
@@ -63,5 +64,8 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
                 decision = {"action": "approve"}
             else:
                 decision = {"action": "reject", "reason": "unclear answer, treated as no"}
-            result = graph.invoke(Command(resume=decision), {**config, "recursion_limit": 40}, context=context)
+            result = run_traced(graph, Command(resume=decision), limit=40,
+                                config=config, context=context, user_id=user_id)
         print("agent>", result["messages"][-1].content)
+        t = result["__trace__"]
+        print(f"   [{t['request_id']} {t['status']} {t['latency_s']}s {t['in_tokens']}+{t['out_tokens']} tokens ${t['cost_usd']:.5f}]")

@@ -4,6 +4,7 @@ from langchain_core.documents import Document
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_core.tools import tool
 from langchain_openai import OpenAIEmbeddings
+from app.monitor import emit
 
 load_dotenv()
 POLICY_FOLDER = Path(__file__).resolve().parent.parent / "data" / "policies"
@@ -39,4 +40,6 @@ def retrieve_docs(query: str, k: int = 4, size: int = 800, overlap: int = 150) -
 def search_policies(query: str) -> list[dict]:
     """Search university regulations (withdrawal, thesis, plagiarism, AI use, ethics approval, data,
     authorship, library, funding, supervisor, leave, grade appeals, extensions). Returns passages with their source file names."""
-    return retrieve_docs(query)
+    docs = retrieve_docs(query)
+    emit("retrieval", where="search_policies", n_docs=len(docs), sources=sorted({d["source"] for d in docs}))
+    return docs
