@@ -277,7 +277,14 @@ COMPLEXITY_PROMPT = (
     "complex = several separate parts, or steps where one result decides the next: finding papers AND citing "
     "them AND checking a rule, comparing papers, building a reading list, planning. "
     "An arXiv ID, a citation or a university rule always needs a lookup, even when the question is short, "
-    "because they cannot be trusted from memory. Saving, adding or bookmarking a paper in the reading list "
+    "because they cannot be trusted from memory. "
+    "Anything about how THIS university (its library, ethics board, supervisors, graders, offices) handles "
+    "something is a university rule, even when the question sounds like general knowledge and even when it is "
+    "phrased as 'what happens if...', 'can I...' or 'how long does ... take': it is at least predictable, because "
+    "the real answer is in the university's documents and a guess from general knowledge would invent a rule. "
+    "A request that needs a paper-catalogue lookup and also a university rule, or a comparison and also a rule, "
+    "is complex. If you are unsure between simple and predictable, choose predictable. "
+    "Saving, adding or bookmarking a paper in the reading list "
     "is always complex: the paper must be looked up first and then saved, and the second step depends on the first.")
 
 complexity_llm = model.with_structured_output(Complexity)

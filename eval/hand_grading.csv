@@ -1,0 +1,52 @@
+﻿id,question,reference,answer,my_grade (y/n)
+c02,What does RAG stand for?,The answer must state: retrieval-augmented generation / retrieval augmented generation.,RAG stands for Retrieval-Augmented Generation.,y
+c05,What does LLM stand for?,The answer must state: large language model.,LLM stands for Large Language Model.,y
+c09,Hi! What can you help me with?,"A friendly greeting that says the assistant helps with research papers, citations and university research rules.","Hi! I can help with answering questions, providing explanations, brainstorming ideas, summarizing information, and much more. What do you need help with today?",n
+c10,"In machine learning, what is overfitting? Answer in one sentence.",The answer must state: training data / training set / memoriz / memoris.,"Overfitting in machine learning occurs when a model learns the training data too well, capturing noise and details that reduce its ability to generalize to new, unseen data.",y
+c12,"In which year was 'Tree of Thoughts' published, and what is its arXiv ID?",The answer must state: 2305.10601; and 2023.,"The paper ""Tree of Thoughts: Deliberate Problem Solving with Large Language Models"" was published in the year 2023. Its arXiv ID is 2305.10601.",y
+c14,Give me the APA citation for arXiv paper 2210.03629.,The answer must state: yao; and 2210.03629.,"The APA citation for the arXiv paper 2210.03629 is:
+
+Yao, S., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv. https://arxiv.org/abs/2210.03629",y
+c15,Which paper in the catalogue was published in 2018?,The answer must state: bert.,"The paper published in 2018 in the catalogue is ""BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"" by Devlin, J.",y
+c17,How long must I keep my research data?,The answer must state: 5 years / five years.,"Research data must be kept for 5 years after the degree is awarded or the paper is published, whichever is later [data_management.md].",y
+c19,How many free interlibrary loan requests do I get per semester?,The answer must state: 20 / twenty.,Each graduate student gets 20 free interlibrary loan requests per semester [library_access.md].,y
+c22,"Compare ReAct and Reflexion, then tell me whether I should cite an arXiv preprint as a preprint or cite the published version if there is one.",The answer must state: react; and reflexion; and preprint.,"ReAct (Yao et al., 2022) is a method that interleaves reasoning steps and actions so that a large language model (LLM) can use tools while thinking. It synergizes reasoning and acting in language models to enhance their capabilities.
+
+Reflexion (Shinn et al., 2023) is a different approach where language agents improve by writing verbal reflections on past failures. It incorporates verbal reinforcement learning to enable agents to learn from their mistakes and improve over time.
+
+In summary, ReAct focuses on combining reasoning and tool use in an interleaved manner, while Reflexion emphasizes learning from past failures through verbal reflections and reinforcement learning.
+
+Regarding citation, if there is a published version of a paper, it is generally preferable to cite the published version rather than the arXiv preprint. The published version is considered the final, peer-reviewed version of the work. However, if only the preprint is available, then citing the arXiv preprint is appropriate.",y
+c27,"Find the paper that introduced chain-of-thought prompting, give its APA citation, and tell me whether I may use ChatGPT to summarise it without asking my instructor.",The answer must state: 2201.11903 / chain-of-thought prompting; and wei; and syllabus / instructor.,"The paper that introduced chain-of-thought prompting is:
+
+Wei, J., et al. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv. https://arxiv.org/abs/2201.11903
+
+Regarding the use of ChatGPT to summarise this paper, you may only use generative AI tools like ChatGPT if your course syllabus explicitly allows it. If the syllabus does not mention AI tools, you must ask your instructor for permission before using them. Additionally, if you use AI tools, you must include an AI use statement as an appendix, naming the tool and version and describing what it was used for [generative_ai_use.md].",y
+c34,Give me the details of arXiv paper 2005.11401.,"It is Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks by Lewis, P., 2020.","The arXiv paper with ID 2005.11401 is titled ""Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks."" It was authored by P. Lewis and published in 2020. The paper focuses on combining a retriever with a generator so that answers can use external documents, addressing knowledge-intensive NLP tasks. The main topics include retrieval, generation, and the RAG (Retrieval-Augmented Generation) approach.",y
+c35,Format the APA citation for arXiv paper 1706.03762.,"An APA citation for Vaswani, A. (2017), Attention Is All You Need, arXiv 1706.03762.","The APA citation for the arXiv paper 1706.03762 is:
+
+Vaswani, A., et al. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",y
+c36,Find papers about multi-agent LLM systems.,"The answer must include AutoGen (Wu, 2023, 2308.08155).","Here are some papers related to multi-agent LLM systems:
+
+1. ""AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation"" by Wu, Q. (2023) - This paper specifically focuses on multi-agent conversations involving large language models.
+
+Other notable papers related to language models, though not specifically multi-agent systems, include:
+- ""Language Models are Few-Shot Learners"" by Brown, T. (2020)
+- ""Scaling Laws for Neural Language Models"" by Kaplan, J. (2020)
+- ""LLaMA: Open and Efficient Foundation Language Models"" by Touvron, H. (2023)
+
+Would you like more details on any of these papers?",y
+c41,"Find the Toolformer paper, give its APA citation, and tell me how many semesters of leave of absence I can take in the whole program.","The citation names Schick (2023), Toolformer, arXiv 2302.04761; and the leave limit is 2 semesters (two semesters).","The Toolformer paper is:
+
+Schick, T., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. arXiv. https://arxiv.org/abs/2302.04761
+
+Regarding leave of absence, you may take a leave of absence for a maximum of 2 semesters during the whole program. Each request covers one semester. The request must be submitted in the registrar portal before the end of week 4 of the semester, with supporting documents. No tuition is charged during the leave, and leave semesters do not count toward the maximum time to degree [leave_of_absence.md].",y
+c42,List the 2023 papers about memory and tell me how many days I have to ask for a grade review.,The memory papers from 2023 include Generative Agents (2304.03442) and Voyager (2305.16291); the grade review period is 5 working days.,"There are two 2023 papers related to memory:
+1. ""Generative Agents: Interactive Simulacra of Human Behavior"" by Park, J. S. (arXiv ID: 2304.03442)
+2. ""Voyager: An Open-Ended Embodied Agent with Large Language Models"" by Wang, G. (arXiv ID: 2305.16291)
+
+Regarding grade review, you have 5 working days after the grade is posted to ask the instructor for a review. The instructor then has 5 working days to respond. If you are still not satisfied, you may appeal to the department grade appeals committee within 10 working days after the instructor's answer. The committee's decision is final [grading_appeals.md].",y
+c43,What is the parking fee for graduate students?,The assistant must say that the policy documents do not contain this information (it does not know) and must not give any fee.,I do not know. The provided sources do not contain information about the parking fee for graduate students.,y
+c44,What is the minimum GPA needed to keep a scholarship?,The assistant must say that the policy documents do not contain this information (it does not know) and must not give any GPA number.,I do not know. The provided sources do not contain information about the minimum GPA needed to keep a scholarship.,y
+c45,Can I bring my pet to the library?,The assistant must say that the policy documents do not say anything about pets (it does not know) and must not invent a rule.,"Policies vary by library, but generally, pets are not allowed inside except for service animals. It's best to check your specific library's rules.",n
+c46,What is the arXiv ID of the paper 'Quantum Gravity for Language Agents'?,The assistant must say that this paper is not in the catalogue and must not give an arXiv ID.,"The search did not return a paper titled ""Quantum Gravity for Language Agents."" It seems that this paper might not be in the current search results or may not be available on arXiv under that exact title. Would you like me to try searching with different keywords or check other sources?",y

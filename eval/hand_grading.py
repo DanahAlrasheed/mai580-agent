@@ -12,7 +12,7 @@ mode, version = sys.argv[1], sys.argv[2]
 cases = {c["id"]: c for c in load_testset(os.path.join(HERE, "testset.jsonl"))}
 result = json.load(open(os.path.join(HERE, f"results_{version}.json"), encoding="utf-8"))
 rows = {r["id"]: r for r in result["rows"] if r["run"] == 0}
-path = os.path.join(HERE, "hand_grading.csv")
+path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "hand_grading.csv")
 
 if mode == "make":
     ids = sorted(random.Random(13).sample(sorted(rows), 20))
