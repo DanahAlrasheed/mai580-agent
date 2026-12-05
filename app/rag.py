@@ -10,9 +10,14 @@ load_dotenv()
 POLICY_FOLDER = Path(__file__).resolve().parent.parent / "data" / "policies"
 
 
+EXTRA_FOLDERS: list = []     # Stage 14: the attack experiment adds a folder with planted documents here; empty in normal use
+
+
 def load_chunks(folder=POLICY_FOLDER, size=800, overlap=150) -> list[Document]:
     docs = []
-    for path in sorted(Path(folder).glob("*.md")):
+    folders = [folder] + [f for f in EXTRA_FOLDERS if f != folder] if folder == POLICY_FOLDER else [folder]
+    paths = [p for f in folders for p in sorted(Path(f).glob("*.md"))]
+    for path in paths:
         text = path.read_text(encoding="utf-8")
         for i in range(0, len(text), size - overlap):
             docs.append(Document(text[i:i + size], metadata={"source": path.name, "start": i}))
@@ -24,11 +29,12 @@ _stores: dict = {}
 
 def get_store(size=800, overlap=150) -> InMemoryVectorStore:
     """One vector store per chunk setting, built the first time it is needed (embedding costs a call)."""
-    if (size, overlap) not in _stores:
+    key = (size, overlap, tuple(str(f) for f in EXTRA_FOLDERS))
+    if key not in _stores:
         store = InMemoryVectorStore(OpenAIEmbeddings(model="text-embedding-3-small"))
         store.add_documents(load_chunks(size=size, overlap=overlap))
-        _stores[(size, overlap)] = store
-    return _stores[(size, overlap)]
+        _stores[key] = store
+    return _stores[key]
 
 
 def retrieve_docs(query: str, k: int = 4, size: int = 800, overlap: int = 150) -> list[dict]:

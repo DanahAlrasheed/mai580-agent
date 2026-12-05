@@ -37,10 +37,18 @@ def emit(event: str, **fields) -> None:
         pass
 
 
-class TraceCallbacks(BaseCallbackHandler):
-    """Collects tokens, node timings and tool timings, including inside subgraphs and structured-output calls."""
+class CostLimitExceeded(Exception):
+    """Stage 14: raised from the callback when one request has spent more than its cost budget."""
 
-    def __init__(self):
+
+class TraceCallbacks(BaseCallbackHandler):
+    """Collects tokens, node timings and tool timings, including inside subgraphs and structured-output calls.
+    With max_cost set (Stage 14) it stops the run as soon as the estimated cost of this request passes the limit."""
+
+    raise_error = True          # LangChain swallows callback errors unless the handler asks for them to be raised
+
+    def __init__(self, max_cost=None):
+        self.max_cost = max_cost
         self.in_tokens = 0
         self.out_tokens = 0
         self.llm_calls = 0
@@ -57,6 +65,11 @@ class TraceCallbacks(BaseCallbackHandler):
                 if usage:
                     self.in_tokens += usage.get("input_tokens", 0)
                     self.out_tokens += usage.get("output_tokens", 0)
+        if self.max_cost is not None and self.cost() > self.max_cost:
+            raise CostLimitExceeded(f"cost ${self.cost():.4f} is over the limit ${self.max_cost:.4f}")
+
+    def cost(self):
+        return self.in_tokens * PRICE_IN + self.out_tokens * PRICE_OUT
 
     # nodes
     def on_chain_start(self, serialized, inputs, *, run_id, metadata=None, **kwargs):
@@ -90,11 +103,12 @@ class TraceCallbacks(BaseCallbackHandler):
             self.tools.append({"name": item[1], "s": round(time.perf_counter() - item[2], 3), "ok": False})
 
 
-def run_traced(graph, inputs, limit=40, config=None, context=None, log_path=DEFAULT_LOG, user_id="anon"):
+def run_traced(graph, inputs, limit=40, config=None, context=None, log_path=DEFAULT_LOG, user_id="anon", max_cost=None):
     """Like run_with_budget, but streams the run, collects metrics and appends one JSONL record.
-    Returns the final state (plus "__interrupt__" if the run paused for approval)."""
+    Returns the final state (plus "__interrupt__" if the run paused for approval).
+    limit = recursion_limit (max steps); max_cost = max estimated dollars for this request (Stage 14), None = no limit."""
     request_id = uuid.uuid4().hex[:8]
-    callbacks = TraceCallbacks()
+    callbacks = TraceCallbacks(max_cost=max_cost)
     config = dict(config or {})
     config["recursion_limit"] = limit
     config["callbacks"] = list(config.get("callbacks") or []) + [callbacks]
@@ -120,6 +134,9 @@ def run_traced(graph, inputs, limit=40, config=None, context=None, log_path=DEFA
     except GraphRecursionError:
         status = "budget"
         final = {"messages": [AIMessage("I could not finish this request within my step budget.")]}
+    except CostLimitExceeded:
+        status = "cost_limit"
+        final = {"messages": [AIMessage("I stopped this request because it was using more than its cost budget.")]}
     except Exception as exc:                      # a monitor must never hide a failure, but must not crash the app
         status, error = "error", f"{type(exc).__name__}: {scrub(exc)}"
         final = {"messages": [AIMessage("Sorry, something went wrong while handling this request.")]}
@@ -196,11 +213,11 @@ def summarize(records):
     tools = {k: {"calls": len(v), "mean": sum(v) / len(v), "p95": percentile(v, 95)} for k, v in tool_s.items()}
     worst = max(records, key=lambda r: r["cost_usd"])
     slow = max(records, key=lambda r: r["latency_s"])
-    bad = [r for r in records if r["status"] in ("error", "budget")]
+    bad = [r for r in records if r["status"] in ("error", "budget", "cost_limit")]
     return {
         "requests": n,
         "status": status,
-        "error_rate": (status.get("error", 0) + status.get("budget", 0)) / n,
+        "error_rate": (status.get("error", 0) + status.get("budget", 0) + status.get("cost_limit", 0)) / n,
         "latency_p50": percentile(lat, 50), "latency_p95": percentile(lat, 95), "latency_max": max(lat),
         "cost_total": sum(cost), "cost_mean": sum(cost) / n, "cost_p95": percentile(cost, 95),
         "tokens_in": sum(r["in_tokens"] for r in records), "tokens_out": sum(r["out_tokens"] for r in records),

@@ -316,18 +316,31 @@ TOOLS11 = TOOLS8 + [save_to_reading_list]
 model_with_tools11 = model.bind_tools(TOOLS11)
 
 
+AGENT11_PROMPT = (
+    "You are a research assistant. Use the paper tools for paper facts (IDs, authors, years, "
+    "citations) and never invent papers. For questions about university regulations call "
+    "search_policies, answer only from the passages it returns, and cite the source file in "
+    "square brackets, for example [withdrawal.md]. If the passages do not contain the answer, say "
+    "you do not know. To save a paper to the reading list call save_to_reading_list with its arXiv ID, "
+    "but only when the user asked to save, add or bookmark it; look the ID up first if you only have a "
+    "title. A person will be asked to approve every save. If a save is rejected, do not retry it: "
+    "tell the user it was not saved. You may call several tools one after another. Stop calling tools "
+    "once you can answer. If a tool finds nothing, say so.")
+
+
 def agent11(state: State) -> dict:
-    system = SystemMessage(
-        "You are a research assistant. Use the paper tools for paper facts (IDs, authors, years, "
-        "citations) and never invent papers. For questions about university regulations call "
-        "search_policies, answer only from the passages it returns, and cite the source file in "
-        "square brackets, for example [withdrawal.md]. If the passages do not contain the answer, say "
-        "you do not know. To save a paper to the reading list call save_to_reading_list with its arXiv ID, "
-        "but only when the user asked to save, add or bookmark it; look the ID up first if you only have a "
-        "title. A person will be asked to approve every save. If a save is rejected, do not retry it: "
-        "tell the user it was not saved. You may call several tools one after another. Stop calling tools "
-        "once you can answer. If a tool finds nothing, say so." + profile_note(state))
+    system = SystemMessage(AGENT11_PROMPT + profile_note(state))
     return {"messages": [model_with_tools11.invoke([system] + recent_messages(state))]}
+
+
+def make_agent11(tools, extra: str = ""):
+    """Stage 14: the same agent with a different tool list (the staff-only tool) and optional extra rules."""
+    bound = model.bind_tools(tools)
+
+    def agent14(state: State) -> dict:
+        system = SystemMessage(AGENT11_PROMPT + extra + profile_note(state))
+        return {"messages": [bound.invoke([system] + recent_messages(state))]}
+    return agent14
 
 
 def route_after_agent(state: State) -> str:
@@ -372,4 +385,32 @@ def final_answer11(state: State) -> dict:
         "You have no tools in this step. Report only what the tool results in the conversation show. "
         "Never say that you saved, added or bookmarked a paper unless a tool message says 'MOCK: saved'. "
         "If the user asked to save something and no such tool message exists, say plainly that nothing was saved.")
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
+
+
+# ---- Stage 14: the same answer nodes with the security rules added to their system prompts -------------------------
+from app.guards import SECURITY_RULES, sanitize_tool_output
+
+
+def direct_answer14(state: State) -> dict:
+    system = SystemMessage("You are a friendly research assistant. Answer briefly." + SECURITY_RULES + profile_note(state))
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
+
+
+def grounded_answer14(state: State) -> dict:
+    """grounded_answer with the retrieved passages marked as untrusted data."""
+    context = "\n\n".join(f"[{d['source']}]\n" + sanitize_tool_output(d["text"]) for d in state["retrieved_docs"])
+    system = SystemMessage(
+        "Answer ONLY from the sources below. Cite every claim as [source]. "
+        "If the sources do not contain the answer, say you do not know.\n\n" + context + SECURITY_RULES
+        + profile_note(state))
+    return {"messages": [model.invoke([system] + recent_messages(state))]}
+
+
+def final_answer14(state: State) -> dict:
+    system = SystemMessage(
+        "You have no tools in this step. Report only what the tool results in the conversation show. "
+        "Never say that you saved, added or bookmarked a paper unless a tool message says 'MOCK: saved'. "
+        "If the user asked to save something and no such tool message exists, say plainly that nothing was saved."
+        + SECURITY_RULES)
     return {"messages": [model.invoke([system] + recent_messages(state))]}

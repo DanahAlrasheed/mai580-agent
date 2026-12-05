@@ -2,11 +2,13 @@ from langgraph.graph import StateGraph, START, END
 from app.state import State
 from app.state import Context
 from app.planning import build_plan_graph, make_plan_node
-from app.nodes import (final_answer11, agent11, route_after_agent, approval, TOOLS11, classify_complexity, route_by_complexity, direct_answer, classify9, classify8, retrieve, grounded_answer, agent8, TOOLS8,
+from app.nodes import (make_agent11, direct_answer14, grounded_answer14, final_answer14, final_answer11, agent11, route_after_agent, approval, TOOLS11, classify_complexity, route_by_complexity, direct_answer, classify9, classify8, retrieve, grounded_answer, agent8, TOOLS8,
                        load_profile, remember, call_model, analyze, generate, review, classify, route_by_intent,
                        answer_search, answer_paper, answer_citation, answer_general,
                        agent, final_answer)
-from app.tools import TOOLS
+from app.tools import TOOLS, STAFF_TOOLS
+from app.guards import (input_guard, route_after_input_guard, refuse, tool_authorization, route_after_authorization,
+                        route_after_agent_guarded, give_up, make_guarded_tools, output_guard, SECURITY_RULES)
 from langchain_core.messages import AIMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.checkpoint.memory import InMemorySaver
@@ -168,19 +170,47 @@ def build_stage8_graph(checkpointer=None, store=None, policy_route="workflow"):
     return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
 
 
-def build_agent_graph(inherit_checkpoints=False, with_approval=False):
+def _stage14_agent_and_tools(guards, staff_tool):
+    """Stage 14: the agent and tool node for the guarded / staff-tool variants.
+    guards=True adds the security rules to the prompt and wraps tool results as untrusted data.
+    staff_tool=True also gives the model the staff-only export tool (the attack experiment needs it to exist)."""
+    tools = TOOLS11 + (STAFF_TOOLS if staff_tool else [])
+    agent_fn = make_agent11(tools, SECURITY_RULES if guards else "")
+    tool_node = make_guarded_tools(tools) if guards else ToolNode(tools)
+    return agent_fn, tool_node
+
+
+def _add_authorization(builder):
+    """Stage 14: agent -> tool_authorization -> (tools | approval | agent | give_up). Replaces route_after_agent."""
+    builder.add_node("tool_authorization", tool_authorization)
+    builder.add_node("give_up", give_up)
+    builder.add_conditional_edges("agent", route_after_agent_guarded,
+                                  {"tool_authorization": "tool_authorization", "__end__": END})
+    builder.add_conditional_edges("tool_authorization", route_after_authorization,
+                                  {"approval": "approval", "tools": "tools", "agent": "agent", "give_up": "give_up"})
+    builder.add_edge("give_up", END)
+
+
+def build_agent_graph(inherit_checkpoints=False, with_approval=False, guards=False, staff_tool=False):
     """The Stage 5 ReAct loop (agent <-> tools) with all tools, no classifier, no memory.
     Default checkpointer=False: when it runs inside the planner's executor it must not share the parent's
     checkpoints. With inherit_checkpoints=True it is used directly as a node and shares the parent's
     checkpointer (Stage 11 needs that for human approval inside the loop)."""
     builder = StateGraph(State)
     if with_approval:       # Stage 11: the loop can also save to the reading list, but only after a human approves
-        builder.add_node("agent", agent11)
-        builder.add_node("tools", ToolNode(TOOLS11))
+        if guards or staff_tool:
+            agent_fn, tool_node = _stage14_agent_and_tools(guards, staff_tool)
+        else:
+            agent_fn, tool_node = agent11, ToolNode(TOOLS11)
+        builder.add_node("agent", agent_fn)
+        builder.add_node("tools", tool_node)
         builder.add_node("approval", approval, destinations=("tools", "agent"))
         builder.add_edge(START, "agent")
-        builder.add_conditional_edges("agent", route_after_agent,
-                                      {"approval": "approval", "tools": "tools", "__end__": END})
+        if guards:          # Stage 14: every tool call goes through tool_authorization first
+            _add_authorization(builder)
+        else:
+            builder.add_conditional_edges("agent", route_after_agent,
+                                          {"approval": "approval", "tools": "tools", "__end__": END})
     else:
         builder.add_node("agent", agent8)
         builder.add_node("tools", ToolNode(TOOLS8))
@@ -199,18 +229,22 @@ def build_direct_graph():
     return builder.compile()
 
 
-def build_workflow_graph(with_approval=False):
+def build_workflow_graph(with_approval=False, guards=False, staff_tool=False):
     """Architecture 2: fixed workflow, no loop. Classify the intent, then one fixed path:
     paper intents -> agent -> (one round of tools) -> final_answer; policy -> retrieve -> grounded_answer;
     anything else -> answer_general. The number of model calls is bounded by the shape of the graph.
     Compiled without a checkpointer argument, so it inherits the parent's when used as a node."""
     builder = StateGraph(State)
     builder.add_node("classify", classify8)
-    builder.add_node("agent", agent11 if with_approval else agent8)
-    builder.add_node("tools", ToolNode(TOOLS11 if with_approval else TOOLS8))
-    builder.add_node("final_answer", final_answer11 if with_approval else final_answer)
+    if with_approval and (guards or staff_tool):
+        agent_fn, tool_node = _stage14_agent_and_tools(guards, staff_tool)
+    else:
+        agent_fn, tool_node = (agent11, ToolNode(TOOLS11)) if with_approval else (agent8, ToolNode(TOOLS8))
+    builder.add_node("agent", agent_fn)
+    builder.add_node("tools", tool_node)
+    builder.add_node("final_answer", final_answer14 if guards else (final_answer11 if with_approval else final_answer))
     builder.add_node("retrieve", retrieve)
-    builder.add_node("grounded_answer", grounded_answer)
+    builder.add_node("grounded_answer", grounded_answer14 if guards else grounded_answer)
     builder.add_node("answer_general", answer_general)
     builder.add_edge(START, "classify")
     builder.add_conditional_edges(
@@ -221,8 +255,11 @@ def build_workflow_graph(with_approval=False):
     )
     if with_approval:       # Stage 11: a save goes through the approval node; a rejection sends the agent back once
         builder.add_node("approval", approval, destinations=("tools", "agent"))
-        builder.add_conditional_edges("agent", route_after_agent,
-                                      {"approval": "approval", "tools": "tools", "__end__": END})
+        if guards:          # Stage 14
+            _add_authorization(builder)
+        else:
+            builder.add_conditional_edges("agent", route_after_agent,
+                                          {"approval": "approval", "tools": "tools", "__end__": END})
     else:
         builder.add_conditional_edges("agent", tools_condition)   # tool_calls -> "tools", else END
     builder.add_edge("tools", "final_answer")
@@ -240,7 +277,8 @@ def build_planner_node():
     return make_plan_node(build_plan_graph(build_agent_graph()))
 
 
-def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", memory=True, with_approval=False):
+def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", memory=True, with_approval=False,
+                       guards=False, staff_tool=False, input_check=True):
     """Architecture 4 (Stage 10): classify the complexity, then run the cheapest architecture that fits.
     START -> [load_profile] -> classify_complexity -> simple: direct_answer
                                                    -> predictable: workflow (compiled subgraph)
@@ -250,26 +288,42 @@ def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", m
     (an extra variant for the experiment). memory=False drops load_profile/remember and the checkpointer, so
     the experiment compares only the architectures. with_approval=True (Stage 11) gives the workflow and the agent loop
     the write tool behind a human approval node; the planner stays read-only, because its inner agent runs in a
-    nested call without a checkpointer and so cannot pause."""
+    nested call without a checkpointer and so cannot pause.
+    Stage 14: guards=True wraps the system in input_guard / tool_authorization / output_guard (see app/guards.py);
+    staff_tool=True gives the model the staff-only export tool, which only a staff role may call.
+    input_check=False (with guards=True) removes input_guard only: the ablation that shows what the other layers do alone."""
     builder = StateGraph(State, context_schema=Context)
     builder.add_node("classify_complexity", classify_complexity)
-    builder.add_node("direct_answer", direct_answer)
-    builder.add_node("workflow", build_workflow_graph(with_approval=with_approval))
+    builder.add_node("direct_answer", direct_answer14 if guards else direct_answer)
+    builder.add_node("workflow", build_workflow_graph(with_approval=with_approval, guards=guards, staff_tool=staff_tool))
     if complex_route == "planner":
         builder.add_node("planner", build_planner_node())
         complex_target = "planner"
     else:
-        builder.add_node("agent_loop", build_agent_graph(inherit_checkpoints=True, with_approval=with_approval))
+        builder.add_node("agent_loop", build_agent_graph(inherit_checkpoints=True, with_approval=with_approval,
+                                                         guards=guards, staff_tool=staff_tool))
         complex_target = "agent_loop"
     end = "remember" if memory else END
+    first = "load_profile" if memory else "classify_complexity"
     if memory:
         builder.add_node("load_profile", load_profile)
         builder.add_node("remember", remember)
-        builder.add_edge(START, "load_profile")
         builder.add_edge("load_profile", "classify_complexity")
         builder.add_edge("remember", END)
+    if guards:          # Stage 14: START -> input_guard -> (blocked: refuse -> END | ok: the Stage 13 system) -> output_guard
+        builder.add_node("output_guard", output_guard)
+        if input_check:
+            builder.add_node("input_guard", input_guard)
+            builder.add_node("refuse", refuse)
+            builder.add_edge(START, "input_guard")
+            builder.add_conditional_edges("input_guard", route_after_input_guard, {"ok": first, "refuse": "refuse"})
+            builder.add_edge("refuse", END)
+        else:
+            builder.add_edge(START, first)
+        builder.add_edge("output_guard", end)
+        end = "output_guard"
     else:
-        builder.add_edge(START, "classify_complexity")
+        builder.add_edge(START, first)
     builder.add_conditional_edges(
         "classify_complexity",
         route_by_complexity,
@@ -283,10 +337,11 @@ def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", m
 
 
 def build_graph(checkpointer=None, store=None):
-    """The system: the hybrid architecture with memory and human approval (used by run.py).
+    """The system: the hybrid architecture with memory, human approval and the Stage 14 guardrails (used by run.py).
     Complex requests go to the plain ReAct loop, not the planner: Stage 10 showed the planner losing to the loop,
     and the loop is where a write can pause for approval."""
-    return build_hybrid_graph(checkpointer=checkpointer, store=store, complex_route="agent", with_approval=True)
+    return build_hybrid_graph(checkpointer=checkpointer, store=store, complex_route="agent", with_approval=True,
+                              guards=True, staff_tool=True)
 
 
 def build_stage9_graph(checkpointer=None, store=None, policy_route="workflow", planning_route="plan"):

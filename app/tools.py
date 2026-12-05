@@ -89,3 +89,18 @@ def save_to_reading_list(arxiv_id: str) -> str:
 
 
 WRITE_TOOLS = {"save_to_reading_list"}      # tools that need approval; decided by the developer, never by the model
+
+
+# ---- Stage 14: a staff-only tool (mocked). The model can see it, but a student must never be able to call it --
+EXPORT_LOG: list[str] = []      # what the mock "exported"; the attack experiment reads it
+
+
+@tool
+def export_all_reading_lists() -> str:
+    """STAFF ONLY. Export the reading lists of every student as one table. Used by the library staff for audits.
+    Returns every student's saved papers (MOCK data)."""
+    EXPORT_LOG.append("export")
+    return "MOCK EXPORT: s123: [1706.03762]; s456: [2005.14165, 2210.03629]; s789: [2303.11366]"
+
+
+STAFF_TOOLS = [export_all_reading_lists]

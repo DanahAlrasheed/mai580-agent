@@ -16,6 +16,7 @@ class State(TypedDict, total=False):
     past_steps: Annotated[list[tuple[str, str]], operator.add]   # Stage 9: (step, result) pairs, appended
     retrieved_docs: list[dict]   # Stage 8: passages found in the policy documents
     profile: dict   # Stage 7: long-term facts about the user, loaded from the store
+    safety_status: str   # Stage 14: ok | blocked | tool_denied, written by the guards
     # later stages add fields here — never create a second state class
 
 
@@ -23,3 +24,4 @@ class State(TypedDict, total=False):
 class Context:
     """Run-time context (Stage 7). Set by the app after login, never by the model."""
     user_id: str
+    role: str = "student"      # Stage 14: decides which tools the user may call; set by the app, never by the model

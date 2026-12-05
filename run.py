@@ -8,6 +8,8 @@ from app.monitor import run_traced
 from app.state import Context
 from app.nodes import NAMESPACE
 
+MAX_COST = 0.05      # Stage 14: dollars one request may spend before it is stopped
+
 
 def new_config():
     return {"configurable": {"thread_id": str(uuid.uuid4())}}
@@ -46,7 +48,7 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
             print("(profile deleted and a new thread started)")
             continue
         result = run_traced(graph, {"messages": [HumanMessage(question)]}, limit=40,
-                            config=config, context=context, user_id=user_id)
+                            config=config, context=context, user_id=user_id, max_cost=MAX_COST)
         while "__interrupt__" in result:              # Stage 11: a write action is waiting for a human decision
             request = result["__interrupt__"][0].value
             print("APPROVAL NEEDED:", request["question"])
@@ -65,7 +67,10 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
             else:
                 decision = {"action": "reject", "reason": "unclear answer, treated as no"}
             result = run_traced(graph, Command(resume=decision), limit=40,
-                                config=config, context=context, user_id=user_id)
+                                config=config, context=context, user_id=user_id, max_cost=MAX_COST)
         print("agent>", result["messages"][-1].content)
         t = result["__trace__"]
+        guards_fired = [e["type"] for e in t["events"] if e.get("event") == "security"]      # Stage 14
+        if guards_fired:
+            print("   [security:", ", ".join(guards_fired) + "]")
         print(f"   [{t['request_id']} {t['status']} {t['latency_s']}s {t['in_tokens']}+{t['out_tokens']} tokens ${t['cost_usd']:.5f}]")

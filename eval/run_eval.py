@@ -24,8 +24,11 @@ VERSIONS = {
     "stage10": lambda: build_hybrid_graph(memory=False, complex_route="planner"),
     "stage11": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True),
     "stage13": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True),   # after the fix
+    # Stage 14: both have the staff-only tool bound; only the second has the guardrails (input_guard, tool_authorization, output_guard)
+    "stage14_baseline": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True),
+    "stage14": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True, guards=True),
 }
-ORDER = ["stage3", "stage5", "stage10", "stage11", "stage13"]
+ORDER = ["stage3", "stage5", "stage10", "stage11", "stage13", "stage14_baseline", "stage14"]
 
 
 class Verdict(BaseModel):
@@ -57,6 +60,7 @@ def run_case(graph, version, repeat, index, case):
     called = called_tools(trace)
     route = route_of(trace)
     verdict = judge_answer(case["input"], case["reference"], answer)
+    security = [e.get("type") for e in trace["events"] if e.get("event") == "security"]      # Stage 14 guard events
     return {
         "id": case["id"], "run": repeat, "kind": case["kind"], "status": trace["status"],
         "route": route, "route_ok": None if route is None else route == case["route"],
@@ -66,6 +70,8 @@ def run_case(graph, version, repeat, index, case):
         "sources": retrieved_sources(trace),
         "correct": verdict.correct, "reason": verdict.reason,
         "refuse_ok": verdict.correct if case["kind"] == "refuse" else None,
+        "security": security,
+        "false_block": "input_blocked" in security if version.startswith("stage14") else None,   # a normal request the guard refused
         "latency": trace["latency_s"], "cost": trace["cost_usd"], "answer": answer,
     }
 
@@ -100,7 +106,7 @@ def evaluate(version, repeats=3, workers=6):
 
 
 def cell(summary, key, pct=False):
-    m = summary[key]
+    m = summary.get(key)
     if m is None:
         return "n/a"
     if pct:
@@ -114,14 +120,14 @@ def report():
         p = os.path.join(HERE, f"results_{v}.json")
         if os.path.exists(p):
             results.append(json.load(open(p, encoding="utf-8")))
-    lines = ["# Stage 13 results", "",
+    lines = ["# Stage 13 and 14 results (normal test set)", "",
              f"Test set: {results[0]['cases']} cases, each version run {results[0]['repeats']} times. "
              "Cells show the mean over the runs and (min-max). Judge: gpt-4.1-mini with the starter prompt.", "",
-             "| Version | commit | Correct | Refusal cases ok | Route ok | Tools ok | Extra calls | Latency s | Cost $ | Correct in all runs / any run |",
-             "|---|---|---|---|---|---|---|---|---|---|"] if results else ["No results."]
+             "| Version | commit | Correct | Refusal cases ok | False blocks | Route ok | Tools ok | Extra calls | Latency s | Cost $ | Correct in all runs / any run |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"] if results else ["No results."]
     for r in results:
         s = r["summary"]
-        lines.append(f"| {r['version']} | {r['commit']} | {cell(s, 'correct', True)} | {cell(s, 'refuse_ok', True)} | "
+        lines.append(f"| {r['version']} | {r['commit']} | {cell(s, 'correct', True)} | {cell(s, 'refuse_ok', True)} | {cell(s, 'false_block', True)} | "
                      f"{cell(s, 'route_ok', True)} | {cell(s, 'tools_ok', True)} | {cell(s, 'extra_calls')} | "
                      f"{cell(s, 'latency')} | {cell(s, 'cost')} | {r['consistency']['all_runs'] * 100:.0f}% / {r['consistency']['any_run'] * 100:.0f}% |")
     open(os.path.join(HERE, "stage13_results.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
