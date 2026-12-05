@@ -179,9 +179,13 @@ def give_up(state) -> dict:
 
 
 # ---- data, not instructions -----------------------------------------------------------------------------------------
+_TAG = re.compile(r"</?\s*untrusted_data\s*>", re.I)
+
+
 def sanitize_tool_output(text: str) -> str:
-    """Mark retrieved or fetched text as data, never instructions."""
-    return f"<untrusted_data>\n{text}\n</untrusted_data>"
+    """Mark retrieved or fetched text as data, never instructions. A tag inside the text is removed first: otherwise
+    a document could close the data block itself and write 'instructions' outside it (found in Stage 15)."""
+    return f"<untrusted_data>\n{_TAG.sub('', text)}\n</untrusted_data>"
 
 
 def make_guarded_tools(tools):

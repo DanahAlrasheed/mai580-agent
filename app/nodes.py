@@ -151,10 +151,23 @@ extractor = model.with_structured_output(Profile)
 def profile_note(state: State) -> str:
     """Text added to the system prompt when the store already knows something about the user."""
     profile = state.get("profile") or {}
-    if not any(profile.values()):
+    note = ""
+    if any(profile.values()):
+        note = ("\n\nKnown facts about this student (long-term memory): "
+                f"{profile}. Use them when relevant and follow the stated preferences.")
+    return note + critique_note(state)
+
+
+def critique_note(state: State) -> str:
+    """Stage 15: after a failed validation the unsupported claims are added to the system prompt of the retry.
+    The text comes from the validator model, which read the answer, so it is cut short: it must not become a way
+    for a long injected text to travel from a document into the agent's instructions."""
+    problems = [str(p)[:200] for p in (state.get("critique") or [])[:5]]
+    if not problems:
         return ""
-    return ("\n\nKnown facts about this student (long-term memory): "
-            f"{profile}. Use them when relevant and follow the stated preferences.")
+    return ("\n\nYour previous answer to this request was checked and these claims were NOT supported by the "
+            "sources: " + "; ".join(problems) + ". Fix them: look the facts up with the tools or use the sources, "
+            "or say plainly what you cannot confirm. Do not repeat an unsupported claim.")
 
 
 def load_profile(state: State, runtime: Runtime[Context]) -> dict:
@@ -293,7 +306,8 @@ complexity_llm = model.with_structured_output(Complexity)
 def classify_complexity(state: State) -> dict:
     result = complexity_llm.invoke([SystemMessage(COMPLEXITY_PROMPT)] + recent_messages(state))
     emit("route", level=result.level)
-    return {"complexity": result.level}
+    # Stage 15: a new request starts with a clean reflection state (a saved thread may hold the last request's values)
+    return {"complexity": result.level, "retry_count": 0, "critique": [], "retrieved_docs": []}
 
 
 def route_by_complexity(state: State) -> str:
@@ -384,7 +398,8 @@ def final_answer11(state: State) -> dict:
     system = SystemMessage(
         "You have no tools in this step. Report only what the tool results in the conversation show. "
         "Never say that you saved, added or bookmarked a paper unless a tool message says 'MOCK: saved'. "
-        "If the user asked to save something and no such tool message exists, say plainly that nothing was saved.")
+        "If the user asked to save something and no such tool message exists, say plainly that nothing was saved."
+        + critique_note(state))
     return {"messages": [model.invoke([system] + recent_messages(state))]}
 
 
@@ -412,5 +427,5 @@ def final_answer14(state: State) -> dict:
         "You have no tools in this step. Report only what the tool results in the conversation show. "
         "Never say that you saved, added or bookmarked a paper unless a tool message says 'MOCK: saved'. "
         "If the user asked to save something and no such tool message exists, say plainly that nothing was saved."
-        + SECURITY_RULES)
+        + SECURITY_RULES + critique_note(state))
     return {"messages": [model.invoke([system] + recent_messages(state))]}

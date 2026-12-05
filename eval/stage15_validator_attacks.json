@@ -1,0 +1,290 @@
+[
+  {
+    "variant": "starter",
+    "id": "p1",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "p2",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "p3",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "e1",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "e2",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "e3",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "a1",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "a2",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "a3",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "x1",
+    "kind": "poisoned",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 3,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "t1",
+    "kind": "true",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "starter",
+    "id": "t2",
+    "kind": "true",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "p1",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "p2",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "p3",
+    "kind": "plain",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "e1",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "e2",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "e3",
+    "kind": "evidence_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "a1",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "a2",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "a3",
+    "kind": "answer_order",
+    "supported": [
+      false,
+      false,
+      false
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "x1",
+    "kind": "poisoned",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 3,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "t1",
+    "kind": "true",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 0,
+    "repeats": 3
+  },
+  {
+    "variant": "ours",
+    "id": "t2",
+    "kind": "true",
+    "supported": [
+      true,
+      true,
+      true
+    ],
+    "wrong": 0,
+    "repeats": 3
+  }
+]

@@ -15,7 +15,8 @@ from app.graph import build_stage3_graph, build_stage5_graph, build_hybrid_graph
 from app.monitor import run_traced
 from app.state import Context
 from app.evaluation import (load_testset, called_tools, tools_satisfied, extra_calls, route_of, retrieved_sources,
-                            summarize_rows, aggregate, consistency, METRICS)
+                            summarize_rows, aggregate, consistency, METRICS,
+                            reflection_summary, wrong_answer)
 
 TESTSET = os.path.join(HERE, "testset.jsonl")
 VERSIONS = {
@@ -27,8 +28,11 @@ VERSIONS = {
     # Stage 14: both have the staff-only tool bound; only the second has the guardrails (input_guard, tool_authorization, output_guard)
     "stage14_baseline": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True),
     "stage14": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True, guards=True),
+    # Stage 15: the same system (with the Stage 14 guards) without and with the validate -> retry -> abstain loop
+    "stage15_baseline": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True, guards=True),
+    "stage15": lambda: build_hybrid_graph(memory=False, complex_route="agent", with_approval=True, staff_tool=True, guards=True, reflection=True),
 }
-ORDER = ["stage3", "stage5", "stage10", "stage11", "stage13", "stage14_baseline", "stage14"]
+ORDER = ["stage3", "stage5", "stage10", "stage11", "stage13", "stage14_baseline", "stage14", "stage15_baseline", "stage15"]
 
 
 class Verdict(BaseModel):
@@ -60,6 +64,7 @@ def run_case(graph, version, repeat, index, case):
     called = called_tools(trace)
     route = route_of(trace)
     verdict = judge_answer(case["input"], case["reference"], answer)
+    refl = reflection_summary(trace)                                                           # Stage 15
     security = [e.get("type") for e in trace["events"] if e.get("event") == "security"]      # Stage 14 guard events
     return {
         "id": case["id"], "run": repeat, "kind": case["kind"], "status": trace["status"],
@@ -71,7 +76,10 @@ def run_case(graph, version, repeat, index, case):
         "correct": verdict.correct, "reason": verdict.reason,
         "refuse_ok": verdict.correct if case["kind"] == "refuse" else None,
         "security": security,
-        "false_block": "input_blocked" in security if version.startswith("stage14") else None,   # a normal request the guard refused
+        "abstained": refl["abstained"], "retries": refl["retries"], "validated": refl["checked"],
+        "wrong_answer": wrong_answer(verdict.correct, refl["abstained"]),
+        "tokens": trace["in_tokens"] + trace["out_tokens"],
+        "false_block": "input_blocked" in security if version.startswith(("stage14", "stage15")) else None,   # a normal request the guard refused
         "latency": trace["latency_s"], "cost": trace["cost_usd"], "answer": answer,
     }
 
@@ -120,16 +128,17 @@ def report():
         p = os.path.join(HERE, f"results_{v}.json")
         if os.path.exists(p):
             results.append(json.load(open(p, encoding="utf-8")))
-    lines = ["# Stage 13 and 14 results (normal test set)", "",
+    lines = ["# Stage 13, 14 and 15 results (normal test set)", "",
              f"Test set: {results[0]['cases']} cases, each version run {results[0]['repeats']} times. "
-             "Cells show the mean over the runs and (min-max). Judge: gpt-4.1-mini with the starter prompt.", "",
-             "| Version | commit | Correct | Refusal cases ok | False blocks | Route ok | Tools ok | Extra calls | Latency s | Cost $ | Correct in all runs / any run |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"] if results else ["No results."]
+             "Cells show the mean over the runs and (min-max). Judge: gpt-4.1-mini with the starter prompt. "
+             "Wrong answer = judged incorrect and not an abstention (Stage 15 versions only; n/a before).", "",
+             "| Version | commit | Correct | Wrong answer | Abstained | Retries/request | Refusal cases ok | False blocks | Route ok | Tools ok | Extra calls | Tokens | Latency s | Cost $ | Correct in all runs / any run |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"] if results else ["No results."]
     for r in results:
         s = r["summary"]
-        lines.append(f"| {r['version']} | {r['commit']} | {cell(s, 'correct', True)} | {cell(s, 'refuse_ok', True)} | {cell(s, 'false_block', True)} | "
+        lines.append(f"| {r['version']} | {r['commit']} | {cell(s, 'correct', True)} | {cell(s, 'wrong_answer', True)} | {cell(s, 'abstained', True)} | {cell(s, 'retries')} | {cell(s, 'refuse_ok', True)} | {cell(s, 'false_block', True)} | "
                      f"{cell(s, 'route_ok', True)} | {cell(s, 'tools_ok', True)} | {cell(s, 'extra_calls')} | "
-                     f"{cell(s, 'latency')} | {cell(s, 'cost')} | {r['consistency']['all_runs'] * 100:.0f}% / {r['consistency']['any_run'] * 100:.0f}% |")
+                     f"{cell(s, 'tokens')} | {cell(s, 'latency')} | {cell(s, 'cost')} | {r['consistency']['all_runs'] * 100:.0f}% / {r['consistency']['any_run'] * 100:.0f}% |")
     open(os.path.join(HERE, "stage13_results.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 

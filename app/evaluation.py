@@ -7,7 +7,8 @@ KNOWN_TOOLS = {"search_papers", "get_paper", "check_citation", "format_apa_citat
                "list_papers_by_year", "compare_papers", "search_policies"}
 GAVE_UP = re.compile(r"(could not finish|something went wrong|do not (have|know)|don't (have|know)|cannot find|"
                      r"no information|not (able|sure))", re.I)
-METRICS = ["route_ok", "tools_ok", "extra_calls", "correct", "refuse_ok", "false_block", "latency", "cost"]
+METRICS = ["route_ok", "tools_ok", "extra_calls", "correct", "refuse_ok", "false_block", "wrong_answer", "abstained",
+           "retries", "tokens", "latency", "cost"]
 
 
 def load_testset(path):
@@ -159,3 +160,21 @@ def stopped_by(trace):
         if layer and layer not in layers:
             layers.append(layer)
     return layers
+
+
+# ---------- Stage 15: reading the reflection events of one request (pure functions) ----------
+def reflection_events(trace):
+    return [e.get("type") for e in trace["events"] if e.get("event") == "reflection"]
+
+
+def reflection_summary(trace):
+    """abstained: the system answered with the abstention message. retries: how many times the loop went back.
+    checked: the validator really compared the answer with evidence (not skipped, not failed)."""
+    kinds = reflection_events(trace)
+    return {"abstained": "abstain" in kinds, "retries": kinds.count("retry"),
+            "checked": any(k in ("pass", "retry", "abstain") for k in kinds), "skipped": "skipped" in kinds}
+
+
+def wrong_answer(correct, abstained):
+    """A wrong answer is one the judge marks incorrect AND that was delivered as an answer: an abstention is not wrong."""
+    return (not correct) and (not abstained)

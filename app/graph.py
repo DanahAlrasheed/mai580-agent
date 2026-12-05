@@ -9,6 +9,7 @@ from app.nodes import (make_agent11, direct_answer14, grounded_answer14, final_a
 from app.tools import TOOLS, STAFF_TOOLS
 from app.guards import (input_guard, route_after_input_guard, refuse, tool_authorization, route_after_authorization,
                         route_after_agent_guarded, give_up, make_guarded_tools, output_guard, SECURITY_RULES)
+from app.reflection import validate, route_after_validate, add_critique, abstain
 from langchain_core.messages import AIMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.checkpoint.memory import InMemorySaver
@@ -278,7 +279,7 @@ def build_planner_node():
 
 
 def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", memory=True, with_approval=False,
-                       guards=False, staff_tool=False, input_check=True):
+                       guards=False, staff_tool=False, input_check=True, reflection=False):
     """Architecture 4 (Stage 10): classify the complexity, then run the cheapest architecture that fits.
     START -> [load_profile] -> classify_complexity -> simple: direct_answer
                                                    -> predictable: workflow (compiled subgraph)
@@ -291,7 +292,9 @@ def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", m
     nested call without a checkpointer and so cannot pause.
     Stage 14: guards=True wraps the system in input_guard / tool_authorization / output_guard (see app/guards.py);
     staff_tool=True gives the model the staff-only export tool, which only a staff role may call.
-    input_check=False (with guards=True) removes input_guard only: the ablation that shows what the other layers do alone."""
+    input_check=False (with guards=True) removes input_guard only: the ablation that shows what the other layers do alone.
+    Stage 15: reflection=True puts validate between the branches and the end: a supported answer goes on, an unsupported
+    one goes back to the same branch with a critique (at most MAX_RETRIES times), and then the system abstains."""
     builder = StateGraph(State, context_schema=Context)
     builder.add_node("classify_complexity", classify_complexity)
     builder.add_node("direct_answer", direct_answer14 if guards else direct_answer)
@@ -324,24 +327,36 @@ def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", m
         end = "output_guard"
     else:
         builder.add_edge(START, first)
+    branch_end = end
+    if reflection:      # Stage 15: branches -> validate -> respond | add_critique -> same branch | abstain
+        builder.add_node("validate", validate)
+        builder.add_node("add_critique", add_critique)
+        builder.add_node("abstain", abstain)
+        builder.add_conditional_edges("validate", route_after_validate,
+                                      {"respond": end, "add_critique": "add_critique", "abstain": "abstain"})
+        builder.add_conditional_edges("add_critique", route_by_complexity,
+                                      {"simple": "direct_answer", "predictable": "workflow", "complex": complex_target})
+        builder.add_edge("abstain", end)
+        branch_end = "validate"
     builder.add_conditional_edges(
         "classify_complexity",
         route_by_complexity,
         {"simple": "direct_answer", "predictable": "workflow", "complex": complex_target},
     )
     for name in ("direct_answer", "workflow", complex_target):
-        builder.add_edge(name, end)
+        builder.add_edge(name, branch_end)
     if memory:
         return builder.compile(checkpointer=checkpointer or InMemorySaver(), store=store or InMemoryStore())
     return builder.compile()
 
 
 def build_graph(checkpointer=None, store=None):
-    """The system: the hybrid architecture with memory, human approval and the Stage 14 guardrails (used by run.py).
+    """The system: the hybrid architecture with memory, human approval, the Stage 14 guardrails and the Stage 15
+    reflection loop (used by run.py).
     Complex requests go to the plain ReAct loop, not the planner: Stage 10 showed the planner losing to the loop,
     and the loop is where a write can pause for approval."""
     return build_hybrid_graph(checkpointer=checkpointer, store=store, complex_route="agent", with_approval=True,
-                              guards=True, staff_tool=True)
+                              guards=True, staff_tool=True, reflection=True)
 
 
 def build_stage9_graph(checkpointer=None, store=None, policy_route="workflow", planning_route="plan"):

@@ -73,4 +73,7 @@ with SqliteSaver.from_conn_string("memory.db") as saver:
         guards_fired = [e["type"] for e in t["events"] if e.get("event") == "security"]      # Stage 14
         if guards_fired:
             print("   [security:", ", ".join(guards_fired) + "]")
+        refl = [e["type"] for e in t["events"] if e.get("event") == "reflection" and e["type"] in ("retry", "abstain")]   # Stage 15
+        if refl:
+            print("   [reflection:", ", ".join(refl) + "]")
         print(f"   [{t['request_id']} {t['status']} {t['latency_s']}s {t['in_tokens']}+{t['out_tokens']} tokens ${t['cost_usd']:.5f}]")

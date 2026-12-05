@@ -17,6 +17,9 @@ class State(TypedDict, total=False):
     retrieved_docs: list[dict]   # Stage 8: passages found in the policy documents
     profile: dict   # Stage 7: long-term facts about the user, loaded from the store
     safety_status: str   # Stage 14: ok | blocked | tool_denied, written by the guards
+    evaluation_score: float   # Stage 15: 1.0 = the validator found every claim supported, 0.0 = it did not
+    critique: list[str]       # Stage 15: the unsupported claims; shown to the agent on the retry
+    retry_count: int          # Stage 15: how many retries this request has used (reset to 0 at the start of a request)
     # later stages add fields here — never create a second state class
 
 
