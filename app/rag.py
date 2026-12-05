@@ -5,6 +5,7 @@ from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_core.tools import tool
 from langchain_openai import OpenAIEmbeddings
 from app.monitor import emit
+from app import config
 
 load_dotenv()
 POLICY_FOLDER = Path(__file__).resolve().parent.parent / "data" / "policies"
@@ -37,7 +38,8 @@ def get_store(size=800, overlap=150) -> InMemoryVectorStore:
     return _stores[key]
 
 
-def retrieve_docs(query: str, k: int = 4, size: int = 800, overlap: int = 150) -> list[dict]:
+def retrieve_docs(query: str, k: int | None = None, size: int = 800, overlap: int = 150) -> list[dict]:
+    k = k or config.get("retrieval_k", 4)          # Stage 16: the default comes from the active configuration
     return [{"source": d.metadata["source"], "text": d.page_content}
             for d in get_store(size, overlap).similarity_search(query, k=k)]
 

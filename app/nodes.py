@@ -1,4 +1,5 @@
 from app.monitor import emit
+from app import config
 from langchain_core.messages import AIMessage, SystemMessage
 from app.llm import model
 from app.state import State
@@ -304,7 +305,7 @@ complexity_llm = model.with_structured_output(Complexity)
 
 
 def classify_complexity(state: State) -> dict:
-    result = complexity_llm.invoke([SystemMessage(COMPLEXITY_PROMPT)] + recent_messages(state))
+    result = complexity_llm.invoke([SystemMessage(config.get("router_prompt", COMPLEXITY_PROMPT))] + recent_messages(state))
     emit("route", level=result.level)
     # Stage 15: a new request starts with a clean reflection state (a saved thread may hold the last request's values)
     return {"complexity": result.level, "retry_count": 0, "critique": [], "retrieved_docs": []}
@@ -343,7 +344,7 @@ AGENT11_PROMPT = (
 
 
 def agent11(state: State) -> dict:
-    system = SystemMessage(AGENT11_PROMPT + profile_note(state))
+    system = SystemMessage(config.get("agent_prompt", AGENT11_PROMPT) + profile_note(state))
     return {"messages": [model_with_tools11.invoke([system] + recent_messages(state))]}
 
 
@@ -352,7 +353,7 @@ def make_agent11(tools, extra: str = ""):
     bound = model.bind_tools(tools)
 
     def agent14(state: State) -> dict:
-        system = SystemMessage(AGENT11_PROMPT + extra + profile_note(state))
+        system = SystemMessage(config.get("agent_prompt", AGENT11_PROMPT) + extra + profile_note(state))
         return {"messages": [bound.invoke([system] + recent_messages(state))]}
     return agent14
 

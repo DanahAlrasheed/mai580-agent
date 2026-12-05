@@ -12,6 +12,7 @@ import json
 from langchain_core.messages import AIMessage, RemoveMessage, SystemMessage, HumanMessage
 from pydantic import BaseModel
 
+from app import config
 from app.guards import sanitize_tool_output
 from app.llm import model
 from app.monitor import emit
@@ -103,7 +104,7 @@ def validate(state) -> dict:
 def route_after_validate(state) -> str:
     if state["evaluation_score"] == 1.0:
         return "respond"
-    if state.get("retry_count", 0) < MAX_RETRIES:
+    if state.get("retry_count", 0) < config.get("max_retries", MAX_RETRIES):
         return "add_critique"
     return "abstain"
 

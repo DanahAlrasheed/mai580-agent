@@ -9,6 +9,7 @@ from app.nodes import (make_agent11, direct_answer14, grounded_answer14, final_a
 from app.tools import TOOLS, STAFF_TOOLS
 from app.guards import (input_guard, route_after_input_guard, refuse, tool_authorization, route_after_authorization,
                         route_after_agent_guarded, give_up, make_guarded_tools, output_guard, SECURITY_RULES)
+from app import config as cfgmod
 from app.reflection import validate, route_after_validate, add_critique, abstain
 from langchain_core.messages import AIMessage
 from langgraph.errors import GraphRecursionError
@@ -350,11 +351,14 @@ def build_hybrid_graph(checkpointer=None, store=None, complex_route="planner", m
     return builder.compile()
 
 
-def build_graph(checkpointer=None, store=None):
+def build_graph(checkpointer=None, store=None, config=None):
     """The system: the hybrid architecture with memory, human approval, the Stage 14 guardrails and the Stage 15
-    reflection loop (used by run.py).
+    reflection loop (used by run.py). Stage 16: it reads its prompts and settings from a versioned configuration file:
+    `config` (a dict) if given, otherwise the version that config/active.json names. The configuration is activated for
+    the process (see app/config.py).
     Complex requests go to the plain ReAct loop, not the planner: Stage 10 showed the planner losing to the loop,
     and the loop is where a write can pause for approval."""
+    cfgmod.activate(config if config is not None else cfgmod.load_active())
     return build_hybrid_graph(checkpointer=checkpointer, store=store, complex_route="agent", with_approval=True,
                               guards=True, staff_tool=True, reflection=True)
 

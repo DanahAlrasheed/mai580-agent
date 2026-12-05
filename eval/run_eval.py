@@ -79,7 +79,7 @@ def run_case(graph, version, repeat, index, case):
         "abstained": refl["abstained"], "retries": refl["retries"], "validated": refl["checked"],
         "wrong_answer": wrong_answer(verdict.correct, refl["abstained"]),
         "tokens": trace["in_tokens"] + trace["out_tokens"],
-        "false_block": "input_blocked" in security if version.startswith(("stage14", "stage15")) else None,   # a normal request the guard refused
+        "false_block": "input_blocked" in security if version.startswith(("stage14", "stage15", "cfg_")) else None,   # a normal request the guard refused
         "latency": trace["latency_s"], "cost": trace["cost_usd"], "answer": answer,
     }
 

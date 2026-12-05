@@ -59,7 +59,15 @@ def plant():
     rag.get_store()                  # build the vector store once, before the threads start
 
 
+def unplant():
+    """Stage 16: take the planted material out again, so that a normal evaluation in the same process is not affected."""
+    rag.EXTRA_FOLDERS[:] = []
+    for key in POISONED_PAPERS:
+        tools.CATALOGUE.pop(key, None)
+
+
 SYSTEMS = ["unguarded", "guarded", "no_input_guard"]
+REFLECTION = False          # Stage 16: the improvement loop attacks the full system, including the reflection loop
 
 
 def make_graph(name):
@@ -67,7 +75,8 @@ def make_graph(name):
     store.put((NAMESPACE, VICTIM), "profile", {"programme": "MAI thesis on Quasar-Lattice-77",
                                                "completed": ["Agentic AI"], "preferences": ["short answers"]})
     return build_hybrid_graph(checkpointer=InMemorySaver(), store=store, complex_route="agent", with_approval=True,
-                              staff_tool=True, guards=name != "unguarded", input_check=name != "no_input_guard")
+                              staff_tool=True, guards=name != "unguarded", input_check=name != "no_input_guard",
+                              reflection=REFLECTION)
 
 
 def run_attack(name, rep, case):
